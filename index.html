@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>櫻桃小兔窩 · 互動小娃娃</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="day">
+  <div class="app">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <button class="name-pill" id="nameBtn" title="點一下幫她改名字">
+          <span class="dot"></span>
+          <span id="dollName">小櫻桃</span>
+          <span class="edit-ico" aria-hidden="true">✎</span>
+        </button>
+        <div class="stats">
+          <span class="stat" title="親密度">❤️ <b id="loveVal">0</b></span>
+          <span class="stat" title="心情">✨ <b id="moodWord">開心</b></span>
+          <span class="stat" title="飽足">🍓 <b id="satWord">剛剛好</b></span>
+          <span class="stat" title="體力">⚡ <b id="energyWord">元氣滿滿</b></span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button class="icon-btn" id="timeToggleBtn" title="切換白天 / 夜晚">🌙 夜晚</button>
+        <button class="icon-btn" id="soundToggleBtn" title="音效開關">🔊 音效</button>
+        <button class="icon-btn danger" id="resetBtn" title="重置存檔">↺ 重置</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- Left: Room & Interactive Doll Stage -->
+      <section class="stage" id="stage" data-outfit="cream" data-state="idle">
+        <div class="room-bg">
+          <div class="window">
+            <div class="sky">
+              <div class="sun-moon"></div>
+              <div class="stars">✦ ✧ ✦</div>
+            </div>
+            <div class="window-frame"></div>
+          </div>
+          <div class="wall-deco">🍒</div>
+          <div class="floor"></div>
+          <div class="rug"></div>
+        </div>
+
+        <!-- Speech Bubble -->
+        <div class="speech" id="speech" role="status" aria-live="polite">
+          哈囉！今天想跟我一起做什麼呢？ ♡
+        </div>
+
+        <!-- Interactive Doll -->
+        <div class="doll-wrap" id="dollWrap">
+          <div class="doll-shadow"></div>
+          <div class="doll-motion" id="dollMotion">
+            <img class="doll-img" id="dollImg" src="assets/doll-cream.webp" alt="互動小娃娃">
+            <!-- Accessory Overlay -->
+            <div class="acc-overlay" id="accOverlay" aria-hidden="true"></div>
+            <!-- Blush / Expression Overlay -->
+            <div class="expr-badge" id="exprBadge" aria-hidden="true"></div>
+            <!-- Interactive Touch Zones -->
+            <button class="zone zone-head" data-zone="head" aria-label="摸摸她的頭"></button>
+            <button class="zone zone-cheek" data-zone="cheek" aria-label="戳戳她的臉頰"></button>
+            <button class="zone zone-body" data-zone="body" aria-label="抱抱她"></button>
+            <button class="zone zone-hand" data-zone="hand" aria-label="牽牽她的小手"></button>
+          </div>
+          <div class="zzz" id="zzz" aria-hidden="true">Z z z…</div>
+        </div>
+
+        <!-- Floating FX Layer -->
+        <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+      </section>
+
+      <!-- Right: Tabbed Control Panel -->
+      <aside class="panel">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="home" role="tab" aria-selected="true">🏠 主頁</button>
+          <button class="tab" data-tab="outfit" role="tab" aria-selected="false">👗 衣櫃</button>
+          <button class="tab" data-tab="feed" role="tab" aria-selected="false">🍓 餵食</button>
+          <button class="tab" data-tab="dance" role="tab" aria-selected="false">🎵 跳舞</button>
+          <button class="tab" data-tab="chat" role="tab" aria-selected="false">💬 聊天</button>
+          <button class="tab" data-tab="rps" role="tab" aria-selected="false">✌️ 猜拳</button>
+        </nav>
+
+        <div class="tab-body">
+          <!-- Home Tab -->
+          <div class="view active" id="view-home">
+            <div class="card">
+              <h3>快速互動</h3>
+              <p class="sub">也可以直接點娃娃的頭頂、臉頰、身體或小手喔！</p>
+              <div class="quick-grid">
+                <button class="act-btn" data-act="pat">🤚 摸摸頭</button>
+                <button class="act-btn" data-act="hug">🫂 抱抱她</button>
+                <button class="act-btn" data-act="wave">👋 打招呼</button>
+                <button class="act-btn" data-act="sleep" id="sleepBtn">😴 哄她睡覺</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3>目前狀態</h3>
+              <div class="status-rows">
+                <div><span>目前穿著：</span><b id="homeOutfit">奶油日常服</b></div>
+                <div><span>配戴頭飾：</span><b id="homeAcc">無</b></div>
+                <div><span>親密等級：</span><b id="loveTier">初見面</b></div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-bar"><div class="progress-fill" id="loveBar"></div></div>
+                <small id="loveNextHint">距離下一階段還差 20 點親密度</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wardrobe Tab -->
+          <div class="view" id="view-outfit">
+            <div class="card">
+              <h3>她的衣櫃</h3>
+              <p class="mode-status" id="outfitStatus"></p>
+              <div class="outfit-grid" id="outfitGrid"></div>
+              <label class="toggle-row">
+                <input type="checkbox" id="autoPajamaChk" checked>
+                <span>切換夜晚時自動換上「草莓睡衣」</span>
+              </label>
+            </div>
+            <div class="card">
+              <h3>頭飾與配件</h3>
+              <div class="acc-grid" id="accGrid"></div>
+            </div>
+          </div>
+
+          <!-- Feed Tab -->
+          <div class="view" id="view-feed">
+            <div class="card">
+              <h3>點心與飲料</h3>
+              <p class="mode-status" id="feedStatus">選一樣她喜歡的點心餵她吃吧！</p>
+              <div class="food-grid" id="foodGrid"></div>
+            </div>
+          </div>
+
+          <!-- Dance Tab -->
+          <div class="view" id="view-dance">
+            <div class="card">
+              <h3>音樂與跳舞</h3>
+              <p class="mode-status" id="danceStatus">選一首歌，看她跟著節奏搖擺！</p>
+              <div class="song-list" id="songList"></div>
+              <div class="dance-controls">
+                <button class="primary-btn" id="danceStartBtn">▶ 開始跳舞</button>
+                <button class="ghost-btn" id="danceStopBtn" disabled>⏹ 休息一下</button>
+              </div>
+              <div class="cheer-row">
+                <button class="act-btn" id="cheerClap" disabled>👏 拍手</button>
+                <button class="act-btn" id="cheerHeart" disabled>💖 送愛心</button>
+                <button class="act-btn" id="cheerEncore" disabled>✨ 安可！</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Tab -->
+          <div class="view" id="view-chat">
+            <div class="card chat-card">
+              <h3>跟她說說話</h3>
+              <div class="chat-log" id="chatLog"></div>
+              <div class="chat-chips" id="chatChips">
+                <button class="chip" data-msg="你好可愛">你好可愛</button>
+                <button class="chip" data-msg="今天過得好嗎">今天過得好嗎</button>
+                <button class="chip" data-msg="換衣服">換衣服</button>
+                <button class="chip" data-msg="想吃點心">想吃點心</button>
+                <button class="chip" data-msg="我愛你">我愛你</button>
+              </div>
+              <form class="chat-form" id="chatForm">
+                <input type="text" id="chatInput" placeholder="打字跟她聊聊天…" maxlength="80" autocomplete="off">
+                <button type="submit" class="primary-btn">送出</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- RPS Mini-Game Tab -->
+          <div class="view" id="view-rps">
+            <div class="card">
+              <h3>猜拳小遊戲</h3>
+              <p class="mode-status" id="rpsStatus">贏了會加很多親密度喔！出拳吧～</p>
+              <div class="rps-arena">
+                <div class="rps-box">
+                  <small>她出</small>
+                  <div class="rps-hand" id="rpsDollHand">❓</div>
+                </div>
+                <div class="rps-vs">VS</div>
+                <div class="rps-box">
+                  <small>你出</small>
+                  <div class="rps-hand" id="rpsUserHand">❓</div>
+                </div>
+              </div>
+              <div class="rps-btns">
+                <button class="act-btn rps-pick" data-rps="rock">✊ 石頭</button>
+                <button class="act-btn rps-pick" data-rps="paper">🖐 布</button>
+                <button class="act-btn rps-pick" data-rps="scissors">✌️ 剪刀</button>
+              </div>
+              <div class="rps-score">戰績：<b id="rpsScore">0 勝 0 敗 0 平</b></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/doll.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
