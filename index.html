@@ -66,27 +66,54 @@
     }
 
     body.is-night {
-      --bg-page: #191528;
-      --bg-card: #241f38;
-      --bg-soft: #2e2747;
-      --bg-chip: #3a3159;
-      --text-main: #f6ecf5;
-      --text-sub: #c6b5d4;
+      --bg-page: #23192d;
+      --bg-card: #2f233b;
+      --bg-soft: #3a2c48;
+      --bg-chip: #4a375c;
+      --text-main: #fff4fa;
+      --text-sub: #d7c0db;
       --accent: #ff8fb8;
       --accent-strong: #ff6fa3;
-      --accent-soft: #4e375e;
-      --border: #3d335c;
-      --shadow: 0 12px 34px rgba(6, 4, 18, 0.55);
+      --accent-soft: #593e68;
+      --border: #4d3b61;
+      --shadow: 0 12px 34px rgba(10, 5, 22, 0.5);
 
-      --wall-top: #211b3b;
-      --wall-mid: #2b234a;
-      --wall-floor: #211a36;
-      --rug-a: #49386b;
-      --rug-b: #3a2c57;
-      --window-sky-top: #0c1028;
-      --window-sky-bot: #1f2552;
-      --bulb-glow: rgba(255, 211, 114, 0.9);
+      --window-sky-top: #0d122e;
+      --window-sky-bot: #222a5c;
+      --bulb-glow: rgba(255, 211, 114, 0.95);
       --bulb-color: #ffe28a;
+    }
+
+    body.is-night.room-cream {
+      --wall-top: #352136;
+      --wall-mid: #442a45;
+      --wall-floor: #2d1b2f;
+      --rug-a: #683e63;
+      --rug-b: #543151;
+    }
+
+    body.is-night.room-peach {
+      --wall-top: #3b2624;
+      --wall-mid: #4c312e;
+      --wall-floor: #301f1d;
+      --rug-a: #734b41;
+      --rug-b: #5e3c34;
+    }
+
+    body.is-night.room-mint {
+      --wall-top: #1a3338;
+      --wall-mid: #23444a;
+      --wall-floor: #15292d;
+      --rug-a: #2f5e64;
+      --rug-b: #244a4f;
+    }
+
+    body.is-night.room-starry {
+      --wall-top: #1e1942;
+      --wall-mid: #2a2359;
+      --wall-floor: #181436;
+      --rug-a: #463b82;
+      --rug-b: #362d69;
     }
 
     * {
@@ -131,18 +158,18 @@
     /* Stage Column */
     .stage-column {
       position: relative;
-      flex: 0 0 47dvh;
-      min-height: 290px;
-      max-height: 440px;
-      padding: 10px 12px 6px;
+      flex: 0 0 43dvh;
+      min-height: 255px;
+      max-height: 430px;
+      padding: 8px 12px 6px;
       display: flex;
       flex-direction: column;
       transition: flex-basis 0.25s ease, min-height 0.25s ease;
     }
 
     body.keyboard-open .stage-column {
-      flex: 0 0 34dvh;
-      min-height: 205px;
+      flex: 0 0 33dvh;
+      min-height: 195px;
     }
 
     .stage-frame {
@@ -245,6 +272,20 @@
     }
 
     body.is-night .window-cloud { opacity: 0; }
+
+    .window-sun {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      top: 12px;
+      right: 14px;
+      background: radial-gradient(circle, #fff7b8 0%, #ffd36b 75%);
+      box-shadow: 0 0 12px rgba(255, 214, 102, 0.85);
+      transition: opacity 0.6s ease;
+    }
+
+    body.is-night .window-sun { opacity: 0; }
 
     .window-moon {
       position: absolute;
@@ -521,13 +562,86 @@
 
     .doll-viewport {
       position: relative;
-      height: 82%;
-      aspect-ratio: 9 / 16;
-      max-width: 88%;
+      height: 84%;
+      aspect-ratio: 1 / 1;
+      max-width: 90%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       pointer-events: auto;
+    }
+
+    .stage-frame.in-bedroom .doll-wrap {
+      padding-bottom: 4%;
+    }
+
+    .stage-frame.in-bedroom .doll-viewport {
+      height: 78%;
+      aspect-ratio: 1 / 1;
+      max-width: 92%;
+    }
+
+    /* Hair Accessories actually worn on her head */
+    .head-accessories {
+      position: absolute;
+      top: 2%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58%;
+      height: 22%;
+      z-index: 9;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      animation: accFloat 3.2s ease-in-out infinite;
+    }
+
+    .stage-frame.in-bedroom .head-accessories {
+      opacity: 0;
+    }
+
+    .acc-item {
+      position: absolute;
+      font-size: 18px;
+      filter: drop-shadow(0 2px 3px rgba(90, 35, 65, 0.25));
+    }
+
+    .acc-bow   { left: 10%; top: 28%; transform: rotate(-16deg); }
+    .acc-star  { right: 12%; top: 26%; transform: rotate(14deg); }
+    .acc-berry { left: 22%; top: 52%; font-size: 15px; }
+    .acc-crown { left: 50%; top: -4%; transform: translateX(-50%); font-size: 19px; }
+
+    @keyframes accFloat {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -2px); }
+    }
+
+    /* Non-blocking Milestone Toast */
+    .milestone-toast {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 14;
+      background: rgba(255, 255, 255, 0.96);
+      color: #5a2d44;
+      border: 2px solid #ff8fb8;
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(173, 94, 128, 0.25);
+      max-width: 88%;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .milestone-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     #dollCanvas {
@@ -756,22 +870,47 @@
       gap: 5px;
     }
 
-    /* Speech Bubble */
+    /* Speech Bubble (warm white rounded bubble with pointer tail) */
     .speech-bubble {
-      margin-top: 6px;
+      position: relative;
+      margin-top: 8px;
       padding: 9px 14px;
-      border-radius: 16px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      box-shadow: 0 4px 12px rgba(173, 94, 128, 0.08);
-      font-size: 14px;
+      border-radius: 18px;
+      background: #ffffff;
+      color: #4f3140;
+      border: 1.5px solid #f4cfe0;
+      box-shadow: 0 4px 14px rgba(173, 94, 128, 0.12);
+      font-size: 13.5px;
       line-height: 1.45;
-      color: var(--text-main);
-      min-height: 40px;
+      min-height: 38px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-left: 1.5px solid #f4cfe0;
+      border-top: 1.5px solid #f4cfe0;
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    body.is-night .speech-bubble {
+      background: #fff7fc;
+      color: #4a2e42;
+      border-color: #d8b5d6;
+    }
+
+    body.is-night .speech-bubble::before {
+      background: #fff7fc;
+      border-color: #d8b5d6;
     }
 
     .speech-text {
@@ -1328,6 +1467,7 @@
           </div>
 
           <div class="room-window">
+            <div class="window-sun"></div>
             <div class="window-cloud"></div>
             <div class="window-moon"></div>
             <div class="window-star" style="top:18px;left:18px;"></div>
@@ -1384,8 +1524,9 @@
         <div class="doll-shadow" aria-hidden="true"></div>
         <div class="doll-wrap">
           <div class="doll-viewport" id="dollViewport">
-            <canvas id="dollCanvas" width="360" height="640"></canvas>
+            <canvas id="dollCanvas" width="420" height="420"></canvas>
             <img id="dollPlaceholder" src="./assets/ref-pet.png" alt="互動玩偶" />
+            <div class="head-accessories" id="headAccessories" aria-hidden="true"></div>
             <div class="hotspots" id="dollHotspots">
               <button type="button" class="hotspot-btn hs-cherry" data-body="cherry" aria-label="點頭頂櫻桃"></button>
               <button type="button" class="hotspot-btn hs-ear-l" data-body="ears" aria-label="點左熊耳"></button>
@@ -1411,6 +1552,7 @@
 
         <div class="nye-countdown" id="nyeCountdown" aria-live="assertive">10</div>
         <div class="nye-banner" id="nyeBanner">🎉 新年快樂 🎉</div>
+        <div class="milestone-toast" id="milestoneToast" role="status" aria-live="polite"></div>
         <button type="button" class="audio-unlock-pill" id="audioUnlockPill">♪ 點一下補播新年音樂</button>
 
         <div class="clip-badge" id="clipBadge">待機中</div>
@@ -1430,15 +1572,15 @@
       <div class="status-bar">
         <div class="status-top">
           <div class="doll-name-wrap">
-            <span id="displayName">小奶油</span>
+            <span id="displayName">小玩偶</span>
             <span class="mood-tag" id="moodLabel">開心</span>
           </div>
           <div class="accessory-badges" id="accessoryBadges" title="親密度解鎖髮飾"></div>
         </div>
         <div class="stat-grid">
           <div class="stat-item">
-            <div class="stat-head"><span>親密</span><span id="valIntimacy">10</span></div>
-            <div class="stat-track"><div class="stat-fill fill-intimacy" id="barIntimacy" style="width:10%"></div></div>
+            <div class="stat-head"><span>親密</span><span id="valIntimacy">0</span></div>
+            <div class="stat-track"><div class="stat-fill fill-intimacy" id="barIntimacy" style="width:0%"></div></div>
           </div>
           <div class="stat-item">
             <div class="stat-head"><span>飽足</span><span id="valFullness">65</span></div>
@@ -1602,13 +1744,6 @@
                 <input type="text" class="text-input" id="nameInput" maxlength="10" placeholder="輸入新名字（最多 10 字）" />
                 <button type="submit" class="primary-btn">改名</button>
               </form>
-            </div>
-
-            <div class="setting-block">
-              <h2 class="section-title">動畫素材狀態</h2>
-              <p class="section-hint" id="assetStatusText">
-                目前使用 4 套服裝高解析去背參考立繪（佔位圖）。將 360×640 綠幕／藍幕 MP4 放入 <code>assets/</code> 後，會自動以 WebGL 即時去背播放。
-              </p>
             </div>
 
             <div class="setting-block">
@@ -1831,9 +1966,25 @@
         sleep: "躺床睡覺中"
       };
 
-      // Per-clip alignment table (centerX offset, footY offset, scale) for MP4 chromakey playback
+      // Per-clip alignment table (centerX offset, footY offset, scale)
       const CLIP_ALIGN = {
         default: { x: 0, y: 0, scale: 1.0 }
+      };
+
+      // Available generated chroma-key sprite sheets in assets/sheets/
+      const AVAILABLE_SHEETS = {
+        "pet-idle":         { src: "./assets/sheets/pet-idle.jpg",         cols: 3, rows: 3, fps: 4.5, keyMode: 0 },
+        "pet-wave":         { src: "./assets/sheets/pet-wave.jpg",         cols: 3, rows: 3, fps: 5.5, keyMode: 0 },
+        "pet-nuzzle":       { src: "./assets/sheets/pet-nuzzle.jpg",       cols: 3, rows: 3, fps: 4.8, keyMode: 0 },
+        "pet-laugh":        { src: "./assets/sheets/pet-laugh.jpg",        cols: 3, rows: 3, fps: 6.0, keyMode: 0 },
+        "pet-stretch":      { src: "./assets/sheets/pet-stretch.jpg",      cols: 3, rows: 3, fps: 4.2, keyMode: 0 },
+        "pet-dance":        { src: "./assets/sheets/pet-dance.jpg",        cols: 3, rows: 3, fps: 6.0, keyMode: 0 },
+        "pet-danceCandy":   { src: "./assets/sheets/pet-danceCandy.jpg",   cols: 3, rows: 3, fps: 6.2, keyMode: 0 },
+        "pet-danceWaltz":   { src: "./assets/sheets/pet-danceWaltz.jpg",   cols: 3, rows: 3, fps: 4.6, keyMode: 0 },
+        "pet-danceLullaby": { src: "./assets/sheets/pet-danceLullaby.jpg", cols: 3, rows: 3, fps: 3.6, keyMode: 0 },
+        "pet-cake":         { src: "./assets/sheets/pet-cake.jpg",         cols: 3, rows: 3, fps: 4.2, keyMode: 0 },
+        "pet-cookie":       { src: "./assets/sheets/pet-cookie.jpg",       cols: 3, rows: 3, fps: 4.2, keyMode: 0 },
+        "pajama-sleep":     { src: "./assets/sheets/pajama-sleep.jpg",     cols: 3, rows: 2, fps: 2.4, keyMode: 0 }
       };
 
       /* ============================================================
@@ -1842,8 +1993,8 @@
       function defaultState() {
         return {
           version: 2,
-          name: "小奶油",
-          intimacy: 10,
+          name: "小玩偶",
+          intimacy: 0,
           unlockedRewards: [],
           fullness: 65,
           mood: 75,
@@ -1899,7 +2050,7 @@
           if (!OUTFITS[merged.outfit]) merged.outfit = "pet";
           if (!ROOMS[merged.room]) merged.room = "cream";
           if (!DANCES.some(d => d.id === merged.selectedSong)) merged.selectedSong = "danceCandy";
-          merged.intimacy = clamp(Number(merged.intimacy) || 10, 0, 100);
+          merged.intimacy = clamp(Number.isFinite(Number(parsed.intimacy)) ? Number(parsed.intimacy) : 0, 0, 100);
           merged.fullness = clamp(Number(merged.fullness) || 65, 0, 100);
           merged.mood = clamp(Number(merged.mood) || 75, 0, 100);
           merged.energy = clamp(Number(merged.energy) || 80, 0, 100);
@@ -2227,7 +2378,7 @@
       const synth = new MusicBoxSynth();
 
       /* ============================================================
-         6. WEBGL CHROMAKEY + DESPILL VIDEO ENGINE (with clean fallback)
+         6. WEBGL CHROMAKEY + DESPILL ANIMATION ENGINE (Sprite Sheets + MP4)
          ============================================================ */
       class ChromakeyPlayer {
         constructor(canvas, placeholderImg) {
@@ -2235,14 +2386,29 @@
           this.placeholderImg = placeholderImg;
           this.gl = null;
           this.program = null;
-          this.usingVideo = false;
+          this.activeMode = "none"; // "sheet" | "video" | "none"
           this.availabilityCache = new Map();
+          this.sheetCache = new Map();
           this.slots = [this._makeSlot(), this._makeSlot()];
           this.activeIdx = 0;
           this.fadeStartMs = 0;
-          this.fadeDurationMs = 220;
+          this.fadeDurationMs = 180;
           this.rafId = null;
           this._initWebGL();
+          this.preloadAll();
+        }
+
+        preloadAll() {
+          Object.values(OUTFITS).forEach(o => {
+            const img = new Image();
+            img.src = o.refImg;
+          });
+          Object.entries(AVAILABLE_SHEETS).forEach(([key, cfg]) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => { this.sheetCache.set(key, { img, cfg }); };
+            img.src = cfg.src;
+          });
         }
 
         _makeSlot() {
@@ -2253,7 +2419,20 @@
           v.setAttribute("playsinline", "");
           v.crossOrigin = "anonymous";
           v.preload = "auto";
-          return { video: v, key: "", keyMode: 0, align: CLIP_ALIGN.default, ready: false, tex: null };
+          return {
+            kind: "none",
+            video: v,
+            sheetImg: null,
+            sheetCfg: null,
+            sheetStartMs: 0,
+            playbackRate: 1.0,
+            key: "",
+            keyMode: 0,
+            align: CLIP_ALIGN.default,
+            ready: false,
+            tex: null,
+            uploaded: false
+          };
         }
 
         _initWebGL() {
@@ -2279,37 +2458,42 @@
               uniform float uKeyModeB;
               uniform vec3 uAlignA;
               uniform vec3 uAlignB;
+              uniform vec4 uRectA;
+              uniform vec4 uRectB;
 
-              vec4 chromaSample(sampler2D tex, vec2 uv, float keyMode, vec3 align) {
+              vec4 chromaSample(sampler2D tex, vec2 uv, float keyMode, vec3 align, vec4 rect) {
                 vec2 p = (uv - vec2(0.5, 1.0)) / align.z + vec2(0.5 - align.x, 1.0 - align.y);
                 if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) return vec4(0.0);
-                vec4 c = texture2D(tex, p);
+                // Inset cell UV slightly by 0.5% to prevent adjacent cell bleed
+                vec2 inset = p * 0.99 + 0.005;
+                vec2 suv = rect.xy + inset * rect.zw;
+                vec4 c = texture2D(tex, suv);
                 float keyVal, maxOther;
                 if (keyMode < 0.5) {
-                  // Green screen #00FF00 + despill
+                  // Green screen #00FF00 + strong despill
                   maxOther = max(c.r, c.b);
                   keyVal = c.g - maxOther;
-                  float alpha = 1.0 - smoothstep(0.08, 0.30, keyVal);
+                  float alpha = 1.0 - smoothstep(0.06, 0.26, keyVal);
                   float spill = max(0.0, c.g - maxOther);
-                  c.g -= spill * 0.75;
-                  return vec4(c.rgb, alpha);
+                  c.g -= spill * 0.85;
+                  return vec4(c.rgb * alpha, alpha);
                 } else {
-                  // Blue screen #0000FF + despill (for mint sweater)
+                  // Blue screen #0000FF + strong despill (for mint sweater)
                   maxOther = max(c.r, c.g);
                   keyVal = c.b - maxOther;
-                  float alpha = 1.0 - smoothstep(0.08, 0.30, keyVal);
+                  float alpha = 1.0 - smoothstep(0.06, 0.26, keyVal);
                   float spill = max(0.0, c.b - maxOther);
-                  c.b -= spill * 0.75;
-                  return vec4(c.rgb, alpha);
+                  c.b -= spill * 0.85;
+                  return vec4(c.rgb * alpha, alpha);
                 }
               }
 
               void main() {
-                vec4 colA = chromaSample(uTexA, vUv, uKeyModeA, uAlignA);
+                vec4 colA = chromaSample(uTexA, vUv, uKeyModeA, uAlignA, uRectA);
                 if (uMix <= 0.001) {
                   gl_FragColor = colA;
                 } else {
-                  vec4 colB = chromaSample(uTexB, vUv, uKeyModeB, uAlignB);
+                  vec4 colB = chromaSample(uTexB, vUv, uKeyModeB, uAlignB, uRectB);
                   gl_FragColor = mix(colA, colB, uMix);
                 }
               }
@@ -2361,6 +2545,8 @@
             this.uKeyModeB = gl.getUniformLocation(prog, "uKeyModeB");
             this.uAlignA = gl.getUniformLocation(prog, "uAlignA");
             this.uAlignB = gl.getUniformLocation(prog, "uAlignB");
+            this.uRectA = gl.getUniformLocation(prog, "uRectA");
+            this.uRectB = gl.getUniformLocation(prog, "uRectB");
           } catch (e) {
             this.gl = null;
           }
@@ -2370,15 +2556,40 @@
           const outfit = OUTFITS[outfitId] || OUTFITS.pet;
           const mappedAction = (action === "hug") ? "nuzzle" : action;
           const clipKey = `${outfit.prefix}-${mappedAction}`;
-          const src = `./assets/${clipKey}.mp4`;
 
-          // Always keep placeholder synced to exact outfit
           if (this.placeholderImg.getAttribute("src") !== outfit.refImg) {
             this.placeholderImg.src = outfit.refImg;
           }
 
+          if (!this.gl) {
+            this._showPlaceholder(outfit, action);
+            return;
+          }
+
+          // 1. Prefer pre-generated chroma-key sprite sheet if available
+          const sheetCfg = AVAILABLE_SHEETS[clipKey];
+          if (sheetCfg) {
+            const cached = this.sheetCache.get(clipKey);
+            if (cached) {
+              this._activateSheet(clipKey, cached.img, cached.cfg, playbackRate);
+            } else {
+              const img = new Image();
+              img.crossOrigin = "anonymous";
+              img.onload = () => {
+                this.sheetCache.set(clipKey, { img, cfg: sheetCfg });
+                if (rt.displayOutfit === outfitId && ((rt.currentAction === "hug" ? "nuzzle" : rt.currentAction) === mappedAction)) {
+                  this._activateSheet(clipKey, img, sheetCfg, playbackRate);
+                }
+              };
+              img.onerror = () => this._showPlaceholder(outfit, action);
+              img.src = sheetCfg.src;
+            }
+            return;
+          }
+
+          // 2. Otherwise try MP4 video in assets/{prefix}-{action}.mp4
           const known = this.availabilityCache.get(clipKey);
-          if (known === false || !this.gl) {
+          if (known === false) {
             this._showPlaceholder(outfit, action);
             return;
           }
@@ -2387,12 +2598,14 @@
           const nextSlot = this.slots[nextIdx];
           const curSlot = this.slots[this.activeIdx];
 
-          if (curSlot.key === clipKey && curSlot.ready && this.usingVideo) {
+          if (curSlot.key === clipKey && curSlot.ready && curSlot.kind === "video") {
             curSlot.video.playbackRate = playbackRate;
             return;
           }
 
+          nextSlot.kind = "video";
           nextSlot.ready = false;
+          nextSlot.uploaded = false;
           nextSlot.key = clipKey;
           nextSlot.keyMode = outfit.keyMode;
           nextSlot.align = CLIP_ALIGN[clipKey] || CLIP_ALIGN[outfit.prefix] || CLIP_ALIGN.default;
@@ -2407,15 +2620,14 @@
             v.playbackRate = playbackRate;
             v.play().catch(() => {});
             this.fadeStartMs = performance.now();
-            this.usingVideo = true;
+            this.activeMode = "video";
             this.canvas.style.display = "block";
             this.placeholderImg.style.display = "none";
             dom.stageFrame.classList.remove("placeholder-sleep");
-            dom.assetStatusText.textContent = "已偵測到 MP4 動畫素材，正以 WebGL 即時去背播放。";
             this._startLoop();
             setTimeout(() => {
               this.activeIdx = nextIdx;
-              if (curSlot.video && curSlot !== nextSlot) curSlot.video.pause();
+              if (curSlot.kind === "video" && curSlot !== nextSlot) curSlot.video.pause();
             }, this.fadeDurationMs + 30);
           };
 
@@ -2424,12 +2636,43 @@
             this._showPlaceholder(outfit, action);
           };
 
-          v.src = src;
+          v.src = `./assets/${clipKey}.mp4`;
           v.load();
         }
 
+        _activateSheet(clipKey, img, cfg, playbackRate) {
+          const curSlot = this.slots[this.activeIdx];
+          if (curSlot.key === clipKey && curSlot.ready && curSlot.kind === "sheet" && this.activeMode === "sheet") {
+            curSlot.playbackRate = playbackRate;
+            return;
+          }
+          const nextIdx = 1 - this.activeIdx;
+          const nextSlot = this.slots[nextIdx];
+          nextSlot.kind = "sheet";
+          nextSlot.sheetImg = img;
+          nextSlot.sheetCfg = cfg;
+          nextSlot.sheetStartMs = performance.now();
+          nextSlot.playbackRate = playbackRate;
+          nextSlot.key = clipKey;
+          nextSlot.keyMode = cfg.keyMode;
+          nextSlot.align = CLIP_ALIGN[clipKey] || CLIP_ALIGN.default;
+          nextSlot.ready = true;
+          nextSlot.uploaded = false;
+
+          this.fadeStartMs = performance.now();
+          this.activeMode = "sheet";
+          this.canvas.style.display = "block";
+          this.placeholderImg.style.display = "none";
+          dom.stageFrame.classList.remove("placeholder-sleep");
+          this._startLoop();
+          setTimeout(() => {
+            this.activeIdx = nextIdx;
+            if (curSlot.kind === "video" && curSlot !== nextSlot) curSlot.video.pause();
+          }, this.fadeDurationMs + 25);
+        }
+
         _showPlaceholder(outfit, action) {
-          this.usingVideo = false;
+          this.activeMode = "none";
           this.canvas.style.display = "none";
           this.placeholderImg.style.display = "block";
           this.placeholderImg.src = outfit.refImg;
@@ -2440,10 +2683,21 @@
           }
         }
 
+        _getSlotRect(slot, now) {
+          if (slot.kind !== "sheet" || !slot.sheetCfg) return [0, 0, 1, 1];
+          const { cols, rows, fps } = slot.sheetCfg;
+          const total = cols * rows;
+          const elapsedSec = (now - slot.sheetStartMs) / 1000;
+          const idx = Math.floor(elapsedSec * fps * (slot.playbackRate || 1)) % total;
+          const c = idx % cols;
+          const r = Math.floor(idx / cols);
+          return [c / cols, r / rows, 1 / cols, 1 / rows];
+        }
+
         _startLoop() {
           if (this.rafId) return;
           const render = (now) => {
-            if (!this.usingVideo || !this.gl) {
+            if (this.activeMode === "none" || !this.gl) {
               this.rafId = null;
               return;
             }
@@ -2452,24 +2706,33 @@
             const slotB = this.slots[1 - this.activeIdx];
 
             let mixVal = 0;
-            if (slotB.ready && this.fadeStartMs > 0) {
+            if (slotB.ready && this.fadeStartMs > 0 && slotA.ready) {
               mixVal = clamp((now - this.fadeStartMs) / this.fadeDurationMs, 0, 1);
+            } else if (!slotA.ready && slotB.ready) {
+              mixVal = 1.0;
             }
 
             gl.viewport(0, 0, this.canvas.width, this.canvas.height);
             gl.clearColor(0, 0, 0, 0);
             gl.clear(gl.COLOR_BUFFER_BIT);
 
-            if (slotA.ready && slotA.video.readyState >= 2) {
-              gl.activeTexture(gl.TEXTURE0);
-              gl.bindTexture(gl.TEXTURE_2D, slotA.tex);
-              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, slotA.video);
-            }
-            if (slotB.ready && slotB.video.readyState >= 2) {
-              gl.activeTexture(gl.TEXTURE1);
-              gl.bindTexture(gl.TEXTURE_2D, slotB.tex);
-              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, slotB.video);
-            }
+            const bindSlot = (slot, unit) => {
+              if (!slot.ready) return;
+              gl.activeTexture(unit);
+              gl.bindTexture(gl.TEXTURE_2D, slot.tex);
+              if (slot.kind === "video" && slot.video.readyState >= 2) {
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, slot.video);
+              } else if (slot.kind === "sheet" && slot.sheetImg && !slot.uploaded) {
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, slot.sheetImg);
+                slot.uploaded = true;
+              }
+            };
+
+            bindSlot(slotA, gl.TEXTURE0);
+            bindSlot(slotB, gl.TEXTURE1);
+
+            const rA = this._getSlotRect(slotA, now);
+            const rB = this._getSlotRect(slotB, now);
 
             gl.uniform1i(this.uTexA, 0);
             gl.uniform1i(this.uTexB, 1);
@@ -2478,6 +2741,8 @@
             gl.uniform1f(this.uKeyModeB, slotB.keyMode);
             gl.uniform3f(this.uAlignA, slotA.align.x, slotA.align.y, slotA.align.scale);
             gl.uniform3f(this.uAlignB, slotB.align.x, slotB.align.y, slotB.align.scale);
+            gl.uniform4f(this.uRectA, rA[0], rA[1], rA[2], rA[3]);
+            gl.uniform4f(this.uRectB, rB[0], rB[1], rB[2], rB[3]);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
             this.rafId = requestAnimationFrame(render);
@@ -2584,11 +2849,13 @@
         floatLayer: document.getElementById("floatLayer"),
         dollCanvas: document.getElementById("dollCanvas"),
         dollPlaceholder: document.getElementById("dollPlaceholder"),
+        headAccessories: document.getElementById("headAccessories"),
         dollHotspots: document.getElementById("dollHotspots"),
         soundToggleBtn: document.getElementById("soundToggleBtn"),
         timePhaseBadge: document.getElementById("timePhaseBadge"),
         nyeCountdown: document.getElementById("nyeCountdown"),
         nyeBanner: document.getElementById("nyeBanner"),
+        milestoneToast: document.getElementById("milestoneToast"),
         audioUnlockPill: document.getElementById("audioUnlockPill"),
         clipBadge: document.getElementById("clipBadge"),
         backSleepBtn: document.getElementById("backSleepBtn"),
@@ -2626,7 +2893,6 @@
         roomGrid: document.getElementById("roomGrid"),
         nameForm: document.getElementById("nameForm"),
         nameInput: document.getElementById("nameInput"),
-        assetStatusText: document.getElementById("assetStatusText"),
         resetBtn: document.getElementById("resetBtn"),
         resetCancelBtn: document.getElementById("resetCancelBtn")
       };
@@ -2704,19 +2970,30 @@
         const prev = state.intimacy;
         state.intimacy = clamp(state.intimacy + gain, 0, 100);
 
-        // Check intimacy milestones 20 / 40 / 60 / 85
+        // Check intimacy milestones 20 / 40 / 60 / 85 (non-blocking toast so it never overwrites current action speech)
         for (const m of MILESTONES) {
           if (prev < m.at && state.intimacy >= m.at && !state.unlockedRewards.includes(m.id)) {
             state.unlockedRewards.push(m.id);
             synth.playChime("milestone");
             spawnFloat([m.icon, "✨", "💗"], 6);
-            setTimeout(() => setSpeech(m.line), 450);
+            showMilestoneToast(`${m.icon} 解鎖「${m.name}」！${m.line}`);
           }
         }
         saveState();
         renderStatus();
         renderFoodGrid();
         renderMilestones();
+      }
+
+      let milestoneToastTimer = null;
+      function showMilestoneToast(text) {
+        if (!dom.milestoneToast) return;
+        dom.milestoneToast.textContent = text;
+        dom.milestoneToast.classList.add("visible");
+        if (milestoneToastTimer) clearTimeout(milestoneToastTimer);
+        milestoneToastTimer = setTimeout(() => {
+          dom.milestoneToast.classList.remove("visible");
+        }, 5200);
       }
 
       function adjustStats({ fullness = 0, mood = 0, energy = 0 }) {
@@ -3822,6 +4099,15 @@
           .filter(m => state.unlockedRewards.includes(m.id))
           .map(m => `<span title="${m.name}">${m.icon}</span>`)
           .join("");
+
+        // Actually wear unlocked accessories on her head
+        if (dom.headAccessories) {
+          const classMap = { bow: "acc-bow", star: "acc-star", berry: "acc-berry", crown: "acc-crown" };
+          dom.headAccessories.innerHTML = MILESTONES
+            .filter(m => state.unlockedRewards.includes(m.id))
+            .map(m => `<span class="acc-item ${classMap[m.id] || ""}" title="${m.name}">${m.icon}</span>`)
+            .join("");
+        }
       }
 
       function renderFoodGrid() {
@@ -3856,11 +4142,17 @@
       }
 
       function renderOutfitGrid() {
+        const autoPajama = (rt.displayOutfit === "pajama" && state.outfit !== "pajama" && rt.isNight);
         dom.outfitGrid.innerHTML = Object.values(OUTFITS).map(o => {
-          const active = state.outfit === o.id;
+          const wornNow = rt.displayOutfit === o.id;
+          const savedDay = state.outfit === o.id;
+          let badge = "";
+          if (wornNow && autoPajama && o.id === "pajama") badge = "目前穿著（夜間自動換上）";
+          else if (wornNow) badge = "✓ 目前穿著";
+          else if (savedDay && autoPajama) badge = "白天預設";
           return `
-            <button type="button" class="action-btn ${active ? "selected" : ""}" data-outfit="${o.id}">
-              <span class="title"><span>${o.name}</span><span>${active ? "✓" : ""}</span></span>
+            <button type="button" class="action-btn ${wornNow ? "selected" : ""}" data-outfit="${o.id}">
+              <span class="title"><span>${o.name}</span><span style="font-size:11px;color:var(--accent-strong);">${badge}</span></span>
               <span class="sub">${o.desc}</span>
             </button>
           `;
@@ -3915,10 +4207,14 @@
 
       function switchTab(tabId) {
         touchActivity();
+        if (rt.isDancing && (tabId === "feed" || tabId === "rps" || tabId === "settings")) {
+          stopDance(true);
+        }
         rt.activeTab = tabId;
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
         document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === `pane-${tabId}`));
         if (tabId === "feed") maybeGenerateWish();
+        if (tabId === "wardrobe") renderOutfitGrid();
         if (tabId === "chat") {
           renderChatLog();
           dom.panelScroll.scrollTop = dom.panelScroll.scrollHeight;
