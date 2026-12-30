@@ -538,19 +538,19 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 10%;
+      padding-bottom: 3%;
       pointer-events: none;
     }
 
     .doll-shadow {
       position: absolute;
-      bottom: 9%;
+      bottom: 10%;
       left: 50%;
       transform: translateX(-50%);
       width: 112px;
-      height: 20px;
+      height: 18px;
       border-radius: 50%;
-      background: rgba(110, 56, 82, 0.22);
+      background: rgba(110, 56, 82, 0.20);
       filter: blur(4px);
       z-index: 4;
       transition: opacity 0.4s ease;
@@ -562,13 +562,17 @@
 
     .doll-viewport {
       position: relative;
-      height: 84%;
-      aspect-ratio: 1 / 1;
+      height: 86%;
+      aspect-ratio: 9 / 16;
       max-width: 90%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       pointer-events: auto;
+    }
+
+    .doll-viewport.mode-sheet {
+      aspect-ratio: 1 / 1;
     }
 
     .stage-frame.in-bedroom .doll-wrap {
@@ -1971,20 +1975,9 @@
         default: { x: 0, y: 0, scale: 1.0 }
       };
 
-      // Available generated chroma-key sprite sheets in assets/sheets/
+      // Available generated chroma-key sprite sheets (sleep closed-eye bed loop)
       const AVAILABLE_SHEETS = {
-        "pet-idle":         { src: "./assets/sheets/pet-idle.jpg",         cols: 3, rows: 3, fps: 4.5, keyMode: 0 },
-        "pet-wave":         { src: "./assets/sheets/pet-wave.jpg",         cols: 3, rows: 3, fps: 5.5, keyMode: 0 },
-        "pet-nuzzle":       { src: "./assets/sheets/pet-nuzzle.jpg",       cols: 3, rows: 3, fps: 4.8, keyMode: 0 },
-        "pet-laugh":        { src: "./assets/sheets/pet-laugh.jpg",        cols: 3, rows: 3, fps: 6.0, keyMode: 0 },
-        "pet-stretch":      { src: "./assets/sheets/pet-stretch.jpg",      cols: 3, rows: 3, fps: 4.2, keyMode: 0 },
-        "pet-dance":        { src: "./assets/sheets/pet-dance.jpg",        cols: 3, rows: 3, fps: 6.0, keyMode: 0 },
-        "pet-danceCandy":   { src: "./assets/sheets/pet-danceCandy.jpg",   cols: 3, rows: 3, fps: 6.2, keyMode: 0 },
-        "pet-danceWaltz":   { src: "./assets/sheets/pet-danceWaltz.jpg",   cols: 3, rows: 3, fps: 4.6, keyMode: 0 },
-        "pet-danceLullaby": { src: "./assets/sheets/pet-danceLullaby.jpg", cols: 3, rows: 3, fps: 3.6, keyMode: 0 },
-        "pet-cake":         { src: "./assets/sheets/pet-cake.jpg",         cols: 3, rows: 3, fps: 4.2, keyMode: 0 },
-        "pet-cookie":       { src: "./assets/sheets/pet-cookie.jpg",       cols: 3, rows: 3, fps: 4.2, keyMode: 0 },
-        "pajama-sleep":     { src: "./assets/sheets/pajama-sleep.jpg",     cols: 3, rows: 2, fps: 2.4, keyMode: 0 }
+        "pajama-sleep": { src: "./assets/sheets/pajama-sleep.jpg", cols: 3, rows: 2, fps: 2.4, keyMode: 0 }
       };
 
       /* ============================================================
@@ -2399,9 +2392,16 @@
         }
 
         preloadAll() {
+          this.preloadedVideos = [];
           Object.values(OUTFITS).forEach(o => {
             const img = new Image();
             img.src = o.refImg;
+            // Warm browser HTTP cache for each outfit's idle video for instant wardrobe switching
+            const v = document.createElement("video");
+            v.muted = true;
+            v.preload = "auto";
+            v.src = `./assets/${o.prefix}-idle.mp4`;
+            this.preloadedVideos.push(v);
           });
           Object.entries(AVAILABLE_SHEETS).forEach(([key, cfg]) => {
             const img = new Image();
@@ -2566,7 +2566,64 @@
             return;
           }
 
-          // 1. Prefer pre-generated chroma-key sprite sheet if available
+          // 1. Prioritize real 360x640 MP4 video in assets/{prefix}-{action}.mp4
+          const knownMp4 = this.availabilityCache.get(clipKey);
+          if (knownMp4 !== false) {
+            const nextIdx = 1 - this.activeIdx;
+            const nextSlot = this.slots[nextIdx];
+            const curSlot = this.slots[this.activeIdx];
+
+            if (curSlot.key === clipKey && curSlot.ready && curSlot.kind === "video" && this.activeMode === "video") {
+              curSlot.video.playbackRate = playbackRate;
+              return;
+            }
+
+            nextSlot.kind = "video";
+            nextSlot.ready = false;
+            nextSlot.uploaded = false;
+            nextSlot.key = clipKey;
+            nextSlot.keyMode = outfit.keyMode;
+            nextSlot.align = CLIP_ALIGN[clipKey] || CLIP_ALIGN[outfit.prefix] || CLIP_ALIGN.default;
+
+            const v = nextSlot.video;
+            v.onloadeddata = null;
+            v.onerror = null;
+
+            v.onloadeddata = () => {
+              this.availabilityCache.set(clipKey, true);
+              nextSlot.ready = true;
+              v.playbackRate = playbackRate;
+              v.play().catch(() => {});
+              this.canvas.width = 360;
+              this.canvas.height = 640;
+              dom.dollViewport.classList.remove("mode-sheet");
+              this.fadeStartMs = performance.now();
+              this.activeMode = "video";
+              this.canvas.style.display = "block";
+              this.placeholderImg.style.display = "none";
+              dom.stageFrame.classList.remove("placeholder-sleep");
+              this._startLoop();
+              setTimeout(() => {
+                this.activeIdx = nextIdx;
+                if (curSlot.kind === "video" && curSlot !== nextSlot) curSlot.video.pause();
+              }, this.fadeDurationMs + 30);
+            };
+
+            v.onerror = () => {
+              this.availabilityCache.set(clipKey, false);
+              this._playSheetOrPlaceholder(clipKey, outfit, action, playbackRate);
+            };
+
+            v.src = `./assets/${clipKey}.mp4`;
+            v.load();
+            return;
+          }
+
+          // 2. Fallback to sprite sheet if available, else transparent standee
+          this._playSheetOrPlaceholder(clipKey, outfit, action, playbackRate);
+        }
+
+        _playSheetOrPlaceholder(clipKey, outfit, action, playbackRate) {
           const sheetCfg = AVAILABLE_SHEETS[clipKey];
           if (sheetCfg) {
             const cached = this.sheetCache.get(clipKey);
@@ -2577,7 +2634,8 @@
               img.crossOrigin = "anonymous";
               img.onload = () => {
                 this.sheetCache.set(clipKey, { img, cfg: sheetCfg });
-                if (rt.displayOutfit === outfitId && ((rt.currentAction === "hug" ? "nuzzle" : rt.currentAction) === mappedAction)) {
+                const curMapped = rt.currentAction === "hug" ? "nuzzle" : rt.currentAction;
+                if (`${(OUTFITS[rt.displayOutfit] || OUTFITS.pet).prefix}-${curMapped}` === clipKey) {
                   this._activateSheet(clipKey, img, sheetCfg, playbackRate);
                 }
               };
@@ -2586,58 +2644,7 @@
             }
             return;
           }
-
-          // 2. Otherwise try MP4 video in assets/{prefix}-{action}.mp4
-          const known = this.availabilityCache.get(clipKey);
-          if (known === false) {
-            this._showPlaceholder(outfit, action);
-            return;
-          }
-
-          const nextIdx = 1 - this.activeIdx;
-          const nextSlot = this.slots[nextIdx];
-          const curSlot = this.slots[this.activeIdx];
-
-          if (curSlot.key === clipKey && curSlot.ready && curSlot.kind === "video") {
-            curSlot.video.playbackRate = playbackRate;
-            return;
-          }
-
-          nextSlot.kind = "video";
-          nextSlot.ready = false;
-          nextSlot.uploaded = false;
-          nextSlot.key = clipKey;
-          nextSlot.keyMode = outfit.keyMode;
-          nextSlot.align = CLIP_ALIGN[clipKey] || CLIP_ALIGN[outfit.prefix] || CLIP_ALIGN.default;
-
-          const v = nextSlot.video;
-          v.onloadeddata = null;
-          v.onerror = null;
-
-          v.onloadeddata = () => {
-            this.availabilityCache.set(clipKey, true);
-            nextSlot.ready = true;
-            v.playbackRate = playbackRate;
-            v.play().catch(() => {});
-            this.fadeStartMs = performance.now();
-            this.activeMode = "video";
-            this.canvas.style.display = "block";
-            this.placeholderImg.style.display = "none";
-            dom.stageFrame.classList.remove("placeholder-sleep");
-            this._startLoop();
-            setTimeout(() => {
-              this.activeIdx = nextIdx;
-              if (curSlot.kind === "video" && curSlot !== nextSlot) curSlot.video.pause();
-            }, this.fadeDurationMs + 30);
-          };
-
-          v.onerror = () => {
-            this.availabilityCache.set(clipKey, false);
-            this._showPlaceholder(outfit, action);
-          };
-
-          v.src = `./assets/${clipKey}.mp4`;
-          v.load();
+          this._showPlaceholder(outfit, action);
         }
 
         _activateSheet(clipKey, img, cfg, playbackRate) {
@@ -2659,6 +2666,9 @@
           nextSlot.ready = true;
           nextSlot.uploaded = false;
 
+          this.canvas.width = 420;
+          this.canvas.height = 420;
+          dom.dollViewport.classList.add("mode-sheet");
           this.fadeStartMs = performance.now();
           this.activeMode = "sheet";
           this.canvas.style.display = "block";
@@ -2847,6 +2857,7 @@
         stageSpotlight: document.getElementById("stageSpotlight"),
         fireworksCanvas: document.getElementById("fireworksCanvas"),
         floatLayer: document.getElementById("floatLayer"),
+        dollViewport: document.getElementById("dollViewport"),
         dollCanvas: document.getElementById("dollCanvas"),
         dollPlaceholder: document.getElementById("dollPlaceholder"),
         headAccessories: document.getElementById("headAccessories"),
@@ -3053,7 +3064,7 @@
         synth.playChime("cute");
 
         if (part === "head") {
-          playAction("nuzzle", 2800);
+          playAction("nuzzle", 4800);
           spawnFloat(["💗", "✨"], 4);
           adjustStats({ mood: 4 });
           addIntimacy("head", 3);
@@ -3063,7 +3074,7 @@
             "嘿嘿…頭髮要被摸亂了啦，不過我很喜歡。"
           ]));
         } else if (part === "hug") {
-          playAction("hug", 3000);
+          playAction("hug", 4800);
           spawnFloat(["🤍", "💗", "✨"], 5);
           adjustStats({ mood: 6, energy: 2 });
           addIntimacy("hug", 4);
@@ -3073,7 +3084,7 @@
             "嗯～被你抱著感覺整個人都充飽電了。"
           ]));
         } else if (part === "ears") {
-          playAction("laugh", 2500);
+          playAction("laugh", 4800);
           spawnFloat(["🐻", "✨"], 3);
           adjustStats({ mood: 3 });
           addIntimacy("ears", 2);
@@ -3093,7 +3104,7 @@
             "唔…你這樣戳我，我也要偷偷笑出來了。"
           ]));
         } else if (part === "cherry") {
-          playAction("laugh", 2500);
+          playAction("laugh", 4800);
           spawnFloat(["🍒", "✨"], 3);
           adjustStats({ mood: 4 });
           addIntimacy("cherry", 3);
@@ -3103,7 +3114,7 @@
             "點頭頂的櫻桃會帶來好運喔，今天也要順順利利。"
           ]));
         } else {
-          playAction("wave", 2500);
+          playAction("wave", 4800);
           spawnFloat(["👋", "✨"], 3);
           adjustStats({ mood: 3 });
           addIntimacy("wave", 2);
@@ -3186,7 +3197,7 @@
         addIntimacy(`feed-${food.id}`, intimacyGain);
 
         synth.playChime("cute");
-        playAction(food.id, 3800);
+        playAction(food.id, 5000);
         spawnFloat([food.icon, food.favorite ? "💗" : "✨"], 4);
 
         const prefix = woke ? "唔…半夜還有點心吃呀，謝謝你。" : "";
