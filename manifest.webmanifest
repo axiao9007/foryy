@@ -1,0 +1,22 @@
+{
+  "name": "互動玩偶",
+  "short_name": "互動玩偶",
+  "description": "陪你聊天、吃點心、跳舞、跨年的療癒 Q 版互動玩偶",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff4f8",
+  "theme_color": "#ffb7cf",
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

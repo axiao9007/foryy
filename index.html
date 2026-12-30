@@ -1,212 +1,4125 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>櫻桃小兔窩 · 互動小娃娃</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffb7cf" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="互動玩偶" />
+  <title>互動玩偶</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./assets/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg-page: #fff3f8;
+      --bg-card: #ffffff;
+      --bg-soft: #fff7fa;
+      --bg-chip: #ffe8f1;
+      --text-main: #503440;
+      --text-sub: #8a6475;
+      --accent: #ff7ba9;
+      --accent-strong: #f05a8e;
+      --accent-soft: #ffd6e5;
+      --border: #f5d8e4;
+      --shadow: 0 10px 30px rgba(173, 94, 128, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --focus-ring: 0 0 0 3px rgba(255, 107, 158, 0.55);
+
+      /* Room palette defaults (cream) */
+      --wall-top: #ffeef5;
+      --wall-mid: #fff6f9;
+      --wall-floor: #f8dce8;
+      --rug-a: #ffd0e2;
+      --rug-b: #ffe7f1;
+      --window-sky-top: #bce6ff;
+      --window-sky-bot: #eef9ff;
+      --bulb-glow: rgba(255, 224, 145, 0.45);
+      --bulb-color: #fff2b8;
+    }
+
+    body.room-peach {
+      --wall-top: #ffefe2;
+      --wall-mid: #fff8f0;
+      --wall-floor: #f4d8c5;
+      --rug-a: #ffd7bd;
+      --rug-b: #ffede0;
+    }
+
+    body.room-mint {
+      --wall-top: #e7f9f2;
+      --wall-mid: #f4fdf9;
+      --wall-floor: #d3eee3;
+      --rug-a: #c9f0e1;
+      --rug-b: #e6faf2;
+    }
+
+    body.room-starry {
+      --wall-top: #efe8ff;
+      --wall-mid: #f8f4ff;
+      --wall-floor: #dfd3f7;
+      --rug-a: #dbcaff;
+      --rug-b: #efe6ff;
+    }
+
+    body.is-night {
+      --bg-page: #191528;
+      --bg-card: #241f38;
+      --bg-soft: #2e2747;
+      --bg-chip: #3a3159;
+      --text-main: #f6ecf5;
+      --text-sub: #c6b5d4;
+      --accent: #ff8fb8;
+      --accent-strong: #ff6fa3;
+      --accent-soft: #4e375e;
+      --border: #3d335c;
+      --shadow: 0 12px 34px rgba(6, 4, 18, 0.55);
+
+      --wall-top: #211b3b;
+      --wall-mid: #2b234a;
+      --wall-floor: #211a36;
+      --rug-a: #49386b;
+      --rug-b: #3a2c57;
+      --window-sky-top: #0c1028;
+      --window-sky-bot: #1f2552;
+      --bulb-glow: rgba(255, 211, 114, 0.9);
+      --bulb-color: #ffe28a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background 0.5s ease, color 0.4s ease;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* App Layout */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    /* Stage Column */
+    .stage-column {
+      position: relative;
+      flex: 0 0 47dvh;
+      min-height: 290px;
+      max-height: 440px;
+      padding: 10px 12px 6px;
+      display: flex;
+      flex-direction: column;
+      transition: flex-basis 0.25s ease, min-height 0.25s ease;
+    }
+
+    body.keyboard-open .stage-column {
+      flex: 0 0 34dvh;
+      min-height: 205px;
+    }
+
+    .stage-frame {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, var(--wall-top) 0%, var(--wall-mid) 68%, var(--wall-floor) 68%, var(--wall-floor) 100%);
+      transition: background 0.6s ease, border-color 0.4s ease;
+      user-select: none;
+    }
+
+    /* Room Decorations */
+    .room-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .string-lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      z-index: 3;
+    }
+
+    .string-lights svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .light-bulb {
+      fill: var(--bulb-color);
+      filter: drop-shadow(0 0 6px var(--bulb-glow));
+      transition: fill 0.5s ease, filter 0.5s ease;
+    }
+
+    .room-window {
+      position: absolute;
+      top: 34px;
+      right: 16px;
+      width: 96px;
+      height: 92px;
+      border-radius: 16px;
+      border: 4px solid #fff8fb;
+      background: linear-gradient(180deg, var(--window-sky-top), var(--window-sky-bot));
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.45), 0 4px 10px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: background 0.6s ease;
+    }
+
+    body.is-night .room-window {
+      border-color: #463a68;
+    }
+
+    .window-cross-v, .window-cross-h {
+      position: absolute;
+      background: rgba(255, 248, 251, 0.85);
+    }
+
+    body.is-night .window-cross-v, body.is-night .window-cross-h {
+      background: rgba(70, 58, 104, 0.85);
+    }
+
+    .window-cross-v {
+      top: 0; bottom: 0; left: 50%; width: 3px; transform: translateX(-50%);
+    }
+
+    .window-cross-h {
+      left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%);
+    }
+
+    .window-cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      height: 14px;
+      width: 34px;
+      top: 22px;
+      left: 12px;
+      animation: cloudDrift 18s linear infinite;
+    }
+
+    .window-cloud::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      top: -7px;
+      left: 8px;
+    }
+
+    body.is-night .window-cloud { opacity: 0; }
+
+    .window-moon {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      top: 14px;
+      right: 16px;
+      box-shadow: -6px 3px 0 0 #ffe999;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    body.is-night .window-moon { opacity: 1; }
+
+    .window-star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff4b8;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    body.is-night .window-star {
+      opacity: 0.9;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    .room-bookshelf {
+      position: absolute;
+      left: 14px;
+      bottom: 30%;
+      width: 74px;
+      height: 92px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 2px solid rgba(226, 178, 198, 0.55);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    body.is-night .room-bookshelf {
+      background: rgba(54, 44, 84, 0.72);
+      border-color: rgba(114, 96, 160, 0.45);
+    }
+
+    .shelf-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      border-bottom: 3px solid rgba(214, 159, 181, 0.65);
+      padding-bottom: 2px;
+      height: 24px;
+    }
+
+    .book {
+      width: 9px;
+      border-radius: 2px;
+    }
+
+    .room-teddy {
+      position: absolute;
+      right: 18px;
+      bottom: 18%;
+      font-size: 34px;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+      opacity: 0.9;
+    }
+
+    .room-rug {
+      position: absolute;
+      left: 50%;
+      bottom: 6%;
+      transform: translateX(-50%);
+      width: 72%;
+      max-width: 280px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--rug-b) 0%, var(--rug-a) 75%);
+      border: 3px dashed rgba(255, 255, 255, 0.55);
+      transition: background 0.5s ease;
+    }
+
+    /* Bedroom Layer (when sleeping at night) */
+    .bedroom-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      background: linear-gradient(180deg, #1b1633 0%, #261e45 64%, #1d1633 64%, #1a132d 100%);
+    }
+
+    .stage-frame.in-bedroom .bedroom-layer {
+      opacity: 1;
+    }
+
+    .stage-frame.in-bedroom .room-bookshelf,
+    .stage-frame.in-bedroom .room-teddy,
+    .stage-frame.in-bedroom .room-rug {
+      opacity: 0;
+    }
+
+    .bed-nightlight {
+      position: absolute;
+      left: 18px;
+      bottom: 24%;
+      width: 34px;
+      height: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .nightlight-bulb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffe7a3;
+      box-shadow: 0 0 28px 10px rgba(255, 217, 128, 0.45);
+    }
+
+    .nightlight-base {
+      width: 20px;
+      height: 12px;
+      background: #7b5d4c;
+      border-radius: 4px;
+      margin-top: -2px;
+    }
+
+    .bed-frame {
+      position: absolute;
+      left: 50%;
+      bottom: 4%;
+      transform: translateX(-50%);
+      width: 82%;
+      max-width: 300px;
+      height: 112px;
+    }
+
+    .bed-headboard {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 0;
+      height: 54px;
+      background: #6c4d44;
+      border-radius: 18px 18px 4px 4px;
+      border: 3px solid #8a6458;
+    }
+
+    .bed-pillow {
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      top: 18px;
+      height: 36px;
+      background: #f5ebf8;
+      border-radius: 18px;
+      box-shadow: inset 0 -4px 8px rgba(130, 100, 160, 0.18);
+    }
+
+    .bed-mattress {
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      bottom: 0;
+      height: 66px;
+      background: #4e3b6e;
+      border-radius: 16px;
+      border: 3px solid #755b9e;
+    }
+
+    .bed-quilt-front {
+      position: absolute;
+      left: 50%;
+      bottom: 5%;
+      transform: translateX(-50%);
+      width: 78%;
+      max-width: 286px;
+      height: 62px;
+      z-index: 7;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background: linear-gradient(180deg, #ffb6d2 0%, #f594bb 22%, #e67aa8 100%);
+      border-radius: 18px 18px 14px 14px;
+      border-top: 8px solid #ffe4ef;
+      box-shadow: 0 -4px 14px rgba(12, 6, 26, 0.35);
+    }
+
+    .stage-frame.in-bedroom.placeholder-sleep .bed-quilt-front {
+      opacity: 1;
+    }
+
+    /* Behind-Doll Effects Layer (Fireworks, Stage Lights, Floating Symbols) */
+    .fx-behind-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #fireworksCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .stage-spotlight {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    .stage-spotlight.active {
+      opacity: 1;
+    }
+
+    .float-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .float-particle {
+      position: absolute;
+      font-size: 18px;
+      animation: floatUp 3.2s ease-out forwards;
+      opacity: 0;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+    }
+
+    /* Doll Stage Container */
+    .doll-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10%;
+      pointer-events: none;
+    }
+
+    .doll-shadow {
+      position: absolute;
+      bottom: 9%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(110, 56, 82, 0.22);
+      filter: blur(4px);
+      z-index: 4;
+      transition: opacity 0.4s ease;
+    }
+
+    .stage-frame.in-bedroom .doll-shadow {
+      opacity: 0;
+    }
+
+    .doll-viewport {
+      position: relative;
+      height: 82%;
+      aspect-ratio: 9 / 16;
+      max-width: 88%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    #dollCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+      pointer-events: none;
+    }
+
+    #dollPlaceholder {
+      position: relative;
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      transition: opacity 0.24s ease, filter 0.35s ease;
+    }
+
+    .stage-frame.in-bedroom.placeholder-sleep #dollPlaceholder {
+      filter: brightness(0.92);
+    }
+
+    /* Direct Body Hotspots */
+    .hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+    }
+
+    .hotspot-btn {
+      position: absolute;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .hotspot-btn:focus-visible {
+      background: rgba(255, 123, 169, 0.18);
+    }
+
+    .hs-cherry { top: 4%; left: 37%; width: 26%; height: 14%; }
+    .hs-ear-l  { top: 12%; left: 14%; width: 22%; height: 15%; }
+    .hs-ear-r  { top: 12%; right: 14%; width: 22%; height: 15%; }
+    .hs-head   { top: 18%; left: 26%; width: 48%; height: 18%; }
+    .hs-cheek  { top: 36%; left: 25%; width: 50%; height: 14%; }
+    .hs-hug    { top: 52%; left: 22%; width: 56%; height: 34%; border-radius: 28px; }
+
+    /* Sleep Zzz overlay */
+    .sleep-zzz {
+      position: absolute;
+      top: 16%;
+      right: 18%;
+      z-index: 9;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffe9a8;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .stage-frame.in-bedroom .sleep-zzz {
+      opacity: 1;
+      animation: zzzFloat 2.8s ease-in-out infinite;
+    }
+
+    /* Stage Top Overlays */
+    .stage-top-bar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+    }
+
+    body.is-night .mini-pill {
+      background: rgba(36, 31, 56, 0.84);
+      color: #f6ecf5;
+    }
+
+    .mini-pill.static {
+      cursor: default;
+    }
+
+    .nye-countdown {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 12;
+      font-size: 56px;
+      line-height: 1;
+      font-weight: 900;
+      color: #ffe77a;
+      text-shadow: 0 4px 16px rgba(255, 92, 148, 0.75), 0 0 24px rgba(255, 224, 102, 0.8);
+      display: none;
+      pointer-events: none;
+    }
+
+    .nye-countdown.active {
+      display: block;
+      animation: popCount 0.9s ease;
+    }
+
+    .nye-banner {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff5f96, #ffb84d);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      box-shadow: 0 6px 20px rgba(255, 95, 150, 0.45);
+      display: none;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .nye-banner.active {
+      display: block;
+    }
+
+    .audio-unlock-pill {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 13;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #ffe48f;
+      background: rgba(34, 24, 54, 0.9);
+      color: #ffeaa0;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    .audio-unlock-pill.active {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Action / Placeholder Subtle Badge */
+    .clip-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      z-index: 9;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    body.is-night .clip-badge {
+      background: rgba(36, 31, 56, 0.78);
+    }
+
+    /* Night Go-Back-to-Sleep Button (single fixed pill, never blocks doll face) */
+    .back-sleep-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      z-index: 12;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #bfa4ff;
+      background: rgba(45, 34, 78, 0.92);
+      color: #fff2c6;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(10, 6, 28, 0.45);
+      display: none;
+    }
+
+    .back-sleep-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      margin-top: 6px;
+      padding: 9px 14px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 12px rgba(173, 94, 128, 0.08);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-main);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .speech-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .wish-chip {
+      flex: 0 0 auto;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      color: var(--accent-strong);
+      font-weight: 700;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .wish-chip.active {
+      display: inline-block;
+    }
+
+    /* Panel Column */
+    .panel-column {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0 12px 10px;
+      gap: 8px;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .doll-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .mood-tag {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    .accessory-badges {
+      display: inline-flex;
+      gap: 3px;
+      font-size: 13px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .stat-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .fill-intimacy { background: #ff7ba9; }
+    .fill-fullness { background: #ffad60; }
+    .fill-mood     { background: #ff6b8b; }
+    .fill-energy   { background: #6fd3a7; }
+
+    /* Nav Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent-strong);
+    }
+
+    /* Scrollable Panel Body */
+    .panel-card {
+      flex: 1;
+      min-height: 0;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+
+    /* Action Grids */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .btn-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .action-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 10px 10px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .action-btn.selected {
+      border-color: var(--accent-strong);
+      background: var(--bg-chip);
+    }
+
+    .action-btn.locked {
+      opacity: 0.62;
+    }
+
+    .action-btn .title {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .action-btn .sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.3;
+    }
+
+    .fav-heart {
+      color: #ff4f86;
+      font-size: 13px;
+    }
+
+    /* Cheer Row */
+    .cheer-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .cheer-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .cheer-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .cheer-btn:active { transform: scale(0.95); }
+
+    /* RPS */
+    .rps-arena {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .rps-hand {
+      font-size: 32px;
+      line-height: 1.1;
+    }
+
+    .rps-label {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .rps-vs {
+      font-weight: 900;
+      color: var(--accent-strong);
+      font-size: 14px;
+    }
+
+    .rps-score-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    /* Chat Pane */
+    #pane-chat.active {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .chat-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 180px;
+    }
+
+    .chat-log {
+      flex: 1;
+      min-height: 110px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+
+    .chat-msg {
+      max-width: 86%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .chat-msg.doll {
+      align-self: flex-start;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0 8px;
+      flex-shrink: 0;
+    }
+
+    .chat-chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+
+    .primary-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .primary-btn:hover { background: var(--accent-strong); }
+
+    .danger-btn {
+      border: 1.5px solid #e66b85;
+      background: transparent;
+      color: #e05270;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .danger-btn.confirming {
+      background: #e05270;
+      color: #fff;
+    }
+
+    .setting-block {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .setting-block:last-child {
+      border-bottom: none;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .milestone-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .milestone-item {
+      padding: 7px 9px;
+      border-radius: 10px;
+      font-size: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .milestone-item.unlocked {
+      border-color: var(--accent);
+      background: var(--bg-chip);
+      font-weight: 700;
+    }
+
+    /* Desktop Layout */
+    @media (min-width: 820px) {
+      .app-shell {
+        flex-direction: row;
+        padding: 18px;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .stage-column {
+        flex: 0 0 430px;
+        max-height: none;
+        padding: 0;
+      }
+
+      .panel-column {
+        flex: 1;
+        padding: 0;
+      }
+
+      .nav-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .btn-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Animations */
+    @keyframes cloudDrift {
+      0% { transform: translateX(-18px); }
+      100% { transform: translateX(92px); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.75); opacity: 0; }
+      18% { opacity: 1; }
+      100% { transform: translateY(-130px) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes zzzFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(-10px); opacity: 1; }
+    }
+
+    @keyframes popCount {
+      0% { transform: scale(1.35); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
-<body data-theme="day">
-  <div class="app">
-    <!-- Top HUD -->
-    <header class="hud">
-      <div class="hud-left">
-        <button class="name-pill" id="nameBtn" title="點一下幫她改名字">
-          <span class="dot"></span>
-          <span id="dollName">小櫻桃</span>
-          <span class="edit-ico" aria-hidden="true">✎</span>
-        </button>
-        <div class="stats">
-          <span class="stat" title="親密度">❤️ <b id="loveVal">0</b></span>
-          <span class="stat" title="心情">✨ <b id="moodWord">開心</b></span>
-          <span class="stat" title="飽足">🍓 <b id="satWord">剛剛好</b></span>
-          <span class="stat" title="體力">⚡ <b id="energyWord">元氣滿滿</b></span>
+<body class="room-cream">
+  <div class="app-shell">
+    <!-- STAGE COLUMN -->
+    <section class="stage-column" aria-label="玩偶舞台">
+      <div class="stage-frame" id="stageFrame">
+        <!-- Room Background Layer -->
+        <div class="room-layer" aria-hidden="true">
+          <div class="string-lights">
+            <svg viewBox="0 0 360 44" preserveAspectRatio="none">
+              <path d="M0,10 Q90,34 180,14 Q270,34 360,10" fill="none" stroke="rgba(165,120,140,0.45)" stroke-width="2" />
+              <circle class="light-bulb" cx="36" cy="20" r="4.5" />
+              <circle class="light-bulb" cx="84" cy="24" r="4.5" />
+              <circle class="light-bulb" cx="132" cy="20" r="4.5" />
+              <circle class="light-bulb" cx="180" cy="16" r="4.5" />
+              <circle class="light-bulb" cx="228" cy="20" r="4.5" />
+              <circle class="light-bulb" cx="276" cy="24" r="4.5" />
+              <circle class="light-bulb" cx="324" cy="20" r="4.5" />
+            </svg>
+          </div>
+
+          <div class="room-window">
+            <div class="window-cloud"></div>
+            <div class="window-moon"></div>
+            <div class="window-star" style="top:18px;left:18px;"></div>
+            <div class="window-star" style="top:34px;left:38px;animation-delay:0.8s;"></div>
+            <div class="window-star" style="top:16px;left:52px;animation-delay:1.5s;"></div>
+            <div class="window-star" style="top:54px;left:22px;animation-delay:1.1s;"></div>
+            <div class="window-cross-v"></div>
+            <div class="window-cross-h"></div>
+          </div>
+
+          <div class="room-bookshelf">
+            <div class="shelf-row">
+              <div class="book" style="height:18px;background:#ffb6cc;"></div>
+              <div class="book" style="height:21px;background:#ffe09c;"></div>
+              <div class="book" style="height:16px;background:#b9e8d8;"></div>
+              <div class="book" style="height:19px;background:#cbb8ff;"></div>
+            </div>
+            <div class="shelf-row">
+              <div class="book" style="height:19px;background:#ffd0b0;"></div>
+              <div class="book" style="height:15px;background:#ffb6cc;"></div>
+              <div class="book" style="height:20px;background:#a8daf5;"></div>
+            </div>
+            <div class="shelf-row">
+              <div class="book" style="height:17px;background:#d2f0c5;"></div>
+              <div class="book" style="height:20px;background:#f7b9d6;"></div>
+            </div>
+          </div>
+
+          <div class="room-teddy">🧸</div>
+          <div class="room-rug"></div>
+        </div>
+
+        <!-- Bedroom Layer -->
+        <div class="bedroom-layer" aria-hidden="true">
+          <div class="bed-nightlight">
+            <div class="nightlight-bulb"></div>
+            <div class="nightlight-base"></div>
+          </div>
+          <div class="bed-frame">
+            <div class="bed-headboard"></div>
+            <div class="bed-pillow"></div>
+            <div class="bed-mattress"></div>
+          </div>
+        </div>
+
+        <!-- Behind-Doll Effects Layer -->
+        <div class="fx-behind-layer" aria-hidden="true">
+          <div class="stage-spotlight" id="stageSpotlight"></div>
+          <canvas id="fireworksCanvas"></canvas>
+          <div class="float-layer" id="floatLayer"></div>
+        </div>
+
+        <!-- Doll Shadow & Viewport -->
+        <div class="doll-shadow" aria-hidden="true"></div>
+        <div class="doll-wrap">
+          <div class="doll-viewport" id="dollViewport">
+            <canvas id="dollCanvas" width="360" height="640"></canvas>
+            <img id="dollPlaceholder" src="./assets/ref-pet.png" alt="互動玩偶" />
+            <div class="hotspots" id="dollHotspots">
+              <button type="button" class="hotspot-btn hs-cherry" data-body="cherry" aria-label="點頭頂櫻桃"></button>
+              <button type="button" class="hotspot-btn hs-ear-l" data-body="ears" aria-label="點左熊耳"></button>
+              <button type="button" class="hotspot-btn hs-ear-r" data-body="ears" aria-label="點右熊耳"></button>
+              <button type="button" class="hotspot-btn hs-head" data-body="head" aria-label="摸摸頭"></button>
+              <button type="button" class="hotspot-btn hs-cheek" data-body="cheek" aria-label="點臉頰"></button>
+              <button type="button" class="hotspot-btn hs-hug" data-body="hug" aria-label="抱抱她"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quilt overlay when placeholder is sleeping -->
+        <div class="bed-quilt-front" aria-hidden="true"></div>
+        <div class="sleep-zzz" aria-hidden="true">Zzz</div>
+
+        <!-- Top Controls & Event Overlays -->
+        <div class="stage-top-bar">
+          <div class="stage-pills">
+            <button type="button" class="mini-pill" id="soundToggleBtn" aria-label="切換聲音">🔊 聲音開</button>
+            <span class="mini-pill static" id="timePhaseBadge">☀️ 白天</span>
+          </div>
+        </div>
+
+        <div class="nye-countdown" id="nyeCountdown" aria-live="assertive">10</div>
+        <div class="nye-banner" id="nyeBanner">🎉 新年快樂 🎉</div>
+        <button type="button" class="audio-unlock-pill" id="audioUnlockPill">♪ 點一下補播新年音樂</button>
+
+        <div class="clip-badge" id="clipBadge">待機中</div>
+        <button type="button" class="back-sleep-btn" id="backSleepBtn">☾ 回去睡覺</button>
+      </div>
+
+      <!-- Speech Bubble -->
+      <div class="speech-bubble" role="status" aria-live="polite">
+        <span class="speech-text" id="speechText">嗨～你來了呀，我在房間裡等你呢。</span>
+        <span class="wish-chip" id="wishChip"></span>
+      </div>
+    </section>
+
+    <!-- PANEL COLUMN -->
+    <section class="panel-column" aria-label="互動面板">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div class="status-top">
+          <div class="doll-name-wrap">
+            <span id="displayName">小奶油</span>
+            <span class="mood-tag" id="moodLabel">開心</span>
+          </div>
+          <div class="accessory-badges" id="accessoryBadges" title="親密度解鎖髮飾"></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-head"><span>親密</span><span id="valIntimacy">10</span></div>
+            <div class="stat-track"><div class="stat-fill fill-intimacy" id="barIntimacy" style="width:10%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-head"><span>飽足</span><span id="valFullness">65</span></div>
+            <div class="stat-track"><div class="stat-fill fill-fullness" id="barFullness" style="width:65%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-head"><span>心情</span><span id="valMood">75</span></div>
+            <div class="stat-track"><div class="stat-fill fill-mood" id="barMood" style="width:75%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-head"><span>體力</span><span id="valEnergy">80</span></div>
+            <div class="stat-track"><div class="stat-fill fill-energy" id="barEnergy" style="width:80%"></div></div>
+          </div>
         </div>
       </div>
-      <div class="hud-right">
-        <button class="icon-btn" id="timeToggleBtn" title="切換白天 / 夜晚">🌙 夜晚</button>
-        <button class="icon-btn" id="soundToggleBtn" title="音效開關">🔊 音效</button>
-        <button class="icon-btn danger" id="resetBtn" title="重置存檔">↺ 重置</button>
-      </div>
-    </header>
 
-    <!-- Main Workspace -->
-    <main class="main">
-      <!-- Left: Room & Interactive Doll Stage -->
-      <section class="stage" id="stage" data-outfit="cream" data-state="idle">
-        <div class="room-bg">
-          <div class="window">
-            <div class="sky">
-              <div class="sun-moon"></div>
-              <div class="stars">✦ ✧ ✦</div>
-            </div>
-            <div class="window-frame"></div>
-          </div>
-          <div class="wall-deco">🍒</div>
-          <div class="floor"></div>
-          <div class="rug"></div>
-        </div>
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="功能切換">
+        <button type="button" class="nav-btn active" data-tab="interact">🤍 互動</button>
+        <button type="button" class="nav-btn" data-tab="feed">🍰 餵食</button>
+        <button type="button" class="nav-btn" data-tab="dance">🎵 跳舞</button>
+        <button type="button" class="nav-btn" data-tab="chat">💬 聊天</button>
+        <button type="button" class="nav-btn" data-tab="rps">✊ 猜拳</button>
+        <button type="button" class="nav-btn" data-tab="wardrobe">👗 衣櫃</button>
+        <button type="button" class="nav-btn" data-tab="room">🏠 房間</button>
+        <button type="button" class="nav-btn" data-tab="settings">⚙️ 設定</button>
+      </nav>
 
-        <!-- Speech Bubble -->
-        <div class="speech" id="speech" role="status" aria-live="polite">
-          哈囉！今天想跟我一起做什麼呢？ ♡
-        </div>
-
-        <!-- Interactive Doll -->
-        <div class="doll-wrap" id="dollWrap">
-          <div class="doll-shadow"></div>
-          <div class="doll-motion" id="dollMotion">
-            <img class="doll-img" id="dollImg" src="assets/doll-cream.webp" alt="互動小娃娃">
-            <!-- Accessory Overlay -->
-            <div class="acc-overlay" id="accOverlay" aria-hidden="true"></div>
-            <!-- Blush / Expression Overlay -->
-            <div class="expr-badge" id="exprBadge" aria-hidden="true"></div>
-            <!-- Interactive Touch Zones -->
-            <button class="zone zone-head" data-zone="head" aria-label="摸摸她的頭"></button>
-            <button class="zone zone-cheek" data-zone="cheek" aria-label="戳戳她的臉頰"></button>
-            <button class="zone zone-body" data-zone="body" aria-label="抱抱她"></button>
-            <button class="zone zone-hand" data-zone="hand" aria-label="牽牽她的小手"></button>
-          </div>
-          <div class="zzz" id="zzz" aria-hidden="true">Z z z…</div>
-        </div>
-
-        <!-- Floating FX Layer -->
-        <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
-      </section>
-
-      <!-- Right: Tabbed Control Panel -->
-      <aside class="panel">
-        <nav class="tabs" role="tablist">
-          <button class="tab active" data-tab="home" role="tab" aria-selected="true">🏠 主頁</button>
-          <button class="tab" data-tab="outfit" role="tab" aria-selected="false">👗 衣櫃</button>
-          <button class="tab" data-tab="feed" role="tab" aria-selected="false">🍓 餵食</button>
-          <button class="tab" data-tab="dance" role="tab" aria-selected="false">🎵 跳舞</button>
-          <button class="tab" data-tab="chat" role="tab" aria-selected="false">💬 聊天</button>
-          <button class="tab" data-tab="rps" role="tab" aria-selected="false">✌️ 猜拳</button>
-        </nav>
-
-        <div class="tab-body">
-          <!-- Home Tab -->
-          <div class="view active" id="view-home">
-            <div class="card">
-              <h3>快速互動</h3>
-              <p class="sub">也可以直接點娃娃的頭頂、臉頰、身體或小手喔！</p>
-              <div class="quick-grid">
-                <button class="act-btn" data-act="pat">🤚 摸摸頭</button>
-                <button class="act-btn" data-act="hug">🫂 抱抱她</button>
-                <button class="act-btn" data-act="wave">👋 打招呼</button>
-                <button class="act-btn" data-act="sleep" id="sleepBtn">😴 哄她睡覺</button>
-              </div>
-            </div>
-            <div class="card">
-              <h3>目前狀態</h3>
-              <div class="status-rows">
-                <div><span>目前穿著：</span><b id="homeOutfit">奶油日常服</b></div>
-                <div><span>配戴頭飾：</span><b id="homeAcc">無</b></div>
-                <div><span>親密等級：</span><b id="loveTier">初見面</b></div>
-              </div>
-              <div class="progress-wrap">
-                <div class="progress-bar"><div class="progress-fill" id="loveBar"></div></div>
-                <small id="loveNextHint">距離下一階段還差 20 點親密度</small>
-              </div>
+      <!-- Panel Content -->
+      <div class="panel-card">
+        <div class="panel-scroll" id="panelScroll">
+          <!-- INTERACT TAB -->
+          <div class="tab-pane active" id="pane-interact">
+            <h2 class="section-title">陪陪 <span class="js-doll-name">小奶油</span></h2>
+            <p class="section-hint">也可以直接點她的頭頂櫻桃、熊耳朵、臉頰或身體互動喔。</p>
+            <div class="btn-grid">
+              <button type="button" class="action-btn" data-interact="head">
+                <span class="title">🖐️ 摸摸頭</span>
+                <span class="sub">會蹭蹭你的手心臉紅</span>
+              </button>
+              <button type="button" class="action-btn" data-interact="hug">
+                <span class="title">🤗 抱抱她</span>
+                <span class="sub">給她一個暖呼呼的擁抱</span>
+              </button>
+              <button type="button" class="action-btn" data-interact="ears">
+                <span class="title">🐻 碰熊耳朵</span>
+                <span class="sub">毛茸茸的髮箍會晃動</span>
+              </button>
+              <button type="button" class="action-btn" data-interact="cheek">
+                <span class="title">🌸 戳戳臉頰</span>
+                <span class="sub">軟軟的會有點害羞</span>
+              </button>
+              <button type="button" class="action-btn" data-interact="cherry">
+                <span class="title">🍒 點頭頂櫻桃</span>
+                <span class="sub">小心不要把鮮奶油弄歪</span>
+              </button>
+              <button type="button" class="action-btn" data-interact="wave">
+                <span class="title">👋 打招呼</span>
+                <span class="sub">揮揮長袖子回應你</span>
+              </button>
             </div>
           </div>
 
-          <!-- Wardrobe Tab -->
-          <div class="view" id="view-outfit">
-            <div class="card">
-              <h3>她的衣櫃</h3>
-              <p class="mode-status" id="outfitStatus"></p>
-              <div class="outfit-grid" id="outfitGrid"></div>
-              <label class="toggle-row">
-                <input type="checkbox" id="autoPajamaChk" checked>
-                <span>切換夜晚時自動換上「草莓睡衣」</span>
-              </label>
-            </div>
-            <div class="card">
-              <h3>頭飾與配件</h3>
-              <div class="acc-grid" id="accGrid"></div>
-            </div>
+          <!-- FEED TAB -->
+          <div class="tab-pane" id="pane-feed">
+            <h2 class="section-title">點心與熱飲 <span style="font-size:12px;color:var(--text-sub);font-weight:600;" id="feedHintRight"></span></h2>
+            <p class="section-hint">餵到她喜歡的會出現 ♥ 標記；太飽時會婉拒點心，但飲料還是可以小口喝。</p>
+            <div class="btn-grid" id="foodGrid"></div>
           </div>
 
-          <!-- Feed Tab -->
-          <div class="view" id="view-feed">
-            <div class="card">
-              <h3>點心與飲料</h3>
-              <p class="mode-status" id="feedStatus">選一樣她喜歡的點心餵她吃吧！</p>
-              <div class="food-grid" id="foodGrid"></div>
-            </div>
-          </div>
-
-          <!-- Dance Tab -->
-          <div class="view" id="view-dance">
-            <div class="card">
-              <h3>音樂與跳舞</h3>
-              <p class="mode-status" id="danceStatus">選一首歌，看她跟著節奏搖擺！</p>
-              <div class="song-list" id="songList"></div>
-              <div class="dance-controls">
-                <button class="primary-btn" id="danceStartBtn">▶ 開始跳舞</button>
-                <button class="ghost-btn" id="danceStopBtn" disabled>⏹ 休息一下</button>
-              </div>
+          <!-- DANCE TAB -->
+          <div class="tab-pane" id="pane-dance">
+            <h2 class="section-title">音樂盒舞蹈 <button type="button" class="mini-pill" id="stopDanceBtn" style="display:none;">⏹ 休息一下</button></h2>
+            <p class="section-hint">四首專屬音樂盒旋律，跳舞中點別首會直接換歌換舞；連跳會累，餵點心就能補體力。</p>
+            <div class="btn-grid" id="danceGrid"></div>
+            <div class="cheer-box">
+              <div class="section-title" style="font-size:13px;">現場應援（不會打斷跳舞）</div>
               <div class="cheer-row">
-                <button class="act-btn" id="cheerClap" disabled>👏 拍手</button>
-                <button class="act-btn" id="cheerHeart" disabled>💖 送愛心</button>
-                <button class="act-btn" id="cheerEncore" disabled>✨ 安可！</button>
+                <button type="button" class="cheer-btn" data-cheer="clap">👏 拍手</button>
+                <button type="button" class="cheer-btn" data-cheer="heart">💗 愛心</button>
+                <button type="button" class="cheer-btn" data-cheer="encore">🌟 安可</button>
+                <button type="button" class="cheer-btn" data-cheer="praise">✨ 稱讚</button>
               </div>
             </div>
           </div>
 
-          <!-- Chat Tab -->
-          <div class="view" id="view-chat">
-            <div class="card chat-card">
-              <h3>跟她說說話</h3>
-              <div class="chat-log" id="chatLog"></div>
+          <!-- CHAT TAB -->
+          <div class="tab-pane" id="pane-chat">
+            <div class="chat-wrap">
+              <div class="chat-log" id="chatLog" aria-live="polite"></div>
               <div class="chat-chips" id="chatChips">
-                <button class="chip" data-msg="你好可愛">你好可愛</button>
-                <button class="chip" data-msg="今天過得好嗎">今天過得好嗎</button>
-                <button class="chip" data-msg="換衣服">換衣服</button>
-                <button class="chip" data-msg="想吃點心">想吃點心</button>
-                <button class="chip" data-msg="我愛你">我愛你</button>
+                <button type="button" class="chat-chip" data-quick="今天好累喔">今天好累</button>
+                <button type="button" class="chat-chip" data-quick="你在做什麼呀？">你在做什麼？</button>
+                <button type="button" class="chat-chip" data-quick="餵你吃布丁">餵你吃布丁</button>
+                <button type="button" class="chat-chip" data-quick="跳草莓糖果舞">跳草莓糖果舞</button>
+                <button type="button" class="chat-chip" data-quick="抱抱我">抱抱我</button>
+                <button type="button" class="chat-chip" data-quick="講個笑話給我聽">講個笑話</button>
+                <button type="button" class="chat-chip" data-quick="你記得我說過什麼嗎？">記得我嗎？</button>
               </div>
               <form class="chat-form" id="chatForm">
-                <input type="text" id="chatInput" placeholder="打字跟她聊聊天…" maxlength="80" autocomplete="off">
+                <input type="text" class="text-input" id="chatInput" placeholder="跟她說點什麼，或叫她換衣服、跳舞..." autocomplete="off" />
                 <button type="submit" class="primary-btn">送出</button>
               </form>
             </div>
           </div>
 
-          <!-- RPS Mini-Game Tab -->
-          <div class="view" id="view-rps">
-            <div class="card">
-              <h3>猜拳小遊戲</h3>
-              <p class="mode-status" id="rpsStatus">贏了會加很多親密度喔！出拳吧～</p>
-              <div class="rps-arena">
-                <div class="rps-box">
-                  <small>她出</small>
-                  <div class="rps-hand" id="rpsDollHand">❓</div>
-                </div>
-                <div class="rps-vs">VS</div>
-                <div class="rps-box">
-                  <small>你出</small>
-                  <div class="rps-hand" id="rpsUserHand">❓</div>
-                </div>
+          <!-- RPS TAB -->
+          <div class="tab-pane" id="pane-rps">
+            <h2 class="section-title">三戰兩勝猜拳 <span style="font-size:12px;color:var(--text-sub);" id="rpsRoundLabel">準備開局</span></h2>
+            <div class="rps-arena">
+              <div>
+                <div class="rps-hand" id="rpsPlayerHand">❔</div>
+                <div class="rps-label">你</div>
               </div>
-              <div class="rps-btns">
-                <button class="act-btn rps-pick" data-rps="rock">✊ 石頭</button>
-                <button class="act-btn rps-pick" data-rps="paper">🖐 布</button>
-                <button class="act-btn rps-pick" data-rps="scissors">✌️ 剪刀</button>
+              <div class="rps-vs" id="rpsVsText">VS</div>
+              <div>
+                <div class="rps-hand" id="rpsDollHand">❔</div>
+                <div class="rps-label js-doll-name">小奶油</div>
               </div>
-              <div class="rps-score">戰績：<b id="rpsScore">0 勝 0 敗 0 平</b></div>
+            </div>
+            <div class="rps-score-bar">
+              <span id="rpsMatchScore">本局：你 0 - 0 她</span>
+              <span id="rpsTotalScore">累計：0 勝 0 敗 0 平</span>
+            </div>
+            <div class="btn-grid cols-3" id="rpsButtons">
+              <button type="button" class="action-btn" data-rps="rock" style="text-align:center;align-items:center;">
+                <span class="title">✊ 石頭</span>
+              </button>
+              <button type="button" class="action-btn" data-rps="scissors" style="text-align:center;align-items:center;">
+                <span class="title">✌️ 剪刀</span>
+              </button>
+              <button type="button" class="action-btn" data-rps="paper" style="text-align:center;align-items:center;">
+                <span class="title">🖐️ 布</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- WARDROBE TAB -->
+          <div class="tab-pane" id="pane-wardrobe">
+            <h2 class="section-title">衣櫃（四套直接可用）</h2>
+            <p class="section-hint">換上之後，摸頭、吃點心、跳舞全部都會穿著這套喔。</p>
+            <div class="btn-grid" id="outfitGrid"></div>
+            <div style="margin-top:12px;">
+              <div class="section-title" style="font-size:13px;">親密度髮飾獎勵</div>
+              <div class="milestone-list" id="milestoneList"></div>
+            </div>
+          </div>
+
+          <!-- ROOM TAB -->
+          <div class="tab-pane" id="pane-room">
+            <h2 class="section-title">切換房間佈置</h2>
+            <p class="section-hint">半夜 00:00–07:00 會自動換上溫馨夜色與暖光串燈。</p>
+            <div class="btn-grid" id="roomGrid"></div>
+          </div>
+
+          <!-- SETTINGS TAB -->
+          <div class="tab-pane" id="pane-settings">
+            <div class="setting-block">
+              <h2 class="section-title">幫她取名字</h2>
+              <form class="row-flex" id="nameForm">
+                <input type="text" class="text-input" id="nameInput" maxlength="10" placeholder="輸入新名字（最多 10 字）" />
+                <button type="submit" class="primary-btn">改名</button>
+              </form>
+            </div>
+
+            <div class="setting-block">
+              <h2 class="section-title">動畫素材狀態</h2>
+              <p class="section-hint" id="assetStatusText">
+                目前使用 4 套服裝高解析去背參考立繪（佔位圖）。將 360×640 綠幕／藍幕 MP4 放入 <code>assets/</code> 後，會自動以 WebGL 即時去背播放。
+              </p>
+            </div>
+
+            <div class="setting-block">
+              <h2 class="section-title">重置全部進度</h2>
+              <p class="section-hint">會清除名字、親密度、猜拳紀錄、食物喜好、聊天記憶與跨年紀錄。</p>
+              <div class="row-flex">
+                <button type="button" class="danger-btn" id="resetBtn">重置進度</button>
+                <button type="button" class="mini-pill" id="resetCancelBtn" style="display:none;">取消</button>
+              </div>
             </div>
           </div>
         </div>
-      </aside>
-    </main>
+      </div>
+    </section>
   </div>
 
-  <script src="js/data.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/doll.js"></script>
-  <script src="js/main.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      /* ============================================================
+         1. CONSTANTS & DATA DEFINITIONS
+         ============================================================ */
+      const SAVE_KEY = "interactive_doll_save_v2";
+      const LEGACY_KEYS = ["interactive_doll_save", "doll_save_v1", "doll_save"];
+
+      const OUTFITS = {
+        pet: {
+          id: "pet",
+          name: "奶油日常服",
+          desc: "軟綿綿的奶油白長袖毛衣",
+          prefix: "pet",
+          keyMode: 0, // green screen #00FF00
+          refImg: "./assets/ref-pet.png",
+          lines: [
+            "換回最舒服的奶油毛衣啦，袖子長長的特別暖和。",
+            "這件奶油日常服穿起來最自在了，你覺得好看嗎？",
+            "轉一圈給你看～軟綿綿的奶油色，今天也陪你喔。"
+          ]
+        },
+        pajama: {
+          id: "pajama",
+          name: "草莓睡衣",
+          desc: "粉色波點睡衣，袖子上有小熊",
+          prefix: "pajama",
+          keyMode: 0,
+          refImg: "./assets/ref-pajama.png",
+          lines: [
+            "換上草莓睡衣了～你看袖子上的小熊，是不是很可愛？",
+            "穿睡衣整個人都放鬆下來了，待在房間裡好舒服。",
+            "粉粉軟軟的草莓睡衣，隨時都能窩在一起聊天呢。"
+          ]
+        },
+        mint: {
+          id: "mint",
+          name: "薄荷毛衣",
+          desc: "清爽薄荷綠針織毛衣，長袖遮手",
+          prefix: "mint",
+          keyMode: 1, // blue screen #0000FF
+          refImg: "./assets/ref-mint.png",
+          lines: [
+            "薄荷毛衣穿起來好清爽～像薄荷冰淇淋一樣。",
+            "這件針織毛衣的顏色我很喜歡，配熊耳也很搭吧？",
+            "噹噹～換成薄荷綠了，感覺整間房間都亮起來了呢。"
+          ]
+        },
+        festival: {
+          id: "festival",
+          name: "櫻桃慶典洋裝",
+          desc: "紅白慶典洋裝，配金色蝴蝶結與蓬蓬裙襬",
+          prefix: "festival",
+          keyMode: 0,
+          refImg: "./assets/ref-festival.png",
+          lines: [
+            "換上櫻桃慶典洋裝啦！轉圈的時候裙襬會飛起來喔～",
+            "金色蝴蝶結綁好了～今天是不是有什麼值得慶祝的事？",
+            "這套紅白洋裝好華麗，跟你在一起的每一天都像慶典一樣。"
+          ]
+        }
+      };
+
+      const ROOMS = {
+        cream: { id: "cream", name: "奶油粉房", desc: "溫柔粉白牆面與暖光串燈" },
+        peach: { id: "peach", name: "蜜桃書房", desc: "暖杏色牆面與午後陽光感" },
+        mint:  { id: "mint",  name: "薄荷午茶室", desc: "清新薄荷奶油色系" },
+        starry:{ id: "starry",name: "星空閣樓", desc: "淡紫微光與星夜氛圍" }
+      };
+
+      const FOODS = [
+        {
+          id: "cake", name: "草莓蛋糕", icon: "🍰", isDrink: false, unlockAt: 0,
+          fullness: 24, mood: 16, energy: 14, favorite: true,
+          desc: "用小叉子一口口吃",
+          lines: [
+            "哇，是草莓蛋糕！鮮奶油入口即化，好好吃～",
+            "草莓酸酸甜甜的，跟你一起吃點心最幸福了。",
+            "用叉子切一小口…嗯～幸福到眼睛都要瞇起來了。"
+          ]
+        },
+        {
+          id: "pudding", name: "焦糖布丁", icon: "🍮", isDrink: false, unlockAt: 0,
+          fullness: 18, mood: 14, energy: 12, favorite: true,
+          desc: "用小湯匙挖著吃",
+          lines: [
+            "布丁晃呀晃的～挖一大口，焦糖香好溫柔喔。",
+            "滑滑嫩嫩的布丁，吃下去心情瞬間變超好！",
+            "嗯～這個布丁甜度剛剛好，謝謝你餵我。"
+          ]
+        },
+        {
+          id: "cookie", name: "奶油餅乾", icon: "🍪", isDrink: false, unlockAt: 0,
+          fullness: 16, mood: 10, energy: 10, favorite: false,
+          desc: "雙袖捧著喀滋喀滋咬",
+          lines: [
+            "喀滋喀滋～奶油香氣好濃喔，餅乾酥酥脆脆的。",
+            "用袖子捧著慢慢咬，小心不要掉餅乾屑在地毯上。",
+            "香香脆脆的，吃一片就覺得元氣回來一點了。"
+          ]
+        },
+        {
+          id: "cherry", name: "新鮮櫻桃", icon: "🍒", isDrink: false, unlockAt: 15,
+          fullness: 12, mood: 20, energy: 10, favorite: true,
+          desc: "捏著小梗送進嘴裡",
+          lines: [
+            "是我最愛的紅櫻桃！跟頭頂上那顆一樣亮晶晶的～",
+            "捏著梗咬下去，多汁又甜，真的好喜歡櫻桃喔！",
+            "吃櫻桃的時候覺得特別開心，你果然很懂我。"
+          ]
+        },
+        {
+          id: "milk", name: "草莓牛奶", icon: "🍓", isDrink: true, unlockAt: 0,
+          fullness: 8, fullSip: 4, mood: 14, energy: 16, favorite: true,
+          desc: "用吸管小口喝（飽也能喝）",
+          lines: [
+            "咕嚕咕嚕～冰涼香甜的草莓牛奶，好好喝！",
+            "用吸管慢慢吸，粉粉的草莓香氣在嘴裡散開了。",
+            "喝完草莓牛奶感覺力氣又回來了呢。"
+          ]
+        },
+        {
+          id: "cocoa", name: "熱可可", icon: "☕", isDrink: true, unlockAt: 25,
+          fullness: 8, fullSip: 4, mood: 15, energy: 18, favorite: true,
+          desc: "雙袖捧著馬克杯小口喝",
+          lines: [
+            "呼呼～熱可可暖到指尖了，小口喝好療癒喔。",
+            "雙手捧著暖暖的馬克杯，感覺整個人都被包圍起來了。",
+            "香濃的可可味…喝完身體暖呼呼的，謝謝你。"
+          ]
+        }
+      ];
+
+      const DANCES = [
+        {
+          id: "danceCandy", name: "草莓糖果舞", icon: "🍬",
+          desc: "可愛輕快・小跳與比愛心",
+          light: "radial-gradient(circle at 50% 25%, rgba(255,155,198,0.45), transparent 68%)",
+          particles: ["💗", "💕", "🍓", "✨"],
+          lines: [
+            "草莓糖果舞開始囉～跟著節拍一起輕輕點頭吧！",
+            "蹦蹦跳跳的旋律好開心，看我比個大愛心給你！"
+          ]
+        },
+        {
+          id: "danceWaltz", name: "奶油圓舞曲", icon: "✨",
+          desc: "溫柔圓舞曲・慢轉與鞠躬",
+          light: "radial-gradient(circle at 50% 25%, rgba(255,222,140,0.45), transparent 68%)",
+          particles: ["✦", "⭐", "💛", "✨"],
+          lines: [
+            "這首奶油圓舞曲好溫柔…想牽著你的手慢慢轉圈。",
+            "一二三、一二三～展開袖子優雅地跳給你看喔。"
+          ]
+        },
+        {
+          id: "danceLullaby", name: "月光搖籃曲", icon: "🌙",
+          desc: "睡前搖籃曲・抱小熊輕搖",
+          light: "radial-gradient(circle at 50% 25%, rgba(164,178,255,0.42), transparent 68%)",
+          particles: ["🌙", "✦", "💫", "⭐"],
+          lines: [
+            "月光搖籃曲響起來了，跟著音樂輕輕左右搖晃吧。",
+            "聽著這首曲子，心裡會慢慢安靜下來呢。"
+          ]
+        },
+        {
+          id: "danceFestival", name: "櫻桃慶典舞", icon: "🎉",
+          desc: "活潑慶典・高舉雙手轉圈",
+          light: "radial-gradient(circle at 50% 25%, rgba(255,130,150,0.48), rgba(145,235,200,0.22) 55%, transparent 75%)",
+          particles: ["✦", "🌟", "🍒", "🎊"],
+          lines: [
+            "櫻桃慶典舞來囉！全力轉圈給你看，幫我拍拍手嘛～",
+            "最熱鬧的慶典節奏！今天一定要開開心心的！"
+          ]
+        }
+      ];
+
+      const MILESTONES = [
+        { at: 20, id: "bow",    icon: "🎀", name: "小粉蝴蝶結", line: "親密度到 20 啦！我戴上了你送的小粉蝴蝶結，以後要更常來陪我喔。" },
+        { at: 40, id: "star",   icon: "⭐", name: "閃亮星星夾", line: "親密度到 40 了！這顆星星髮夾是我珍藏的，代表你對我很重要。" },
+        { at: 60, id: "berry",  icon: "🍓", name: "草莓愛心飾", line: "親密度 60 達成！覺得跟你在一起的每一天都甜甜的，好像離不開你了。" },
+        { at: 85, id: "crown",  icon: "👑", name: "奶油小皇冠", line: "親密度 85 了…謝謝你一直這麼溫柔地陪著我，你是我最喜歡的人。" }
+      ];
+
+      const ACTION_LABELS = {
+        idle: "待機中",
+        wave: "揮手打招呼",
+        nuzzle: "摸頭蹭蹭",
+        hug: "暖暖抱抱",
+        laugh: "開心大笑",
+        stretch: "伸懶腰打哈欠",
+        dance: "開心跳舞",
+        danceCandy: "草莓糖果舞",
+        danceWaltz: "奶油圓舞曲",
+        danceLullaby: "月光搖籃曲",
+        danceFestival: "櫻桃慶典舞",
+        cake: "吃草莓蛋糕",
+        pudding: "吃焦糖布丁",
+        cookie: "吃奶油餅乾",
+        cherry: "吃新鮮櫻桃",
+        milk: "喝草莓牛奶",
+        cocoa: "喝熱可可",
+        sleep: "躺床睡覺中"
+      };
+
+      // Per-clip alignment table (centerX offset, footY offset, scale) for MP4 chromakey playback
+      const CLIP_ALIGN = {
+        default: { x: 0, y: 0, scale: 1.0 }
+      };
+
+      /* ============================================================
+         2. STATE & PERSISTENCE (with version, fallback & migration)
+         ============================================================ */
+      function defaultState() {
+        return {
+          version: 2,
+          name: "小奶油",
+          intimacy: 10,
+          unlockedRewards: [],
+          fullness: 65,
+          mood: 75,
+          energy: 80,
+          room: "cream",
+          outfit: "pet",
+          selectedSong: "danceCandy",
+          soundEnabled: true,
+          rps: { wins: 0, losses: 0, ties: 0 },
+          foodCounts: {},
+          discoveredLikes: [],
+          chatMemory: {
+            userName: "",
+            favFoods: [],
+            dislikedFoods: [],
+            examTopic: "",
+            busyReason: "",
+            recentMood: "",
+            lastSavedKey: ""
+          },
+          chatLog: [],
+          nyeCelebratedYear: 0,
+          nyMorningGreetedYear: 0,
+          nyeRemindSlots: {}
+        };
+      }
+
+      function migrateAndLoad() {
+        try {
+          let raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) {
+            for (const k of LEGACY_KEYS) {
+              const old = localStorage.getItem(k);
+              if (old) { raw = old; break; }
+            }
+          }
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return defaultState();
+          const base = defaultState();
+          const merged = {
+            ...base,
+            ...parsed,
+            version: 2,
+            rps: { ...base.rps, ...(parsed.rps || {}) },
+            foodCounts: { ...(parsed.foodCounts || {}) },
+            discoveredLikes: Array.isArray(parsed.discoveredLikes) ? parsed.discoveredLikes : [],
+            unlockedRewards: Array.isArray(parsed.unlockedRewards) ? parsed.unlockedRewards : [],
+            chatMemory: { ...base.chatMemory, ...(parsed.chatMemory || {}) },
+            chatLog: Array.isArray(parsed.chatLog) ? parsed.chatLog.slice(-40) : [],
+            nyeRemindSlots: (parsed.nyeRemindSlots && typeof parsed.nyeRemindSlots === "object") ? parsed.nyeRemindSlots : {}
+          };
+          if (!OUTFITS[merged.outfit]) merged.outfit = "pet";
+          if (!ROOMS[merged.room]) merged.room = "cream";
+          if (!DANCES.some(d => d.id === merged.selectedSong)) merged.selectedSong = "danceCandy";
+          merged.intimacy = clamp(Number(merged.intimacy) || 10, 0, 100);
+          merged.fullness = clamp(Number(merged.fullness) || 65, 0, 100);
+          merged.mood = clamp(Number(merged.mood) || 75, 0, 100);
+          merged.energy = clamp(Number(merged.energy) || 80, 0, 100);
+          return merged;
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = migrateAndLoad();
+
+      function saveState() {
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // ignore quota errors
+        }
+      }
+
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+      /* ============================================================
+         3. CONTROLLABLE CLOCK (for real time + NYE/night testing)
+         ============================================================ */
+      let mockTimeBaseMs = null;
+      let mockSetAtRealMs = null;
+
+      function getNow() {
+        if (mockTimeBaseMs !== null) {
+          return new Date(mockTimeBaseMs + (Date.now() - mockSetAtRealMs));
+        }
+        return new Date();
+      }
+
+      function setMockTime(isoOrDateOrNull) {
+        if (!isoOrDateOrNull) {
+          mockTimeBaseMs = null;
+          mockSetAtRealMs = null;
+        } else {
+          const d = (isoOrDateOrNull instanceof Date) ? isoOrDateOrNull : new Date(isoOrDateOrNull);
+          mockTimeBaseMs = d.getTime();
+          mockSetAtRealMs = Date.now();
+        }
+        evaluateSchedule(true);
+      }
+
+      /* ============================================================
+         4. RUNTIME STATE
+         ============================================================ */
+      const rt = {
+        activeTab: "interact",
+        isNight: false,
+        inBedroom: false,
+        isDrowsy: false,
+        isDancing: false,
+        currentDanceId: null,
+        currentAction: "idle",
+        displayOutfit: state.outfit, // may temporarily be pajama at night or festival on NYE
+        lastLines: {},
+        lastActionKey: "",
+        repeatCount: 0,
+        lastActivityMs: Date.now(),
+        idleStage: 0, // 0=active, 1=yawned, 2=dozing
+        actionTimer: null,
+        particleTimer: null,
+        currentWish: null,
+        justDancedAt: 0,
+        pendingChatQuestion: null,
+        rpsMatch: { player: 0, doll: 0, locked: false },
+        resetConfirming: false,
+        nyePhase: "none", // none | waiting | countdown | celebrating
+        nyeCountdownSec: 0,
+        nyeCelebrationEndMs: 0,
+        hasGreetedSession: false,
+        yawned2350Key: ""
+      };
+
+      function pickLine(category, list) {
+        if (!list || !list.length) return "";
+        if (list.length === 1) return list[0];
+        const prev = rt.lastLines[category];
+        const pool = list.filter(l => l !== prev);
+        const chosen = pool[Math.floor(Math.random() * pool.length)] || list[0];
+        rt.lastLines[category] = chosen;
+        return chosen;
+      }
+
+      function formatName(text) {
+        return String(text).replace(/\{name\}/g, state.name);
+      }
+
+      /* ============================================================
+         5. WEBAUDIO MUSIC BOX SYNTHESIZER (No external audio files)
+         ============================================================ */
+      class MusicBoxSynth {
+        constructor() {
+          this.ctx = null;
+          this.timer = null;
+          this.playingId = null;
+          this.step = 0;
+          this.blocked = false;
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            this.ctx = new AC();
+          }
+          return this.ctx;
+        }
+
+        unlock() {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          if (ctx.state === "suspended") {
+            ctx.resume().then(() => {
+              this.blocked = false;
+              dom.audioUnlockPill.classList.remove("active");
+            }).catch(() => {});
+          } else {
+            this.blocked = false;
+            dom.audioUnlockPill.classList.remove("active");
+          }
+        }
+
+        playNote(freq, durationSec, volume = 0.14, isBass = false) {
+          if (!state.soundEnabled || !freq) return;
+          const ctx = this.ensureContext();
+          if (!ctx || ctx.state !== "running") return;
+
+          const now = ctx.currentTime;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(isBass ? 1400 : 3400, now);
+          filter.Q.setValueAtTime(0.7, now);
+
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(0.0008, now);
+          master.gain.linearRampToValueAtTime(volume, now + (isBass ? 0.02 : 0.008));
+          master.gain.exponentialRampToValueAtTime(0.0006, now + durationSec);
+
+          const osc1 = ctx.createOscillator();
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(freq, now);
+
+          const osc2 = ctx.createOscillator();
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(freq * 2, now);
+          const g2 = ctx.createGain();
+          g2.gain.setValueAtTime(isBass ? 0.10 : 0.22, now);
+          g2.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.55);
+
+          osc1.connect(filter);
+          osc2.connect(g2);
+          g2.connect(filter);
+
+          if (!isBass) {
+            // Subtle music-box metal tine sparkle on attack
+            const tine = ctx.createOscillator();
+            tine.type = "sine";
+            tine.frequency.setValueAtTime(freq * 3, now);
+            const gTine = ctx.createGain();
+            gTine.gain.setValueAtTime(0.09, now);
+            gTine.gain.exponentialRampToValueAtTime(0.0005, now + Math.min(0.18, durationSec * 0.3));
+            tine.connect(gTine);
+            gTine.connect(filter);
+            tine.start(now);
+            tine.stop(now + Math.min(0.22, durationSec));
+          }
+
+          filter.connect(master);
+          master.connect(ctx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + durationSec + 0.04);
+          osc2.stop(now + durationSec + 0.04);
+        }
+
+        playChime(type = "cute") {
+          if (!state.soundEnabled) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+          if (type === "cute") {
+            this.playNote(659.25, 0.26, 0.10);
+            setTimeout(() => this.playNote(783.99, 0.34, 0.10), 85);
+          } else if (type === "cheer") {
+            this.playNote(783.99, 0.22, 0.09);
+            setTimeout(() => this.playNote(1046.5, 0.30, 0.10), 75);
+          } else if (type === "milestone") {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+              setTimeout(() => this.playNote(f, 0.42, 0.11), i * 95);
+            });
+          } else if (type === "tick") {
+            this.playNote(880, 0.14, 0.08);
+          }
+        }
+
+        startSong(songId, drowsy = false) {
+          this.stop();
+          this.playingId = songId;
+          this.step = 0;
+
+          if (!state.soundEnabled) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          if (ctx.state === "suspended") {
+            ctx.resume().then(() => {
+              this.blocked = false;
+              dom.audioUnlockPill.classList.remove("active");
+            }).catch(() => {
+              this.blocked = true;
+              if (rt.nyePhase === "celebrating") dom.audioUnlockPill.classList.add("active");
+            });
+            setTimeout(() => {
+              if (ctx.state !== "running" && this.playingId && rt.nyePhase === "celebrating") {
+                this.blocked = true;
+                dom.audioUnlockPill.classList.add("active");
+              }
+            }, 180);
+          }
+
+          const SONGS = {
+            // 草莓糖果舞: C major cute bouncy 4/4 music box (32 steps)
+            danceCandy: {
+              bpm: 128,
+              sustain: 1.9,
+              notes: [
+                523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 0,
+                698.46, 880.0,  783.99, 659.25, 587.33, 0, 587.33, 0,
+                523.25, 659.25, 783.99, 1046.5, 1174.66, 1046.5, 880.0, 783.99,
+                880.0,  783.99, 659.25, 587.33, 523.25, 0, 0, 0
+              ],
+              bass: [
+                261.63, 0, 392.0, 0, 220.0, 0, 329.63, 0,
+                174.61, 0, 261.63, 0, 196.0, 0, 293.66, 0,
+                261.63, 0, 392.0, 0, 174.61, 0, 261.63, 0,
+                196.0,  0, 293.66, 0, 261.63, 0, 329.63, 0
+              ]
+            },
+            // 奶油圓舞曲: F major gentle 3/4 waltz (24 steps = 4 bars of 6 eighth-notes)
+            danceWaltz: {
+              bpm: 100,
+              sustain: 2.4,
+              notes: [
+                698.46, 0, 880.0,  1046.5, 880.0, 783.99,
+                698.46, 0, 587.33, 659.25, 0,     523.25,
+                587.33, 0, 698.46, 880.0,  783.99, 698.46,
+                783.99, 0, 659.25, 698.46, 0,     0
+              ],
+              bass: [
+                174.61, 0, 261.63, 0, 349.23, 0,
+                233.08, 0, 349.23, 0, 261.63, 0,
+                220.0,  0, 293.66, 0, 233.08, 0,
+                261.63, 0, 329.63, 0, 174.61, 0
+              ]
+            },
+            // 月光搖籃曲: G major calm dreamy lullaby (24 steps)
+            danceLullaby: {
+              bpm: 74,
+              sustain: 3.1,
+              notes: [
+                587.33, 0, 493.88, 587.33, 783.99, 0,
+                659.25, 0, 587.33, 493.88, 440.0,  0,
+                523.25, 0, 587.33, 659.25, 587.33, 493.88,
+                440.0,  0, 493.88, 392.0,  0,      0
+              ],
+              bass: [
+                196.0, 0, 0, 293.66, 0, 0,
+                261.63, 0, 0, 329.63, 0, 0,
+                220.0, 0, 0, 293.66, 0, 0,
+                196.0, 0, 0, 246.94, 0, 0
+              ]
+            },
+            // 櫻桃慶典舞: D major bright celebratory fanfare (32 steps)
+            danceFestival: {
+              bpm: 138,
+              sustain: 1.8,
+              notes: [
+                587.33, 739.99, 880.0,  1174.66, 987.77, 880.0,  739.99, 880.0,
+                987.77, 1174.66, 1318.51, 1174.66, 987.77, 880.0, 739.99, 0,
+                659.25, 739.99, 880.0,  987.77,  1174.66, 987.77, 880.0, 739.99,
+                880.0,  1174.66, 1318.51, 1174.66, 1174.66, 0, 880.0, 0
+              ],
+              bass: [
+                293.66, 0, 440.0, 0, 246.94, 0, 369.99, 0,
+                196.0,  0, 293.66, 0, 220.0, 0, 329.63, 0,
+                196.0,  0, 293.66, 0, 293.66, 0, 440.0, 0,
+                220.0,  0, 329.63, 0, 293.66, 0, 369.99, 0
+              ]
+            }
+          };
+
+          const song = SONGS[songId] || SONGS.danceCandy;
+          const speed = drowsy ? 0.76 : 1.0;
+          const intervalMs = Math.round((60000 / (song.bpm * speed)) / 2);
+
+          const tick = () => {
+            if (!this.playingId) return;
+            const idx = this.step % song.notes.length;
+            const freq = song.notes[idx];
+            const bFreq = song.bass ? song.bass[idx] : 0;
+            const sec = (intervalMs / 1000) * (song.sustain || 2.0);
+            if (freq > 0) this.playNote(freq, sec, 0.13, false);
+            if (bFreq > 0) this.playNote(bFreq, sec * 1.15, 0.065, true);
+            this.step++;
+          };
+          tick();
+          this.timer = setInterval(tick, intervalMs);
+        }
+
+        stop() {
+          if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
+          }
+          this.playingId = null;
+          dom.audioUnlockPill.classList.remove("active");
+        }
+      }
+
+      const synth = new MusicBoxSynth();
+
+      /* ============================================================
+         6. WEBGL CHROMAKEY + DESPILL VIDEO ENGINE (with clean fallback)
+         ============================================================ */
+      class ChromakeyPlayer {
+        constructor(canvas, placeholderImg) {
+          this.canvas = canvas;
+          this.placeholderImg = placeholderImg;
+          this.gl = null;
+          this.program = null;
+          this.usingVideo = false;
+          this.availabilityCache = new Map();
+          this.slots = [this._makeSlot(), this._makeSlot()];
+          this.activeIdx = 0;
+          this.fadeStartMs = 0;
+          this.fadeDurationMs = 220;
+          this.rafId = null;
+          this._initWebGL();
+        }
+
+        _makeSlot() {
+          const v = document.createElement("video");
+          v.muted = true;
+          v.loop = true;
+          v.playsInline = true;
+          v.setAttribute("playsinline", "");
+          v.crossOrigin = "anonymous";
+          v.preload = "auto";
+          return { video: v, key: "", keyMode: 0, align: CLIP_ALIGN.default, ready: false, tex: null };
+        }
+
+        _initWebGL() {
+          try {
+            const gl = this.canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false });
+            if (!gl) return;
+            const vsSrc = `
+              attribute vec2 aPos;
+              attribute vec2 aUv;
+              varying vec2 vUv;
+              void main() {
+                gl_Position = vec4(aPos, 0.0, 1.0);
+                vUv = aUv;
+              }
+            `;
+            const fsSrc = `
+              precision mediump float;
+              varying vec2 vUv;
+              uniform sampler2D uTexA;
+              uniform sampler2D uTexB;
+              uniform float uMix;
+              uniform float uKeyModeA;
+              uniform float uKeyModeB;
+              uniform vec3 uAlignA;
+              uniform vec3 uAlignB;
+
+              vec4 chromaSample(sampler2D tex, vec2 uv, float keyMode, vec3 align) {
+                vec2 p = (uv - vec2(0.5, 1.0)) / align.z + vec2(0.5 - align.x, 1.0 - align.y);
+                if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) return vec4(0.0);
+                vec4 c = texture2D(tex, p);
+                float keyVal, maxOther;
+                if (keyMode < 0.5) {
+                  // Green screen #00FF00 + despill
+                  maxOther = max(c.r, c.b);
+                  keyVal = c.g - maxOther;
+                  float alpha = 1.0 - smoothstep(0.08, 0.30, keyVal);
+                  float spill = max(0.0, c.g - maxOther);
+                  c.g -= spill * 0.75;
+                  return vec4(c.rgb, alpha);
+                } else {
+                  // Blue screen #0000FF + despill (for mint sweater)
+                  maxOther = max(c.r, c.g);
+                  keyVal = c.b - maxOther;
+                  float alpha = 1.0 - smoothstep(0.08, 0.30, keyVal);
+                  float spill = max(0.0, c.b - maxOther);
+                  c.b -= spill * 0.75;
+                  return vec4(c.rgb, alpha);
+                }
+              }
+
+              void main() {
+                vec4 colA = chromaSample(uTexA, vUv, uKeyModeA, uAlignA);
+                if (uMix <= 0.001) {
+                  gl_FragColor = colA;
+                } else {
+                  vec4 colB = chromaSample(uTexB, vUv, uKeyModeB, uAlignB);
+                  gl_FragColor = mix(colA, colB, uMix);
+                }
+              }
+            `;
+            const compile = (type, src) => {
+              const s = gl.createShader(type);
+              gl.shaderSource(s, src);
+              gl.compileShader(s);
+              return s;
+            };
+            const prog = gl.createProgram();
+            gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+            gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+            gl.linkProgram(prog);
+            gl.useProgram(prog);
+
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+              -1, -1, 0, 1,
+               1, -1, 1, 1,
+              -1,  1, 0, 0,
+               1,  1, 1, 0
+            ]), gl.STATIC_DRAW);
+
+            const aPos = gl.getAttribLocation(prog, "aPos");
+            const aUv = gl.getAttribLocation(prog, "aUv");
+            gl.enableVertexAttribArray(aPos);
+            gl.enableVertexAttribArray(aUv);
+            gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 16, 0);
+            gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 16, 8);
+
+            this.slots.forEach((slot) => {
+              const tex = gl.createTexture();
+              gl.bindTexture(gl.TEXTURE_2D, tex);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+              slot.tex = tex;
+            });
+
+            this.gl = gl;
+            this.program = prog;
+            this.uTexA = gl.getUniformLocation(prog, "uTexA");
+            this.uTexB = gl.getUniformLocation(prog, "uTexB");
+            this.uMix = gl.getUniformLocation(prog, "uMix");
+            this.uKeyModeA = gl.getUniformLocation(prog, "uKeyModeA");
+            this.uKeyModeB = gl.getUniformLocation(prog, "uKeyModeB");
+            this.uAlignA = gl.getUniformLocation(prog, "uAlignA");
+            this.uAlignB = gl.getUniformLocation(prog, "uAlignB");
+          } catch (e) {
+            this.gl = null;
+          }
+        }
+
+        play(outfitId, action, playbackRate = 1.0) {
+          const outfit = OUTFITS[outfitId] || OUTFITS.pet;
+          const mappedAction = (action === "hug") ? "nuzzle" : action;
+          const clipKey = `${outfit.prefix}-${mappedAction}`;
+          const src = `./assets/${clipKey}.mp4`;
+
+          // Always keep placeholder synced to exact outfit
+          if (this.placeholderImg.getAttribute("src") !== outfit.refImg) {
+            this.placeholderImg.src = outfit.refImg;
+          }
+
+          const known = this.availabilityCache.get(clipKey);
+          if (known === false || !this.gl) {
+            this._showPlaceholder(outfit, action);
+            return;
+          }
+
+          const nextIdx = 1 - this.activeIdx;
+          const nextSlot = this.slots[nextIdx];
+          const curSlot = this.slots[this.activeIdx];
+
+          if (curSlot.key === clipKey && curSlot.ready && this.usingVideo) {
+            curSlot.video.playbackRate = playbackRate;
+            return;
+          }
+
+          nextSlot.ready = false;
+          nextSlot.key = clipKey;
+          nextSlot.keyMode = outfit.keyMode;
+          nextSlot.align = CLIP_ALIGN[clipKey] || CLIP_ALIGN[outfit.prefix] || CLIP_ALIGN.default;
+
+          const v = nextSlot.video;
+          v.onloadeddata = null;
+          v.onerror = null;
+
+          v.onloadeddata = () => {
+            this.availabilityCache.set(clipKey, true);
+            nextSlot.ready = true;
+            v.playbackRate = playbackRate;
+            v.play().catch(() => {});
+            this.fadeStartMs = performance.now();
+            this.usingVideo = true;
+            this.canvas.style.display = "block";
+            this.placeholderImg.style.display = "none";
+            dom.stageFrame.classList.remove("placeholder-sleep");
+            dom.assetStatusText.textContent = "已偵測到 MP4 動畫素材，正以 WebGL 即時去背播放。";
+            this._startLoop();
+            setTimeout(() => {
+              this.activeIdx = nextIdx;
+              if (curSlot.video && curSlot !== nextSlot) curSlot.video.pause();
+            }, this.fadeDurationMs + 30);
+          };
+
+          v.onerror = () => {
+            this.availabilityCache.set(clipKey, false);
+            this._showPlaceholder(outfit, action);
+          };
+
+          v.src = src;
+          v.load();
+        }
+
+        _showPlaceholder(outfit, action) {
+          this.usingVideo = false;
+          this.canvas.style.display = "none";
+          this.placeholderImg.style.display = "block";
+          this.placeholderImg.src = outfit.refImg;
+          if (action === "sleep" && rt.inBedroom) {
+            dom.stageFrame.classList.add("placeholder-sleep");
+          } else {
+            dom.stageFrame.classList.remove("placeholder-sleep");
+          }
+        }
+
+        _startLoop() {
+          if (this.rafId) return;
+          const render = (now) => {
+            if (!this.usingVideo || !this.gl) {
+              this.rafId = null;
+              return;
+            }
+            const gl = this.gl;
+            const slotA = this.slots[this.activeIdx];
+            const slotB = this.slots[1 - this.activeIdx];
+
+            let mixVal = 0;
+            if (slotB.ready && this.fadeStartMs > 0) {
+              mixVal = clamp((now - this.fadeStartMs) / this.fadeDurationMs, 0, 1);
+            }
+
+            gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+
+            if (slotA.ready && slotA.video.readyState >= 2) {
+              gl.activeTexture(gl.TEXTURE0);
+              gl.bindTexture(gl.TEXTURE_2D, slotA.tex);
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, slotA.video);
+            }
+            if (slotB.ready && slotB.video.readyState >= 2) {
+              gl.activeTexture(gl.TEXTURE1);
+              gl.bindTexture(gl.TEXTURE_2D, slotB.tex);
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, slotB.video);
+            }
+
+            gl.uniform1i(this.uTexA, 0);
+            gl.uniform1i(this.uTexB, 1);
+            gl.uniform1f(this.uMix, mixVal);
+            gl.uniform1f(this.uKeyModeA, slotA.keyMode);
+            gl.uniform1f(this.uKeyModeB, slotB.keyMode);
+            gl.uniform3f(this.uAlignA, slotA.align.x, slotA.align.y, slotA.align.scale);
+            gl.uniform3f(this.uAlignB, slotB.align.x, slotB.align.y, slotB.align.scale);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+            this.rafId = requestAnimationFrame(render);
+          };
+          this.rafId = requestAnimationFrame(render);
+        }
+      }
+
+      /* ============================================================
+         7. BEHIND-DOLL FIREWORKS ENGINE (New Year Celebration)
+         ============================================================ */
+      class FireworksCanvas {
+        constructor(canvas) {
+          this.canvas = canvas;
+          this.ctx = canvas.getContext("2d");
+          this.active = false;
+          this.particles = [];
+          this.raf = null;
+          this.spawnTimer = null;
+        }
+
+        start() {
+          if (this.active) return;
+          this.active = true;
+          this._resize();
+          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          this._burst();
+          if (!reduced) {
+            this.spawnTimer = setInterval(() => this._burst(), 750);
+          }
+          this._loop();
+        }
+
+        stop() {
+          this.active = false;
+          if (this.spawnTimer) { clearInterval(this.spawnTimer); this.spawnTimer = null; }
+          if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; }
+          this.particles = [];
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        }
+
+        _resize() {
+          const rect = this.canvas.getBoundingClientRect();
+          this.canvas.width = Math.max(300, Math.round(rect.width));
+          this.canvas.height = Math.max(240, Math.round(rect.height));
+        }
+
+        _burst() {
+          const w = this.canvas.width;
+          const h = this.canvas.height;
+          // Place fireworks toward left/right/upper sky behind her (never over center face)
+          const side = Math.random() < 0.5 ? (0.14 + Math.random() * 0.18) : (0.68 + Math.random() * 0.18);
+          const cx = w * side;
+          const cy = h * (0.15 + Math.random() * 0.25);
+          const colors = ["#ffe47a", "#ff88b8", "#ffd08a", "#9cebd8", "#ffffff"];
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          for (let i = 0; i < 22; i++) {
+            const ang = (Math.PI * 2 * i) / 22 + Math.random() * 0.2;
+            const spd = 1.4 + Math.random() * 2.4;
+            this.particles.push({
+              x: cx, y: cy,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              alpha: 1,
+              size: 2 + Math.random() * 2.2,
+              color
+            });
+          }
+        }
+
+        _loop() {
+          if (!this.active) return;
+          const ctx = this.ctx;
+          ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.035;
+            p.alpha -= 0.018;
+            if (p.alpha <= 0) {
+              this.particles.splice(i, 1);
+              continue;
+            }
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          this.raf = requestAnimationFrame(() => this._loop());
+        }
+      }
+
+      /* ============================================================
+         8. DOM REFERENCES
+         ============================================================ */
+      const dom = {
+        metaThemeColor: document.getElementById("metaThemeColor"),
+        stageFrame: document.getElementById("stageFrame"),
+        stageSpotlight: document.getElementById("stageSpotlight"),
+        fireworksCanvas: document.getElementById("fireworksCanvas"),
+        floatLayer: document.getElementById("floatLayer"),
+        dollCanvas: document.getElementById("dollCanvas"),
+        dollPlaceholder: document.getElementById("dollPlaceholder"),
+        dollHotspots: document.getElementById("dollHotspots"),
+        soundToggleBtn: document.getElementById("soundToggleBtn"),
+        timePhaseBadge: document.getElementById("timePhaseBadge"),
+        nyeCountdown: document.getElementById("nyeCountdown"),
+        nyeBanner: document.getElementById("nyeBanner"),
+        audioUnlockPill: document.getElementById("audioUnlockPill"),
+        clipBadge: document.getElementById("clipBadge"),
+        backSleepBtn: document.getElementById("backSleepBtn"),
+        speechText: document.getElementById("speechText"),
+        wishChip: document.getElementById("wishChip"),
+        displayName: document.getElementById("displayName"),
+        moodLabel: document.getElementById("moodLabel"),
+        accessoryBadges: document.getElementById("accessoryBadges"),
+        valIntimacy: document.getElementById("valIntimacy"),
+        barIntimacy: document.getElementById("barIntimacy"),
+        valFullness: document.getElementById("valFullness"),
+        barFullness: document.getElementById("barFullness"),
+        valMood: document.getElementById("valMood"),
+        barMood: document.getElementById("barMood"),
+        valEnergy: document.getElementById("valEnergy"),
+        barEnergy: document.getElementById("barEnergy"),
+        panelScroll: document.getElementById("panelScroll"),
+        foodGrid: document.getElementById("foodGrid"),
+        feedHintRight: document.getElementById("feedHintRight"),
+        danceGrid: document.getElementById("danceGrid"),
+        stopDanceBtn: document.getElementById("stopDanceBtn"),
+        chatLog: document.getElementById("chatLog"),
+        chatChips: document.getElementById("chatChips"),
+        chatForm: document.getElementById("chatForm"),
+        chatInput: document.getElementById("chatInput"),
+        rpsRoundLabel: document.getElementById("rpsRoundLabel"),
+        rpsPlayerHand: document.getElementById("rpsPlayerHand"),
+        rpsDollHand: document.getElementById("rpsDollHand"),
+        rpsVsText: document.getElementById("rpsVsText"),
+        rpsMatchScore: document.getElementById("rpsMatchScore"),
+        rpsTotalScore: document.getElementById("rpsTotalScore"),
+        rpsButtons: document.getElementById("rpsButtons"),
+        outfitGrid: document.getElementById("outfitGrid"),
+        milestoneList: document.getElementById("milestoneList"),
+        roomGrid: document.getElementById("roomGrid"),
+        nameForm: document.getElementById("nameForm"),
+        nameInput: document.getElementById("nameInput"),
+        assetStatusText: document.getElementById("assetStatusText"),
+        resetBtn: document.getElementById("resetBtn"),
+        resetCancelBtn: document.getElementById("resetCancelBtn")
+      };
+
+      const player = new ChromakeyPlayer(dom.dollCanvas, dom.dollPlaceholder);
+      const fireworks = new FireworksCanvas(dom.fireworksCanvas);
+
+      /* ============================================================
+         9. STAGE ACTIONS, EFFECTS & INTIMACY
+         ============================================================ */
+      function touchActivity() {
+        rt.lastActivityMs = Date.now();
+        if (rt.idleStage > 0) {
+          rt.idleStage = 0;
+        }
+      }
+
+      function setSpeech(text) {
+        dom.speechText.textContent = formatName(text);
+      }
+
+      function spawnFloat(symbol, count = 3) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          el.className = "float-particle";
+          el.textContent = Array.isArray(symbol) ? symbol[Math.floor(Math.random() * symbol.length)] : symbol;
+          el.style.left = `${18 + Math.random() * 64}%`;
+          el.style.bottom = `${18 + Math.random() * 24}%`;
+          el.style.animationDelay = `${i * 0.12}s`;
+          dom.floatLayer.appendChild(el);
+          setTimeout(() => el.remove(), 3400);
+        }
+      }
+
+      function playAction(action, durationMs = 0) {
+        if (rt.actionTimer) {
+          clearTimeout(rt.actionTimer);
+          rt.actionTimer = null;
+        }
+        rt.currentAction = action;
+        const rate = rt.isDrowsy ? 0.72 : 1.0;
+        player.play(rt.displayOutfit, action, rate);
+
+        const outfitName = OUTFITS[rt.displayOutfit]?.name || "";
+        const actLabel = ACTION_LABELS[action] || action;
+        const drowsyPrefix = (rt.isDrowsy && !rt.inBedroom) ? "睡眼惺忪・" : "";
+        dom.clipBadge.textContent = `${outfitName}｜${drowsyPrefix}${actLabel}`;
+
+        if (durationMs > 0) {
+          rt.actionTimer = setTimeout(() => {
+            if (rt.isDancing && rt.currentDanceId) {
+              playAction(rt.currentDanceId);
+            } else if (rt.inBedroom) {
+              playAction("sleep");
+            } else {
+              playAction("idle");
+            }
+          }, durationMs);
+        }
+      }
+
+      function addIntimacy(actionKey, baseGain = 3) {
+        if (rt.lastActionKey === actionKey) {
+          rt.repeatCount++;
+        } else {
+          rt.lastActionKey = actionKey;
+          rt.repeatCount = 1;
+        }
+        let mult = 1.0;
+        if (rt.repeatCount === 2) mult = 0.6;
+        else if (rt.repeatCount >= 3) mult = 0.25;
+
+        const gain = Math.max(1, Math.round(baseGain * mult));
+        const prev = state.intimacy;
+        state.intimacy = clamp(state.intimacy + gain, 0, 100);
+
+        // Check intimacy milestones 20 / 40 / 60 / 85
+        for (const m of MILESTONES) {
+          if (prev < m.at && state.intimacy >= m.at && !state.unlockedRewards.includes(m.id)) {
+            state.unlockedRewards.push(m.id);
+            synth.playChime("milestone");
+            spawnFloat([m.icon, "✨", "💗"], 6);
+            setTimeout(() => setSpeech(m.line), 450);
+          }
+        }
+        saveState();
+        renderStatus();
+        renderFoodGrid();
+        renderMilestones();
+      }
+
+      function adjustStats({ fullness = 0, mood = 0, energy = 0 }) {
+        state.fullness = clamp(state.fullness + fullness, 0, 100);
+        state.mood = clamp(state.mood + mood, 0, 100);
+        state.energy = clamp(state.energy + energy, 0, 100);
+        saveState();
+        renderStatus();
+      }
+
+      function wakeUpToLivingRoomIfSleeping() {
+        if (!rt.inBedroom) return false;
+        rt.inBedroom = false;
+        rt.isDrowsy = true;
+        rt.displayOutfit = "pajama";
+        dom.stageFrame.classList.remove("in-bedroom", "placeholder-sleep");
+        dom.backSleepBtn.classList.add("visible");
+        playAction("stretch", 1200);
+        return true;
+      }
+
+      function goBackToBedroom(manual = false) {
+        stopDance(true);
+        rt.inBedroom = true;
+        rt.isDrowsy = true;
+        rt.displayOutfit = "pajama";
+        dom.stageFrame.classList.add("in-bedroom");
+        dom.backSleepBtn.classList.remove("visible");
+        playAction("sleep");
+        if (manual) {
+          setSpeech(pickLine("backSleep", [
+            "嗯…那我先蓋好被子回去睡囉，晚安。",
+            "好呀，我回床上窩著了，有事再叫我喔…晚安。",
+            "揉揉眼睛…那我繼續睡一下下，你也早點休息喔。"
+          ]));
+        }
+      }
+
+      function checkCountdownGuard() {
+        if (rt.nyePhase === "countdown") {
+          setSpeech("先別急嘛～剩下最後幾秒了，我們一起倒數完好不好？");
+          return true;
+        }
+        return false;
+      }
+
+      /* ============================================================
+         10. BODY INTERACTIONS
+         ============================================================ */
+      function triggerBodyInteract(part) {
+        touchActivity();
+        if (checkCountdownGuard()) return;
+        const woke = wakeUpToLivingRoomIfSleeping();
+        if (rt.isDancing) stopDance(true);
+
+        const drowsyNote = woke ? "唔…揉揉眼睛，你找我呀？" : "";
+        synth.playChime("cute");
+
+        if (part === "head") {
+          playAction("nuzzle", 2800);
+          spawnFloat(["💗", "✨"], 4);
+          adjustStats({ mood: 4 });
+          addIntimacy("head", 3);
+          setSpeech(drowsyNote + pickLine("head", [
+            "唔嗯…你的手暖暖的，再多摸一下嘛。",
+            "被你摸頭就好安心，忍不住想蹭蹭你。",
+            "嘿嘿…頭髮要被摸亂了啦，不過我很喜歡。"
+          ]));
+        } else if (part === "hug") {
+          playAction("hug", 3000);
+          spawnFloat(["🤍", "💗", "✨"], 5);
+          adjustStats({ mood: 6, energy: 2 });
+          addIntimacy("hug", 4);
+          setSpeech(drowsyNote + pickLine("hug", [
+            "抱緊緊～不管今天發生什麼事，我都在這裡陪你。",
+            "暖呼呼的擁抱最棒了，多靠一下也沒關係喔。",
+            "嗯～被你抱著感覺整個人都充飽電了。"
+          ]));
+        } else if (part === "ears") {
+          playAction("laugh", 2500);
+          spawnFloat(["🐻", "✨"], 3);
+          adjustStats({ mood: 3 });
+          addIntimacy("ears", 2);
+          setSpeech(drowsyNote + pickLine("ears", [
+            "呀！熊耳朵毛茸茸的，被你捏到好癢喔～",
+            "這對熊耳髮箍是不是很軟？輕輕捏可以喔。",
+            "嘿嘿，你每次都喜歡戳我的熊耳朵耶。"
+          ]));
+        } else if (part === "cheek") {
+          playAction("nuzzle", 2500);
+          spawnFloat(["🌸", "💗"], 3);
+          adjustStats({ mood: 4 });
+          addIntimacy("cheek", 2);
+          setSpeech(drowsyNote + pickLine("cheek", [
+            "欸～不要一直戳臉頰啦，臉會紅起來的。",
+            "軟軟的對吧？可是再捏下去我會害羞喔。",
+            "唔…你這樣戳我，我也要偷偷笑出來了。"
+          ]));
+        } else if (part === "cherry") {
+          playAction("laugh", 2500);
+          spawnFloat(["🍒", "✨"], 3);
+          adjustStats({ mood: 4 });
+          addIntimacy("cherry", 3);
+          setSpeech(drowsyNote + pickLine("cherry", [
+            "哇！小心不要把頭頂的櫻桃和鮮奶油碰歪啦～",
+            "這顆櫻桃是我最得意的裝飾喔，不可以偷偷吃掉！",
+            "點頭頂的櫻桃會帶來好運喔，今天也要順順利利。"
+          ]));
+        } else {
+          playAction("wave", 2500);
+          spawnFloat(["👋", "✨"], 3);
+          adjustStats({ mood: 3 });
+          addIntimacy("wave", 2);
+          setSpeech(drowsyNote + pickLine("wave", [
+            "嗨嗨～我在這裡喔！今天過得還好嗎？",
+            "揮揮長袖子～隨時想找我都沒問題喔。",
+            "看到你跟我打招呼，心情馬上亮起來了！"
+          ]));
+        }
+      }
+
+      /* ============================================================
+         11. FEEDING SYSTEM
+         ============================================================ */
+      function maybeGenerateWish() {
+        const unlocked = FOODS.filter(f => state.intimacy >= f.unlockAt);
+        if (!unlocked.length) return;
+        if (!rt.currentWish && Math.random() < 0.35) {
+          rt.currentWish = unlocked[Math.floor(Math.random() * unlocked.length)].id;
+          renderWishChip();
+        }
+      }
+
+      function renderWishChip() {
+        if (!rt.currentWish) {
+          dom.wishChip.classList.remove("active");
+          return;
+        }
+        const food = FOODS.find(f => f.id === rt.currentWish);
+        if (!food) return;
+        dom.wishChip.textContent = `💭 想吃${food.name}`;
+        dom.wishChip.classList.add("active");
+      }
+
+      function feedFood(foodId) {
+        touchActivity();
+        if (checkCountdownGuard()) return { ok: false, reason: "countdown" };
+        const food = FOODS.find(f => f.id === foodId);
+        if (!food) return { ok: false, reason: "unknown" };
+
+        if (state.intimacy < food.unlockAt) {
+          const msg = `${food.name}要等親密度到 ${food.unlockAt} 才會解鎖喔，再多陪我玩一會兒吧！`;
+          setSpeech(msg);
+          return { ok: false, reason: "locked", msg };
+        }
+
+        const woke = wakeUpToLivingRoomIfSleeping();
+        if (rt.isDancing) stopDance(true);
+
+        const isTooFull = state.fullness >= 90;
+        if (isTooFull && !food.isDrink) {
+          playAction("wave", 2200);
+          const msg = pickLine("tooFull", [
+            `我現在肚子圓滾滾的好飽喔，${food.name}先留著等一下吃好嗎？喝點草莓牛奶或熱可可倒是可以喔。`,
+            `真的吃不下${food.name}了啦～不過如果你端草莓牛奶或熱可可給我，我可以小口喝一點點。`
+          ]);
+          setSpeech(msg);
+          return { ok: false, reason: "full", msg };
+        }
+
+        const fullGain = (isTooFull && food.isDrink) ? (food.fullSip || 4) : food.fullness;
+        let moodGain = food.mood;
+        let intimacyGain = food.favorite ? 4 : 3;
+
+        state.foodCounts[food.id] = (state.foodCounts[food.id] || 0) + 1;
+        if (food.favorite && !state.discoveredLikes.includes(food.id)) {
+          state.discoveredLikes.push(food.id);
+        }
+
+        let wishBonus = "";
+        if (rt.currentWish === food.id) {
+          moodGain += 8;
+          intimacyGain += 4;
+          rt.currentWish = null;
+          renderWishChip();
+          wishBonus = "正好是我剛剛許願想吃的耶！你太貼心了～";
+        }
+
+        adjustStats({ fullness: fullGain, mood: moodGain, energy: food.energy });
+        addIntimacy(`feed-${food.id}`, intimacyGain);
+
+        synth.playChime("cute");
+        playAction(food.id, 3800);
+        spawnFloat([food.icon, food.favorite ? "💗" : "✨"], 4);
+
+        const prefix = woke ? "唔…半夜還有點心吃呀，謝謝你。" : "";
+        const sipNote = (isTooFull && food.isDrink) ? "雖然已經很飽了，但這杯我可以小口慢慢喝～" : "";
+        const baseLine = pickLine(`food-${food.id}`, food.lines);
+        const finalMsg = `${prefix}${sipNote}${baseLine}${wishBonus ? " " + wishBonus : ""}`;
+        setSpeech(finalMsg);
+        renderFoodGrid();
+        saveState();
+        return { ok: true, msg: finalMsg };
+      }
+
+      /* ============================================================
+         12. DANCING & CHEERING SYSTEM
+         ============================================================ */
+      function startDance(songId, options = {}) {
+        touchActivity();
+        if (!options.force && checkCountdownGuard()) return { ok: false, reason: "countdown" };
+
+        const song = DANCES.find(d => d.id === songId) || DANCES[0];
+        if (!options.force && state.energy < 15) {
+          playAction("stretch", 2400);
+          const msg = "我現在有點累了、腳步快抬不起來了…餵我吃點點心或喝杯熱可可恢復體力，我再跳給你看喔。";
+          setSpeech(msg);
+          return { ok: false, reason: "tired", msg };
+        }
+
+        const woke = !options.force && wakeUpToLivingRoomIfSleeping();
+
+        if (!options.dontSaveSong) {
+          state.selectedSong = song.id;
+        }
+        if (!options.force) {
+          adjustStats({ energy: -14, mood: 8, fullness: -4 });
+          addIntimacy(`dance-${song.id}`, 4);
+        }
+
+        rt.isDancing = true;
+        rt.currentDanceId = song.id;
+        rt.justDancedAt = Date.now();
+        dom.stopDanceBtn.style.display = "inline-flex";
+        dom.stageSpotlight.style.background = song.light;
+        dom.stageSpotlight.classList.add("active");
+
+        playAction(song.id);
+        synth.startSong(song.id, rt.isDrowsy && !options.force);
+
+        if (rt.particleTimer) clearInterval(rt.particleTimer);
+        rt.particleTimer = setInterval(() => {
+          if (rt.isDancing) spawnFloat(song.particles, 2);
+        }, 1200);
+        spawnFloat(song.particles, 4);
+
+        if (!options.silentSpeech) {
+          const prefix = woke ? "揉揉眼睛…雖然有點想睡，但你想看的話我就慢慢跳給你看喔。" : "";
+          setSpeech(prefix + pickLine(`dance-${song.id}`, song.lines));
+        }
+
+        renderDanceGrid();
+        saveState();
+        return { ok: true, song };
+      }
+
+      function stopDance(silent = false) {
+        if (!rt.isDancing) return;
+        rt.isDancing = false;
+        rt.currentDanceId = null;
+        synth.stop();
+        if (rt.particleTimer) { clearInterval(rt.particleTimer); rt.particleTimer = null; }
+        dom.stageSpotlight.classList.remove("active");
+        dom.stopDanceBtn.style.display = "none";
+        if (!silent) {
+          playAction("wave", 2000);
+          setSpeech(pickLine("stopDance", [
+            "呼～跳得超開心的！謝謝你當我的觀眾。",
+            "稍微喘口氣～下次想聽哪一首再點給我就好喔。"
+          ]));
+        }
+        renderDanceGrid();
+      }
+
+      function triggerCheer(kind) {
+        touchActivity();
+        if (checkCountdownGuard()) return;
+        synth.playChime("cheer");
+
+        const map = {
+          clap: {
+            fx: ["👏", "✨"],
+            lines: ["聽到你的掌聲了！跳起來更有勁了呢～", "謝謝拍手！我會更努力轉圈給你看喔！"]
+          },
+          heart: {
+            fx: ["💗", "💕", "❤️"],
+            lines: ["哇，收到滿滿的愛心了！我也回送你一個～", "愛心都飄過來了，心裡暖暖的！"]
+          },
+          encore: {
+            fx: ["🌟", "✨", "🎵"],
+            lines: ["安可收到！那我再多跳一段給你喔～", "喊安可讓我好開心，這首我最喜歡跳給你看了！"]
+          },
+          praise: {
+            fx: ["✨", "🌸", "💫"],
+            lines: ["被你這樣誇獎我會不好意思啦…不過超開心的！", "真的嗎？你一直稱讚我，我會越來越有自信喔！"]
+          }
+        };
+        const c = map[kind] || map.clap;
+        spawnFloat(c.fx, 5);
+        adjustStats({ mood: 4 });
+        addIntimacy(`cheer-${kind}`, 2);
+        // IMPORTANT: cheering must NOT interrupt the dance!
+        setSpeech(pickLine(`cheer-${kind}`, c.lines));
+      }
+
+      /* ============================================================
+         13. ROCK-PAPER-SCISSORS (Best of 3)
+         ============================================================ */
+      const RPS_META = {
+        rock:     { icon: "✊", name: "石頭", beats: "scissors" },
+        scissors: { icon: "✌️", name: "剪刀", beats: "paper" },
+        paper:    { icon: "🖐️", name: "布",   beats: "rock" }
+      };
+
+      function playRps(playerMove) {
+        touchActivity();
+        if (checkCountdownGuard()) return;
+        if (rt.rpsMatch.locked) return;
+
+        const woke = wakeUpToLivingRoomIfSleeping();
+        if (rt.isDancing) stopDance(true);
+
+        const moves = ["rock", "scissors", "paper"];
+        const dollMove = moves[Math.floor(Math.random() * 3)];
+
+        dom.rpsPlayerHand.textContent = RPS_META[playerMove].icon;
+        dom.rpsDollHand.textContent = RPS_META[dollMove].icon;
+        synth.playChime("cute");
+
+        let roundResult = "tie";
+        if (playerMove !== dollMove) {
+          roundResult = (RPS_META[playerMove].beats === dollMove) ? "win" : "lose";
+        }
+
+        if (roundResult === "win") {
+          rt.rpsMatch.player++;
+          dom.rpsVsText.textContent = "你贏了這局";
+        } else if (roundResult === "lose") {
+          rt.rpsMatch.doll++;
+          dom.rpsVsText.textContent = "她贏了這局";
+        } else {
+          dom.rpsVsText.textContent = "平手！";
+        }
+
+        const prefix = woke ? "唔…半夜猜拳我也會認真出拳喔。" : "";
+
+        if (rt.rpsMatch.player >= 2 || rt.rpsMatch.doll >= 2) {
+          rt.rpsMatch.locked = true;
+          setRpsButtonsDisabled(true);
+
+          if (rt.rpsMatch.player >= 2) {
+            state.rps.wins++;
+            playAction("wave", 2400);
+            adjustStats({ mood: 4 });
+            addIntimacy("rps", 3);
+            dom.rpsRoundLabel.textContent = "你獲勝！";
+            setSpeech(prefix + pickLine("rpsPlayerWin", [
+              "哇～三戰兩勝是你贏了！你猜拳好厲害喔，下次我不會輸的。",
+              "居然被你看穿了！恭喜你獲勝，給你拍拍手～"
+            ]));
+          } else {
+            state.rps.losses++;
+            playAction("laugh", 2600);
+            spawnFloat(["🎉", "✨", "💗"], 5);
+            adjustStats({ mood: 8 });
+            addIntimacy("rps", 3);
+            dom.rpsRoundLabel.textContent = `${state.name}獲勝！`;
+            setSpeech(prefix + pickLine("rpsDollWin", [
+              "耶～三戰兩勝我贏啦！今天手氣超好的～",
+              "嘿嘿，是我拿下勝利喔！等一下再來挑戰我吧。"
+            ]));
+          }
+          saveState();
+          renderRps();
+
+          setTimeout(() => {
+            rt.rpsMatch = { player: 0, doll: 0, locked: false };
+            setRpsButtonsDisabled(false);
+            dom.rpsRoundLabel.textContent = "新的一局開始";
+            dom.rpsVsText.textContent = "VS";
+            renderRps();
+          }, 2200);
+        } else {
+          if (roundResult === "tie") {
+            state.rps.ties++;
+            saveState();
+          }
+          dom.rpsRoundLabel.textContent = "進行中（先拿 2 勝）";
+          playAction("wave", 1400);
+          setSpeech(prefix + (
+            roundResult === "win" ? `我出了${RPS_META[dollMove].name}，這回合算你贏～下一把我要扳回來！` :
+            roundResult === "lose" ? `我出了${RPS_META[dollMove].name}，我先拿一分囉！` :
+            `我們都出了${RPS_META[dollMove].name}耶，好有默契！再來一次～`
+          ));
+          renderRps();
+        }
+      }
+
+      function setRpsButtonsDisabled(disabled) {
+        dom.rpsButtons.querySelectorAll("button").forEach(b => { b.disabled = disabled; });
+      }
+
+      /* ============================================================
+         14. WARDROBE, ROOMS & NAMING
+         ============================================================ */
+      function selectOutfit(outfitId, options = {}) {
+        touchActivity();
+        if (!options.force && checkCountdownGuard()) return false;
+        const outfit = OUTFITS[outfitId];
+        if (!outfit) return false;
+
+        if (!options.force) {
+          wakeUpToLivingRoomIfSleeping();
+        }
+
+        state.outfit = outfitId;
+        rt.displayOutfit = outfitId;
+        saveState();
+        renderOutfitGrid();
+
+        if (!options.silent) {
+          synth.playChime("cute");
+          spawnFloat(["✨", "💗"], 4);
+          if (rt.isDancing && rt.currentDanceId) {
+            playAction(rt.currentDanceId);
+          } else {
+            playAction("wave", 2600);
+          }
+          setSpeech(pickLine(`outfit-${outfitId}`, outfit.lines));
+          addIntimacy("wardrobe", 2);
+        } else {
+          playAction(rt.currentAction);
+        }
+        return true;
+      }
+
+      function selectRoom(roomId, silent = false) {
+        touchActivity();
+        if (!silent && checkCountdownGuard()) return false;
+        if (!ROOMS[roomId]) return false;
+
+        if (!silent) wakeUpToLivingRoomIfSleeping();
+        state.room = roomId;
+        document.body.classList.remove("room-cream", "room-peach", "room-mint", "room-starry");
+        document.body.classList.add(`room-${roomId}`);
+        saveState();
+        renderRoomGrid();
+
+        if (!silent) {
+          synth.playChime("cute");
+          setSpeech(`換到「${ROOMS[roomId].name}」啦！換個佈置感覺心情也跟著新鮮起來了呢。`);
+          addIntimacy("room", 2);
+        }
+        return true;
+      }
+
+      function renameDoll(newName) {
+        touchActivity();
+        if (checkCountdownGuard()) return;
+        const clean = newName.trim().slice(0, 10);
+        if (!clean) return;
+        wakeUpToLivingRoomIfSleeping();
+        state.name = clean;
+        saveState();
+        renderNames();
+        playAction("laugh", 2200);
+        spawnFloat(["💗", "✨"], 4);
+        setSpeech(`從現在開始我就叫「${clean}」囉！這個名字我很喜歡，多叫幾次給我聽嘛。`);
+      }
+
+      /* ============================================================
+         15. LOCAL SMART CHAT ENGINE (Memory + Context + Commands)
+         ============================================================ */
+      function appendChat(role, text) {
+        const clean = formatName(text);
+        state.chatLog.push({ role, text: clean });
+        if (state.chatLog.length > 40) state.chatLog = state.chatLog.slice(-40);
+        saveState();
+        renderChatLog();
+      }
+
+      function handleChatSubmit(rawText) {
+        touchActivity();
+        const text = rawText.trim();
+        if (!text) return;
+
+        appendChat("user", text);
+
+        if (rt.nyePhase === "countdown") {
+          const reply = "剩最後幾秒鐘了啦～先跟我一起倒數，跨完年再好好聊！";
+          appendChat("doll", reply);
+          setSpeech(reply);
+          return;
+        }
+
+        const woke = wakeUpToLivingRoomIfSleeping();
+        const reply = generateSmartReply(text, woke);
+        appendChat("doll", reply);
+        setSpeech(reply);
+      }
+
+      function generateSmartReply(text, woke) {
+        const t = text.replace(/\s+/g, "");
+        const mem = state.chatMemory;
+        const prefix = woke ? "唔…揉揉眼睛，你半夜想聊天呀，我陪你。" : "";
+        const close = state.intimacy >= 50;
+        const uName = mem.userName ? `${mem.userName}` : "你";
+
+        // 1. Forget memory command
+        if (/忘記我剛剛說的|忘掉剛剛|忘記剛剛|忘掉我說的|清除記憶/.test(t)) {
+          if (/全部|所有/.test(t)) {
+            state.chatMemory = defaultState().chatMemory;
+            saveState();
+            return prefix + "好喔，我已經把之前記下的事情都清掉了，重新認識也沒關係。";
+          }
+          const k = mem.lastSavedKey;
+          if (k && k in mem) {
+            mem[k] = Array.isArray(mem[k]) ? [] : "";
+            mem.lastSavedKey = "";
+            saveState();
+            return prefix + "好，我已經把剛剛記下來的那件事忘掉了喔，放心吧。";
+          }
+          return prefix + "好喔，剛剛那段我都忘得乾乾淨淨了。";
+        }
+
+        // 2. Ask what she remembers
+        if (/記得我|還記得|我叫什麼|我喜歡吃什麼|我最近在忙/.test(t)) {
+          const facts = [];
+          if (mem.userName) facts.push(`你叫${mem.userName}`);
+          if (mem.favFoods.length) facts.push(`喜歡吃${mem.favFoods.join("、")}`);
+          if (mem.dislikedFoods.length) facts.push(`不太喜歡${mem.dislikedFoods.join("、")}`);
+          if (mem.examTopic) facts.push(`最近在準備${mem.examTopic}`);
+          if (mem.busyReason) facts.push(`最近因為${mem.busyReason}有點忙`);
+          if (!facts.length) {
+            return prefix + "你還沒告訴我名字或喜歡吃什麼耶，現在跟我說的話我會好好記在心裡喔。";
+          }
+          playAction("wave", 2000);
+          return prefix + `我當然記得呀！${facts.join("，")}，我有認真聽你說話的。`;
+        }
+
+        // 3. Extract memory from user message
+        const nameMatch = text.match(/(?:我叫|叫我|我的名字是)\s*([^\s，。！？,!?]{1,8})/);
+        if (nameMatch && nameMatch[1]) {
+          mem.userName = nameMatch[1];
+          mem.lastSavedKey = "userName";
+          saveState();
+          playAction("laugh", 2200);
+          return prefix + `${mem.userName}～這個名字真好聽，我記下來囉！以後就這樣叫你。`;
+        }
+
+        const dislikeMatch = text.match(/(?:我不喜歡吃|討厭吃|不敢吃)\s*([^\s，。！？,!?]{1,10})/);
+        if (dislikeMatch && dislikeMatch[1]) {
+          const item = dislikeMatch[1];
+          if (!mem.dislikedFoods.includes(item)) mem.dislikedFoods.push(item);
+          mem.lastSavedKey = "dislikedFoods";
+          saveState();
+          return prefix + `原來${uName}不喜歡吃${item}呀，我記起來了，以後絕對不會亂推薦給你。`;
+        }
+
+        // 4. REAL COMMAND EXECUTION
+        // 4a. Sleep command at night
+        if (rt.isNight && /(回去睡覺|去睡覺|快去睡|睡覺吧)/.test(t)) {
+          goBackToBedroom(true);
+          return "好呀，那我乖乖回床上蓋好被子囉，晚安～";
+        }
+
+        // 4b. Change outfit
+        if (/(換|穿).*(奶油|日常|白毛衣)/.test(t)) {
+          selectOutfit("pet");
+          return prefix + "好喔，已經換上奶油日常服了！軟綿綿的很舒服吧？";
+        }
+        if (/(換|穿).*(草莓|睡衣|粉)/.test(t)) {
+          selectOutfit("pajama");
+          return prefix + "換好草莓睡衣囉～你看袖子上的小熊也在跟你打招呼。";
+        }
+        if (/(換|穿).*(薄荷|綠)/.test(t)) {
+          selectOutfit("mint");
+          return prefix + "薄荷毛衣換好啦！這個顏色是不是很清爽？";
+        }
+        if (/(換|穿).*(櫻桃|慶典|洋裝|紅)/.test(t)) {
+          selectOutfit("festival");
+          return prefix + "換上櫻桃慶典洋裝了！轉一圈給你看～";
+        }
+
+        // 4c. Change room
+        if (/換.*房|切.*房/.test(t)) {
+          if (/蜜桃|書房/.test(t)) { selectRoom("peach"); return prefix + "換到蜜桃書房囉，暖暖的燈光很適合一起發呆。"; }
+          if (/薄荷|午茶/.test(t)) { selectRoom("mint"); return prefix + "換到薄荷午茶室了，好像聞得到下午茶的香氣。"; }
+          if (/星空|閣樓/.test(t)) { selectRoom("starry"); return prefix + "換到星空閣樓囉，這裡的氣氛很溫柔吧？"; }
+          if (/奶油|粉/.test(t)) { selectRoom("cream"); return prefix + "換回奶油粉房啦，最熟悉的溫馨角落。"; }
+          const order = ["cream", "peach", "mint", "starry"];
+          const nextRoom = order[(order.indexOf(state.room) + 1) % order.length];
+          selectRoom(nextRoom);
+          return prefix + `幫你換到「${ROOMS[nextRoom].name}」囉，喜不喜歡這個風格？`;
+        }
+
+        // 4d. Dance command
+        if (/跳.*舞|跳舞|放音樂|來首/.test(t)) {
+          let targetSong = state.selectedSong;
+          if (/草莓|糖果/.test(t)) targetSong = "danceCandy";
+          else if (/奶油|圓舞/.test(t)) targetSong = "danceWaltz";
+          else if (/月光|搖籃/.test(t)) targetSong = "danceLullaby";
+          else if (/櫻桃|慶典/.test(t)) targetSong = "danceFestival";
+          const res = startDance(targetSong);
+          if (!res.ok) return prefix + res.msg;
+          return prefix + `沒問題！馬上為${uName}跳這首「${res.song.name}」～記得幫我拍拍手喔！`;
+        }
+
+        // 4e. Feed command — carefully distinguish "餵你吃X / 給你吃X" vs "我想吃X"
+        const isUserWantingFood = /我想吃|我好想吃|我想喝|我好想喝|我喜歡吃/.test(t);
+        const isFeedingHer = /餵你|給你吃|給你喝|請你吃|請你喝|吃點|喝點|吃.*吧|喝.*吧/.test(t);
+        const foodMap = [
+          { re: /蛋糕/, id: "cake" },
+          { re: /布丁/, id: "pudding" },
+          { re: /餅乾/, id: "cookie" },
+          { re: /櫻桃/, id: "cherry" },
+          { re: /草莓牛奶|牛奶/, id: "milk" },
+          { re: /可可/, id: "cocoa" }
+        ];
+        const mentionedFood = foodMap.find(f => f.re.test(t));
+
+        if (isFeedingHer && mentionedFood && !isUserWantingFood) {
+          const res = feedFood(mentionedFood.id);
+          return res.ok ? res.msg : (prefix + res.msg);
+        }
+
+        if (isUserWantingFood) {
+          const wantMatch = text.match(/(?:我想吃|我好想吃|我想喝|我好想喝|我喜歡吃)\s*([^\s，。！？,!?]{1,10})/);
+          if (wantMatch && wantMatch[1]) {
+            const item = wantMatch[1];
+            if (!mem.favFoods.includes(item)) mem.favFoods.push(item);
+            mem.lastSavedKey = "favFoods";
+            saveState();
+            return prefix + `聽起來好好吃喔！原來${uName}喜歡${item}，我記下來了。等一下有空就去買一份犒賞自己吧！`;
+          }
+        }
+
+        // 4f. Direct hug / pet / RPS commands
+        if (/抱抱|抱我|給我抱/.test(t)) {
+          triggerBodyInteract("hug");
+          return prefix + `來，張開雙手抱緊${uName}～今天辛苦了，靠著我休息一下吧。`;
+        }
+        if (/摸頭|摸摸頭/.test(t)) {
+          triggerBodyInteract("head");
+          return prefix + "蹭蹭你的手心～被你摸頭心情一下就變好了。";
+        }
+        if (/猜拳/.test(t)) {
+          switchTab("rps");
+          return prefix + "好呀，我們來三戰兩勝猜拳！我已經切到猜拳畫面囉，出拳吧～";
+        }
+
+        // 5. Context follow-up from previous question
+        if (rt.pendingChatQuestion) {
+          const q = rt.pendingChatQuestion;
+          const isYes = /^(嗯|嗯嗯|對|是啊|有點|有一點|超|好|非常|還滿|會|想)$|有點|有一點|是啊|還蠻/.test(t);
+          const isMid = /^(還好|普通|一般|馬馬虎虎|普普)$/.test(t);
+          const isNo  = /^(不會|沒有|不要|還行|不累|不餓|不用)$/.test(t);
+          if (isYes || isMid || isNo) {
+            rt.pendingChatQuestion = null;
+            if (q === "tired") {
+              if (isYes) {
+                playAction("hug", 2500);
+                return prefix + `辛苦${uName}了…先把手邊的事放一下下，喝口水深呼吸，我在這裡安靜陪你。`;
+              }
+              if (isMid) return prefix + "那就好～就算只是有一點累，也別忘記讓眼睛和肩膀放鬆一下喔。";
+              return prefix + "精神還不錯太好了！那今天可以一起開心地玩～";
+            }
+            if (q === "hungry") {
+              if (isYes) return prefix + `肚子餓的話一定要先去吃點東西喔！${mem.favFoods[0] ? `要不要吃你喜歡的${mem.favFoods[0]}？` : "想吃什麼暖暖的東西嗎？"}`;
+              return prefix + "不餓就好～有吃飽才有力氣做喜歡的事。";
+            }
+          }
+          rt.pendingChatQuestion = null;
+        }
+
+        // 6. Emotion & topic understanding
+        if (/考試|要考|準備考|明天考|期中|期末|面試|報告|測驗/.test(t)) {
+          const ex = text.match(/(?:要考|準備考|明天考|考|準備)\s*([^\s，。！？,!?]{1,10})/);
+          mem.examTopic = ex ? ex[1] : "考試";
+          mem.lastSavedKey = "examTopic";
+          saveState();
+          playAction("wave", 2200);
+          return prefix + `準備${mem.examTopic}一定很有壓力吧，${uName}已經很努力了！一步一步來就好，考完記得回來跟我分享，我幫你加油。`;
+        }
+
+        if (/工作|上班|加班|好忙|專案|老闆/.test(t)) {
+          mem.busyReason = "工作";
+          mem.lastSavedKey = "busyReason";
+          saveState();
+          playAction("nuzzle", 2400);
+          return prefix + `工作忙起來真的好耗神喔…${uName}今天已經做得很棒了，下班後就讓大腦關機一下，來這裡讓我陪你吧。`;
+        }
+
+        if (/生病|感冒|發燒|頭痛|不舒服|胃痛/.test(t)) {
+          mem.recentMood = "不舒服";
+          mem.lastSavedKey = "recentMood";
+          saveState();
+          playAction("nuzzle", 2500);
+          return prefix + `怎麼不舒服了？有沒有多喝溫開水、好好休息？現在別硬撐喔，我會乖乖在這裡等你康復。`;
+        }
+
+        if (/難過|傷心|委屈|想哭|心情不好|低落|壓力大|煩/.test(t)) {
+          mem.recentMood = "難過";
+          mem.lastSavedKey = "recentMood";
+          saveState();
+          playAction("hug", 2600);
+          return prefix + pickLine("chatSad", [
+            `抱抱${uName}…不用勉強自己馬上振作，想說出來或只是靜靜待著，我都陪著你。`,
+            `聽到你難過我也跟著心疼了。不管發生什麼，你都不是一個人喔，我在這裡聽你說。`
+          ]);
+        }
+
+        if (/好累|累死了|累|疲憊|精疲力盡/.test(t)) {
+          mem.recentMood = "累";
+          mem.lastSavedKey = "recentMood";
+          saveState();
+          rt.pendingChatQuestion = "tired";
+          playAction("nuzzle", 2200);
+          return prefix + pickLine("chatTired", [
+            `辛苦${uName}了，今天是不是忙了很久？肩頸有沒有很緊、累到不想動了？`,
+            `先深呼吸一口氣吧～累的時候就靠過來一點，我可以安靜陪你發呆。`
+          ]);
+        }
+
+        if (/想睡|好睏|熬夜|失眠|晚安/.test(t)) {
+          if (/晚安/.test(t)) {
+            playAction("wave", 2000);
+            return prefix + pickLine("chatGoodnight", [
+              `晚安，${uName}～把煩惱都先放一邊，今晚做個甜甜的夢喔。`,
+              `晚安啦，被子蓋好不要著涼，明天醒來我還會在這裡等你。`
+            ]);
+          }
+          playAction("stretch", 2200);
+          return prefix + "眼皮已經在打架了對吧？如果事情忙完了就早點去躺著吧，身體最重要喔。";
+        }
+
+        if (/早安|剛起床|起床了/.test(t)) {
+          playAction("stretch", 2200);
+          return prefix + pickLine("chatMorning", [
+            `早安呀${uName}！昨晚睡得好嗎？新的一天也要慢慢來，不用太趕喔。`,
+            `早安～看到你一早就來看我，今天一定會是很棒的一天！`
+          ]);
+        }
+
+        if (/肚子餓|好餓|餓了|吃什麼/.test(t)) {
+          rt.pendingChatQuestion = "hungry";
+          return prefix + (mem.favFoods.length
+            ? `肚子餓了呀？要不要吃點你之前說喜歡的${mem.favFoods[0]}，或者喝點熱呼呼的湯？`
+            : "肚子餓了嗎？別忍著喔，先去吃點喜歡的東西填飽肚子吧！");
+        }
+
+        if (/無聊|沒事做|發呆/.test(t)) {
+          return prefix + pickLine("chatBored", [
+            "無聊的話要不要跟我猜拳，還是點一首歌看我跳舞？我隨時奉陪喔。",
+            "一起發呆也很棒呀，或者幫我換一套衣服、換個房間佈置玩玩看？"
+          ]);
+        }
+
+        if (/開心|高興|好棒|順利|超爽|幸福/.test(t)) {
+          mem.recentMood = "開心";
+          saveState();
+          playAction("laugh", 2400);
+          spawnFloat(["✨", "💗"], 4);
+          return prefix + pickLine("chatHappy", [
+            `看到${uName}這麼開心，我也跟著笑出來了！快多跟我分享一點好事吧～`,
+            "太好了！把這份開心的感覺好好存起來，今天值得吃個小點心慶祝喔。"
+          ]);
+        }
+
+        if (/想你|好想你|喜歡你|愛你/.test(t)) {
+          playAction("nuzzle", 2500);
+          spawnFloat(["💗", "💕"], 5);
+          addIntimacy("chatLove", 3);
+          return prefix + (close
+            ? `我也是，剛剛還一直在想${uName}什麼時候會來呢。能這樣一直陪著你真的很幸福。`
+            : `欸…突然這樣說我會臉紅啦！不過我也一直很期待你來找我喔。`);
+        }
+
+        if (/可愛|漂亮|好看|厲害|聰明|棒/.test(t)) {
+          playAction("laugh", 2200);
+          spawnFloat(["🌸", "✨"], 4);
+          return prefix + pickLine("chatPraise", [
+            "嘿嘿，被你稱讚得尾巴都要翹起來了～今天穿這套你真的喜歡對吧？",
+            "謝謝你這麼溫柔地誇我，跟你聊天每次都覺得心裡亮晶晶的。"
+          ]);
+        }
+
+        if (/對不起|抱歉|不好意思/.test(t)) {
+          playAction("wave", 2000);
+          return prefix + "沒關係啦，不用跟我道歉喔！你願意回來跟我說話我就很開心了。";
+        }
+
+        if (/笑話|好笑|逗我/.test(t)) {
+          playAction("laugh", 2400);
+          return prefix + pickLine("chatJoke", [
+            "好呀～你知道為什麼草莓去上學都會遲到嗎？因為它在路上一直「莓」完「莓」了！嘿嘿，有一點點好笑吧？",
+            "那我講一個：有一天布丁跟蛋糕賽跑，結果布丁贏了，因為它一直在「抖」腿加速！哈哈～",
+            "猜猜看，為什麼我的袖子這麼長？因為這樣就能一次把你的煩惱全部接住啦～"
+          ]);
+        }
+
+        if (/在做什麼|在幹嘛|在幹嗎/.test(t)) {
+          const outfitName = OUTFITS[rt.displayOutfit].name;
+          const roomName = ROOMS[state.room].name;
+          if (Date.now() - rt.justDancedAt < 90000) {
+            return prefix + `剛剛跳完舞還意猶未盡呢，穿著${outfitName}在${roomName}裡稍微喘口氣～`;
+          }
+          if (rt.isNight) {
+            return prefix + `現在已經很晚了，本來有點想打瞌睡，不過你在的話我可以再陪你聊一下喔。`;
+          }
+          return prefix + `我正穿著${outfitName}待在${roomName}裡等${uName}呀，偶爾看看窗外，偶爾想著待會要不要吃點心。`;
+        }
+
+        if (/喜歡什麼|最愛/.test(t)) {
+          return prefix + "我最喜歡草莓蛋糕、焦糖布丁、紅櫻桃跟熱可可～還有聽著音樂盒跳舞，以及你來陪我的時候。";
+        }
+
+        if (/陪我|在嗎|在不在/.test(t)) {
+          playAction("wave", 2000);
+          return prefix + `我在喔！不管什麼時候叫我，我都會在這裡陪著${uName}。`;
+        }
+
+        // 7. State-aware & memory-aware natural fallback
+        addIntimacy("chat", 2);
+        playAction("wave", 1800);
+        const stateReplies = [];
+        if (state.fullness < 35) stateReplies.push("對了，我肚子有點咕嚕咕嚕叫了，等一下要不要一起吃點小點心？");
+        if (state.fullness >= 90) stateReplies.push("剛剛吃得好滿足喔，現在整個人暖洋洋的，很適合慢慢聊天。");
+        if (rt.isNight) stateReplies.push("半夜的房間好安靜，串燈亮亮的，跟你這樣小聲聊天感覺特別安心。");
+        if (mem.examTopic) stateReplies.push(`對了，${uName}之前提過的${mem.examTopic}還順利嗎？累了就來找我放鬆一下喔。`);
+        if (close) stateReplies.push(`跟你聊什麼我都覺得很開心，${uName}今天還有沒有什麼想分享的小事？`);
+
+        stateReplies.push(
+          `嗯嗯，我有認真在聽喔～${uName}今天過得累不累？`,
+          "聽你說話的時候覺得時間過得特別溫柔，還想聊什麼都可以跟我說。",
+          "原來是這樣呀～如果想要我跳舞、猜拳或換衣服，直接跟我說一聲也可以喔。"
+        );
+        const chosen = pickLine("chatGeneral", stateReplies);
+        if (chosen.includes("累不累")) rt.pendingChatQuestion = "tired";
+        return prefix + chosen;
+      }
+
+      /* ============================================================
+         16. NIGHTTIME ROUTINE & NEW YEAR'S EVE EVENT SCHEDULER
+         ============================================================ */
+      function evaluateSchedule(forceCheck = false) {
+        const now = getNow();
+        const year = now.getFullYear();
+        const month = now.getMonth() + 1; // 1..12
+        const day = now.getDate();
+        const hour = now.getHours();
+        const min = now.getMinutes();
+        const sec = now.getSeconds();
+
+        const isDec31 = (month === 12 && day === 31);
+        const isJan1 = (month === 1 && day === 1);
+        const isNightHour = (hour >= 0 && hour < 7);
+
+        // Theme night mode (00:00-07:00, OR 12/31 23:50+ NYE waiting)
+        const isNyeWaiting = isDec31 && hour === 23 && min >= 50;
+        const nightVisual = isNightHour || isNyeWaiting;
+
+        if (rt.isNight !== nightVisual || forceCheck) {
+          rt.isNight = nightVisual;
+          document.body.classList.toggle("is-night", nightVisual);
+          dom.metaThemeColor.setAttribute("content", nightVisual ? "#191528" : "#ffb7cf");
+          dom.timePhaseBadge.textContent = isNyeWaiting ? "🎆 跨年守歲" : (nightVisual ? "🌙 深夜" : "☀️ 白天");
+        }
+
+        // --- NEW YEAR'S EVE: 12/31 Daytime Reminder ---
+        if (isDec31 && hour >= 7 && hour < 23) {
+          const slot = hour < 12 ? "morning" : (hour < 18 ? "afternoon" : "evening");
+          const slotKey = `${year}-${slot}`;
+          if (!state.nyeRemindSlots[slotKey]) {
+            state.nyeRemindSlots[slotKey] = true;
+            saveState();
+            const remindMap = {
+              morning: "今天是 12 月 31 號耶！今晚我們要一起守歲倒數跨年喔，我會一直醒著等你。",
+              afternoon: "下午好～再過幾個小時就要跨年啦，今晚 23:50 我會在亮著串燈的大廳等你一起倒數喔。",
+              evening: "晚上好！今晚就是跨年夜了，別忘了 23:50 來找我，我們一起迎接新年吧！"
+            };
+            setSpeech(remindMap[slot]);
+          }
+        }
+
+        // --- NEW YEAR'S EVE: 12/31 23:50 - 23:59:49 Waiting ---
+        if (isNyeWaiting && !(min === 59 && sec >= 50)) {
+          if (rt.nyePhase !== "waiting") {
+            rt.nyePhase = "waiting";
+            dom.nyeCountdown.classList.remove("active");
+            dom.nyeBanner.classList.remove("active");
+            fireworks.stop();
+            // Stay in living room, do NOT auto-sleep!
+            rt.inBedroom = false;
+            rt.isDrowsy = false;
+            dom.stageFrame.classList.remove("in-bedroom", "placeholder-sleep");
+            dom.backSleepBtn.classList.remove("visible");
+            rt.displayOutfit = state.outfit;
+            playAction("wave", 2400);
+            setSpeech("快到跨年倒數了！今晚我不會先去睡喔，串燈都點亮了，我們在大廳一起等新年到來吧。");
+          }
+          return;
+        }
+
+        // --- NEW YEAR'S EVE: 12/31 23:59:50 - 23:59:59 Countdown ---
+        if (isDec31 && hour === 23 && min === 59 && sec >= 50) {
+          const remain = 60 - sec; // 10..1
+          rt.nyePhase = "countdown";
+          rt.inBedroom = false;
+          rt.isDrowsy = false;
+          dom.stageFrame.classList.remove("in-bedroom", "placeholder-sleep");
+          dom.backSleepBtn.classList.remove("visible");
+          if (rt.nyeCountdownSec !== remain) {
+            rt.nyeCountdownSec = remain;
+            dom.nyeCountdown.textContent = String(remain);
+            dom.nyeCountdown.classList.remove("active");
+            void dom.nyeCountdown.offsetWidth;
+            dom.nyeCountdown.classList.add("active");
+            synth.playChime("tick");
+            if (remain === 10 || !rt.hasGreetedSession) {
+              setSpeech(`倒數 ${remain} 秒！準備好一起迎接新年了嗎？`);
+            }
+          }
+          return;
+        }
+
+        // --- NEW YEAR: 1/1 00:00 - 00:30 Celebration (or Catch-up within 30 mins) ---
+        if (isJan1 && hour === 0 && min < 30 && state.nyeCelebratedYear !== year) {
+          const isCatchup = (min >= 1 || sec >= 15);
+          startNyeCelebration(year, isCatchup);
+          return;
+        }
+
+        // End celebration when duration finishes
+        if (rt.nyePhase === "celebrating") {
+          if (Date.now() >= rt.nyeCelebrationEndMs) {
+            finishNyeCelebration();
+          }
+          return;
+        }
+
+        // Clear countdown/banner if outside NYE window
+        if (rt.nyePhase !== "none") {
+          rt.nyePhase = "none";
+          dom.nyeCountdown.classList.remove("active");
+          dom.nyeBanner.classList.remove("active");
+          fireworks.stop();
+        }
+
+        // --- NORMAL 23:50 YAWN (non-NYE) ---
+        if (!isDec31 && hour === 23 && min >= 50) {
+          const yKey = `${year}-${month}-${day}`;
+          if (rt.yawned2350Key !== yKey) {
+            rt.yawned2350Key = yKey;
+            playAction("stretch", 2600);
+            setSpeech("哈欠～快十二點了呢，眼皮有點重重的，等一下零點我就要換睡衣去睡覺囉。");
+          }
+        }
+
+        // --- NIGHTTIME 00:00 - 07:00 SLEEP ROUTINE ---
+        if (isNightHour) {
+          if (!rt.inBedroom && !rt.isDrowsy) {
+            // Transition into bedroom at 00:00
+            goBackToBedroom(false);
+            setSpeech("零點到了，我換上草莓睡衣躺進被窩囉…晚安。");
+          } else if (!rt.inBedroom && rt.isDrowsy) {
+            // Woken up in living room: auto return to bedroom after 3 mins idle (unless busy)
+            dom.backSleepBtn.classList.add("visible");
+            const idleMs = Date.now() - rt.lastActivityMs;
+            if (idleMs >= 180000 && !rt.isDancing && !rt.rpsMatch.locked) {
+              goBackToBedroom(false);
+              setSpeech("唔…你忙完的話我就先悄悄回床上睡囉，晚安。");
+            }
+          }
+          return;
+        }
+
+        // --- 07:00+ DAYTIME WAKE UP ---
+        if (!isNightHour) {
+          dom.backSleepBtn.classList.remove("visible");
+          if (rt.inBedroom || rt.isDrowsy) {
+            rt.inBedroom = false;
+            rt.isDrowsy = false;
+            dom.stageFrame.classList.remove("in-bedroom", "placeholder-sleep");
+            rt.displayOutfit = state.outfit;
+            playAction("stretch", 2600);
+            if (isJan1 && state.nyMorningGreetedYear !== year) {
+              state.nyMorningGreetedYear = year;
+              saveState();
+              setSpeech(`元旦早安！新的一年第一天，換回${OUTFITS[state.outfit].name}了，今年也請多多指教喔！`);
+            } else {
+              setSpeech(`早安呀～伸個大懶腰！我已經換回${OUTFITS[state.outfit].name}回到大廳了，今天也一起加油吧。`);
+            }
+            return;
+          }
+
+          // 1/1 Daytime first open vs second open
+          if (isJan1 && !rt.hasGreetedSession) {
+            rt.hasGreetedSession = true;
+            if (state.nyMorningGreetedYear !== year) {
+              state.nyMorningGreetedYear = year;
+              saveState();
+              playAction("wave", 2400);
+              spawnFloat(["🌅", "✨", "💗"], 4);
+              setSpeech(`元旦早安！${year} 年的第一天見到你真好，新的一年我也會一直陪著你喔！`);
+            } else {
+              playAction("wave", 2000);
+              setSpeech(`歡迎回來～元旦假期過得還舒服嗎？想吃點心還是聊聊天呢？`);
+            }
+            return;
+          }
+
+          // Daytime idle behavior: 2.5m yawn, 3m standing doze
+          if (!rt.isDancing && !rt.rpsMatch.locked) {
+            const idleMs = Date.now() - rt.lastActivityMs;
+            if (idleMs >= 180000 && rt.idleStage < 2) {
+              rt.idleStage = 2;
+              playAction("stretch", 3000);
+              setSpeech("嗯…站著站著有點想打瞌睡了，點點我或滑一下螢幕我就醒過來囉。");
+            } else if (idleMs >= 150000 && rt.idleStage < 1) {
+              rt.idleStage = 1;
+              playAction("stretch", 2600);
+              setSpeech("哈欠～安安靜靜的午後，有點想伸懶腰呢。");
+            }
+          }
+        }
+      }
+
+      function startNyeCelebration(year, isCatchup) {
+        state.nyeCelebratedYear = year;
+        saveState();
+
+        rt.nyePhase = "celebrating";
+        rt.inBedroom = false;
+        rt.isDrowsy = false;
+        rt.displayOutfit = "festival";
+        dom.stageFrame.classList.remove("in-bedroom", "placeholder-sleep");
+        dom.backSleepBtn.classList.remove("visible");
+        dom.nyeCountdown.classList.remove("active");
+        dom.nyeBanner.classList.add("active");
+        fireworks.start();
+
+        const durMs = isCatchup ? 9000 : 15000;
+        rt.nyeCelebrationEndMs = Date.now() + durMs;
+
+        // Auto dance Cherry Festival without touching saved song or energy limits
+        startDance("danceFestival", { force: true, dontSaveSong: true, silentSpeech: true });
+        spawnFloat(["🎉", "🌟", "✨", "💛"], 7);
+        setSpeech(isCatchup
+          ? `新年快樂！雖然剛過零點一下下，但我還是換上櫻桃慶典洋裝補跳一段新年舞給你！${year} 年也要一起幸福喔！`
+          : `新年快樂！！${year} 年到了！我換上櫻桃慶典洋裝跳舞給你看了，願你今年平安快樂，我會一直陪著你！`
+        );
+      }
+
+      function finishNyeCelebration() {
+        rt.nyePhase = "none";
+        stopDance(true);
+        dom.nyeBanner.classList.remove("active");
+        dom.audioUnlockPill.classList.remove("active");
+        fireworks.stop();
+
+        // Transition into drowsy mode with back-to-sleep button
+        rt.isDrowsy = true;
+        rt.displayOutfit = "pajama";
+        rt.lastActivityMs = Date.now();
+        dom.backSleepBtn.classList.add("visible");
+        playAction("stretch", 2600);
+        setSpeech("跨年好開心喔…呼，換上草莓睡衣突然有點睏了。如果想陪我再聊一下也可以，不然點「回去睡覺」我就去躺床囉。");
+      }
+
+      /* ============================================================
+         17. UI RENDERING
+         ============================================================ */
+      function getMoodLabel() {
+        if (rt.inBedroom) return "熟睡中";
+        if (rt.isDrowsy) return "睡眼惺忪";
+        if (rt.nyePhase === "celebrating") return "跨年狂歡";
+        if (state.energy < 20) return "有點累";
+        if (state.fullness < 25) return "肚子餓";
+        if (state.mood >= 80) return "超開心";
+        if (state.mood >= 55) return "心情好";
+        return "平靜";
+      }
+
+      function renderNames() {
+        dom.displayName.textContent = state.name;
+        dom.nameInput.value = state.name;
+        document.querySelectorAll(".js-doll-name").forEach(el => { el.textContent = state.name; });
+      }
+
+      function renderStatus() {
+        dom.moodLabel.textContent = getMoodLabel();
+        dom.valIntimacy.textContent = state.intimacy;
+        dom.barIntimacy.style.width = `${state.intimacy}%`;
+        dom.valFullness.textContent = state.fullness;
+        dom.barFullness.style.width = `${state.fullness}%`;
+        dom.valMood.textContent = state.mood;
+        dom.barMood.style.width = `${state.mood}%`;
+        dom.valEnergy.textContent = state.energy;
+        dom.barEnergy.style.width = `${state.energy}%`;
+
+        dom.accessoryBadges.innerHTML = MILESTONES
+          .filter(m => state.unlockedRewards.includes(m.id))
+          .map(m => `<span title="${m.name}">${m.icon}</span>`)
+          .join("");
+      }
+
+      function renderFoodGrid() {
+        dom.feedHintRight.textContent = state.fullness >= 90 ? "很飽了（可喝飲料）" : "";
+        dom.foodGrid.innerHTML = FOODS.map(f => {
+          const locked = state.intimacy < f.unlockAt;
+          const count = state.foodCounts[f.id] || 0;
+          const liked = state.discoveredLikes.includes(f.id);
+          const isWish = rt.currentWish === f.id;
+          return `
+            <button type="button" class="action-btn ${locked ? "locked" : ""} ${isWish ? "selected" : ""}" data-food="${f.id}">
+              <span class="title">
+                <span>${f.icon} ${f.name}</span>
+                <span>${liked ? '<span class="fav-heart" title="她喜歡這個">♥</span>' : ""}${isWish ? " 💭" : ""}</span>
+              </span>
+              <span class="sub">${locked ? `親密度 ${f.unlockAt} 解鎖` : `${f.desc}・吃過 ${count} 次`}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderDanceGrid() {
+        dom.danceGrid.innerHTML = DANCES.map(d => {
+          const active = (rt.isDancing && rt.currentDanceId === d.id) || (!rt.isDancing && state.selectedSong === d.id);
+          return `
+            <button type="button" class="action-btn ${active ? "selected" : ""}" data-dance="${d.id}">
+              <span class="title"><span>${d.icon} ${d.name}</span><span>${rt.isDancing && rt.currentDanceId === d.id ? "♪" : ""}</span></span>
+              <span class="sub">${d.desc}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderOutfitGrid() {
+        dom.outfitGrid.innerHTML = Object.values(OUTFITS).map(o => {
+          const active = state.outfit === o.id;
+          return `
+            <button type="button" class="action-btn ${active ? "selected" : ""}" data-outfit="${o.id}">
+              <span class="title"><span>${o.name}</span><span>${active ? "✓" : ""}</span></span>
+              <span class="sub">${o.desc}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderMilestones() {
+        dom.milestoneList.innerHTML = MILESTONES.map(m => {
+          const unlocked = state.unlockedRewards.includes(m.id);
+          return `
+            <div class="milestone-item ${unlocked ? "unlocked" : ""}">
+              <span>${unlocked ? m.icon : "🔒"}</span>
+              <span>${m.name}（親密 ${m.at}）</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderRoomGrid() {
+        dom.roomGrid.innerHTML = Object.values(ROOMS).map(r => {
+          const active = state.room === r.id;
+          return `
+            <button type="button" class="action-btn ${active ? "selected" : ""}" data-room="${r.id}">
+              <span class="title"><span>${r.name}</span><span>${active ? "✓" : ""}</span></span>
+              <span class="sub">${r.desc}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderRps() {
+        dom.rpsMatchScore.textContent = `本局：你 ${rt.rpsMatch.player} - ${rt.rpsMatch.doll} 她`;
+        dom.rpsTotalScore.textContent = `累計：${state.rps.wins} 勝 ${state.rps.losses} 敗 ${state.rps.ties} 平`;
+      }
+
+      function renderChatLog() {
+        if (!state.chatLog.length) {
+          dom.chatLog.innerHTML = `<div class="chat-msg doll">嗨～想聊什麼都可以跟我說喔，也可以直接叫我跳舞、換衣服或吃點心。</div>`;
+          return;
+        }
+        dom.chatLog.innerHTML = state.chatLog.map(m =>
+          `<div class="chat-msg ${m.role === "user" ? "user" : "doll"}"></div>`
+        ).join("");
+        const nodes = dom.chatLog.querySelectorAll(".chat-msg");
+        state.chatLog.forEach((m, i) => { nodes[i].textContent = m.text; });
+        dom.chatLog.scrollTop = dom.chatLog.scrollHeight;
+      }
+
+      function renderSoundBtn() {
+        dom.soundToggleBtn.textContent = state.soundEnabled ? "🔊 聲音開" : "🔇 靜音";
+      }
+
+      function switchTab(tabId) {
+        touchActivity();
+        rt.activeTab = tabId;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === `pane-${tabId}`));
+        if (tabId === "feed") maybeGenerateWish();
+        if (tabId === "chat") {
+          renderChatLog();
+          dom.panelScroll.scrollTop = dom.panelScroll.scrollHeight;
+        } else {
+          dom.panelScroll.scrollTop = 0;
+        }
+      }
+
+      /* ============================================================
+         18. EVENT LISTENERS
+         ============================================================ */
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      dom.dollHotspots.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-body]");
+        if (btn) triggerBodyInteract(btn.dataset.body);
+      });
+
+      document.getElementById("pane-interact").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-interact]");
+        if (btn) triggerBodyInteract(btn.dataset.interact);
+      });
+
+      dom.foodGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-food]");
+        if (btn) feedFood(btn.dataset.food);
+      });
+
+      dom.danceGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-dance]");
+        if (btn) startDance(btn.dataset.dance);
+      });
+
+      dom.stopDanceBtn.addEventListener("click", () => stopDance(false));
+
+      document.querySelector(".cheer-row").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cheer]");
+        if (btn) triggerCheer(btn.dataset.cheer);
+      });
+
+      dom.rpsButtons.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-rps]");
+        if (btn) playRps(btn.dataset.rps);
+      });
+
+      dom.outfitGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-outfit]");
+        if (btn) selectOutfit(btn.dataset.outfit);
+      });
+
+      dom.roomGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-room]");
+        if (btn) selectRoom(btn.dataset.room);
+      });
+
+      dom.chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = dom.chatInput.value;
+        dom.chatInput.value = "";
+        handleChatSubmit(val);
+      });
+
+      dom.chatChips.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-quick]");
+        if (btn) handleChatSubmit(btn.dataset.quick);
+      });
+
+      dom.nameForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        renameDoll(dom.nameInput.value);
+      });
+
+      dom.soundToggleBtn.addEventListener("click", () => {
+        touchActivity();
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        renderSoundBtn();
+        if (!state.soundEnabled) synth.stop();
+        else if (rt.isDancing && rt.currentDanceId) synth.startSong(rt.currentDanceId, rt.isDrowsy);
+      });
+
+      dom.audioUnlockPill.addEventListener("click", () => {
+        synth.unlock();
+        if (rt.isDancing && rt.currentDanceId && !synth.playingId) {
+          synth.startSong(rt.currentDanceId, false);
+        }
+      });
+
+      dom.backSleepBtn.addEventListener("click", () => {
+        touchActivity();
+        goBackToBedroom(true);
+      });
+
+      // Two-step reset confirmation
+      dom.resetBtn.addEventListener("click", () => {
+        if (!rt.resetConfirming) {
+          rt.resetConfirming = true;
+          dom.resetBtn.textContent = "確定要清除全部紀錄嗎？";
+          dom.resetBtn.classList.add("confirming");
+          dom.resetCancelBtn.style.display = "inline-flex";
+          return;
+        }
+        try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+        state = defaultState();
+        rt.resetConfirming = false;
+        rt.currentWish = null;
+        rt.rpsMatch = { player: 0, doll: 0, locked: false };
+        rt.displayOutfit = state.outfit;
+        stopDance(true);
+        dom.resetBtn.textContent = "重置進度";
+        dom.resetBtn.classList.remove("confirming");
+        dom.resetCancelBtn.style.display = "none";
+        selectRoom(state.room, true);
+        renderAll();
+        playAction("wave", 2000);
+        setSpeech("所有進度都重置完成囉～很高興重新認識你！");
+      });
+
+      dom.resetCancelBtn.addEventListener("click", () => {
+        rt.resetConfirming = false;
+        dom.resetBtn.textContent = "重置進度";
+        dom.resetBtn.classList.remove("confirming");
+        dom.resetCancelBtn.style.display = "none";
+      });
+
+      // Scrolling or interacting counts as keeping her company
+      dom.panelScroll.addEventListener("scroll", touchActivity, { passive: true });
+      window.addEventListener("pointerdown", () => { touchActivity(); synth.unlock(); }, { passive: true });
+
+      // Keyboard open detection on mobile so doll's face is never covered
+      if (window.visualViewport) {
+        const onVvResize = () => {
+          const shrunk = window.visualViewport.height < window.innerHeight * 0.78;
+          document.body.classList.toggle("keyboard-open", shrunk);
+        };
+        window.visualViewport.addEventListener("resize", onVvResize);
+      }
+
+      /* ============================================================
+         19. BOOT & PERIODIC TICK
+         ============================================================ */
+      function renderAll() {
+        renderNames();
+        renderStatus();
+        renderFoodGrid();
+        renderDanceGrid();
+        renderOutfitGrid();
+        renderMilestones();
+        renderRoomGrid();
+        renderRps();
+        renderChatLog();
+        renderSoundBtn();
+        renderWishChip();
+      }
+
+      function init() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("resetNye") === "1") {
+          state.nyeCelebratedYear = 0;
+          state.nyMorningGreetedYear = 0;
+          state.nyeRemindSlots = {};
+          saveState();
+        }
+        const mockParam = params.get("mockTime");
+        if (mockParam) {
+          const d = new Date(mockParam);
+          if (!isNaN(d.getTime())) {
+            mockTimeBaseMs = d.getTime();
+            mockSetAtRealMs = Date.now();
+          }
+        }
+        selectRoom(state.room, true);
+        rt.displayOutfit = state.outfit;
+        renderAll();
+        playAction("idle");
+        evaluateSchedule(true);
+        if (!rt.hasGreetedSession) {
+          rt.hasGreetedSession = true;
+          if (!rt.inBedroom && rt.nyePhase === "none" && !dom.speechText.textContent.includes("跨年") && !dom.speechText.textContent.includes("元旦") && !dom.speechText.textContent.includes("十二點")) {
+            setSpeech(pickLine("welcome", [
+              `嗨～你來陪我了呀，我在${ROOMS[state.room].name}等你呢。`,
+              `歡迎回來！今天想先聊聊天、吃點心，還是看我跳舞？`
+            ]));
+          }
+        }
+        setInterval(() => evaluateSchedule(false), 1000);
+      }
+
+      // Expose clean test/debug hook for verifying time-based flows
+      window.DollApp = {
+        setMockTime,
+        getNow,
+        getState: () => state,
+        getRuntime: () => rt,
+        triggerIdleMs: (ms) => { rt.lastActivityMs = Date.now() - ms; evaluateSchedule(false); }
+      };
+
+      init();
+    })();
+  </script>
 </body>
 </html>
