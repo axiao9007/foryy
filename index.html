@@ -13,113 +13,109 @@
   <link rel="icon" type="image/png" href="./assets/apple-touch-icon.png" />
   <style>
     :root {
-      --bg-page: #fff3f8;
+      --bg-page: #fff1f6;
       --bg-card: #ffffff;
       --bg-soft: #fff7fa;
-      --bg-chip: #ffe8f1;
-      --text-main: #503440;
-      --text-sub: #8a6475;
+      --bg-chip: #ffe6f0;
+      --text-main: #4f3140;
+      --text-sub: #8a6274;
       --accent: #ff7ba9;
-      --accent-strong: #f05a8e;
-      --accent-soft: #ffd6e5;
-      --border: #f5d8e4;
-      --shadow: 0 10px 30px rgba(173, 94, 128, 0.14);
+      --accent-strong: #ed578c;
+      --accent-soft: #ffd6e6;
+      --border: #f5d5e3;
+      --shadow: 0 10px 28px rgba(178, 92, 128, 0.14);
       --radius-lg: 24px;
       --radius-md: 16px;
-      --radius-sm: 12px;
       --focus-ring: 0 0 0 3px rgba(255, 107, 158, 0.55);
 
-      /* Room palette defaults (cream) */
-      --wall-top: #ffeef5;
-      --wall-mid: #fff6f9;
-      --wall-floor: #f8dce8;
-      --rug-a: #ffd0e2;
+      /* Default room (cream) */
+      --wall-top: #ffecf4;
+      --wall-mid: #fff6fa;
+      --wall-floor: #f8d8e6;
+      --rug-a: #ffcadf;
       --rug-b: #ffe7f1;
-      --window-sky-top: #bce6ff;
+      --window-sky-top: #a8dfff;
       --window-sky-bot: #eef9ff;
-      --bulb-glow: rgba(255, 224, 145, 0.45);
+      --bulb-glow: rgba(255, 224, 145, 0.55);
       --bulb-color: #fff2b8;
     }
 
     body.room-peach {
-      --wall-top: #ffefe2;
-      --wall-mid: #fff8f0;
-      --wall-floor: #f4d8c5;
-      --rug-a: #ffd7bd;
+      --wall-top: #ffeadb;
+      --wall-mid: #fff7f0;
+      --wall-floor: #f4d3be;
+      --rug-a: #ffd2b5;
       --rug-b: #ffede0;
     }
 
     body.room-mint {
-      --wall-top: #e7f9f2;
-      --wall-mid: #f4fdf9;
-      --wall-floor: #d3eee3;
-      --rug-a: #c9f0e1;
+      --wall-top: #e2f7ef;
+      --wall-mid: #f3fdf9;
+      --wall-floor: #cdece0;
+      --rug-a: #bfead9;
       --rug-b: #e6faf2;
     }
 
     body.room-starry {
-      --wall-top: #efe8ff;
-      --wall-mid: #f8f4ff;
-      --wall-floor: #dfd3f7;
-      --rug-a: #dbcaff;
-      --rug-b: #efe6ff;
+      --wall-top: #f2e6ff;
+      --wall-mid: #fbf5ff;
+      --wall-floor: #e4d2f7;
+      --rug-a: #e0c8ff;
+      --rug-b: #f3e8ff;
     }
 
+    /* Cozy warm rosy twilight night palette (stays pink/warm, never harsh dark purple!) */
     body.is-night {
-      --bg-page: #23192d;
-      --bg-card: #2f233b;
-      --bg-soft: #3a2c48;
-      --bg-chip: #4a375c;
-      --text-main: #fff4fa;
-      --text-sub: #d7c0db;
+      --bg-page: #4a3040;
+      --bg-card: #5d3e51;
+      --bg-soft: #6c495e;
+      --bg-chip: #7d546d;
+      --text-main: #fff5fa;
+      --text-sub: #f0d3e2;
       --accent: #ff8fb8;
       --accent-strong: #ff6fa3;
-      --accent-soft: #593e68;
-      --border: #4d3b61;
-      --shadow: 0 12px 34px rgba(10, 5, 22, 0.5);
-
-      --window-sky-top: #0d122e;
-      --window-sky-bot: #222a5c;
-      --bulb-glow: rgba(255, 211, 114, 0.95);
-      --bulb-color: #ffe28a;
+      --accent-soft: #875573;
+      --border: #825b73;
+      --shadow: 0 12px 32px rgba(42, 18, 34, 0.42);
+      --window-sky-top: #1b224b;
+      --window-sky-bot: #3a3d72;
+      --bulb-glow: rgba(255, 218, 128, 0.95);
+      --bulb-color: #ffe89e;
     }
 
     body.is-night.room-cream {
-      --wall-top: #352136;
-      --wall-mid: #442a45;
-      --wall-floor: #2d1b2f;
-      --rug-a: #683e63;
-      --rug-b: #543151;
+      --wall-top: #6b4159;
+      --wall-mid: #7d4e68;
+      --wall-floor: #593549;
+      --rug-a: #9e6583;
+      --rug-b: #85516d;
     }
 
     body.is-night.room-peach {
-      --wall-top: #3b2624;
-      --wall-mid: #4c312e;
-      --wall-floor: #301f1d;
-      --rug-a: #734b41;
-      --rug-b: #5e3c34;
+      --wall-top: #754b42;
+      --wall-mid: #8a5b50;
+      --wall-floor: #5e3c35;
+      --rug-a: #ad7768;
+      --rug-b: #916154;
     }
 
     body.is-night.room-mint {
-      --wall-top: #1a3338;
-      --wall-mid: #23444a;
-      --wall-floor: #15292d;
-      --rug-a: #2f5e64;
-      --rug-b: #244a4f;
+      --wall-top: #385e61;
+      --wall-mid: #477578;
+      --wall-floor: #2c4c4f;
+      --rug-a: #5e9496;
+      --rug-b: #4b7a7d;
     }
 
     body.is-night.room-starry {
-      --wall-top: #1e1942;
-      --wall-mid: #2a2359;
-      --wall-floor: #181436;
-      --rug-a: #463b82;
-      --rug-b: #362d69;
+      --wall-top: #4b3d6e;
+      --wall-mid: #5d4d85;
+      --wall-floor: #3e325c;
+      --rug-a: #7e68ad;
+      --rug-b: #685594;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -130,14 +126,10 @@
       background: var(--bg-page);
       color: var(--text-main);
       font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-      transition: background 0.5s ease, color 0.4s ease;
+      transition: background 0.45s ease, color 0.35s ease;
     }
 
-    button, input {
-      font-family: inherit;
-      color: inherit;
-    }
-
+    button, input { font-family: inherit; color: inherit; }
     button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
       outline: none;
       box-shadow: var(--focus-ring);
@@ -164,7 +156,7 @@
       padding: 8px 12px 6px;
       display: flex;
       flex-direction: column;
-      transition: flex-basis 0.25s ease, min-height 0.25s ease;
+      transition: flex-basis 0.22s ease, min-height 0.22s ease;
     }
 
     body.keyboard-open .stage-column {
@@ -181,11 +173,11 @@
       border: 2px solid var(--border);
       box-shadow: var(--shadow);
       background: linear-gradient(180deg, var(--wall-top) 0%, var(--wall-mid) 68%, var(--wall-floor) 68%, var(--wall-floor) 100%);
-      transition: background 0.6s ease, border-color 0.4s ease;
+      transition: background 0.45s ease, border-color 0.35s ease;
       user-select: none;
     }
 
-    /* Room Decorations */
+    /* Room Layer + Distinct Per-Room Furniture & Decor */
     .room-layer {
       position: absolute;
       inset: 0;
@@ -195,182 +187,164 @@
 
     .string-lights {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 44px;
+      top: 0; left: 0; right: 0;
+      height: 42px;
       z-index: 3;
     }
 
-    .string-lights svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
+    .string-lights svg { width: 100%; height: 100%; display: block; }
     .light-bulb {
       fill: var(--bulb-color);
       filter: drop-shadow(0 0 6px var(--bulb-glow));
-      transition: fill 0.5s ease, filter 0.5s ease;
     }
 
     .room-window {
       position: absolute;
-      top: 34px;
+      top: 32px;
       right: 16px;
-      width: 96px;
-      height: 92px;
+      width: 94px;
+      height: 90px;
       border-radius: 16px;
       border: 4px solid #fff8fb;
       background: linear-gradient(180deg, var(--window-sky-top), var(--window-sky-bot));
       box-shadow: inset 0 0 12px rgba(255,255,255,0.45), 0 4px 10px rgba(0,0,0,0.08);
       overflow: hidden;
-      transition: background 0.6s ease;
+      transition: border-radius 0.35s ease, background 0.45s ease;
     }
 
-    body.is-night .room-window {
-      border-color: #463a68;
-    }
+    body.room-peach .room-window { border-radius: 48px 48px 10px 10px; border-color: #fff3e6; }
+    body.room-mint  .room-window { border-radius: 12px; border-color: #f0fff9; }
+    body.room-starry .room-window { border-radius: 50%; width: 92px; height: 92px; border-color: #f7eeff; }
+    body.is-night .room-window { border-color: #9e758f; }
 
     .window-cross-v, .window-cross-h {
       position: absolute;
       background: rgba(255, 248, 251, 0.85);
     }
-
     body.is-night .window-cross-v, body.is-night .window-cross-h {
-      background: rgba(70, 58, 104, 0.85);
+      background: rgba(158, 117, 143, 0.75);
     }
+    .window-cross-v { top: 0; bottom: 0; left: 50%; width: 3px; transform: translateX(-50%); }
+    .window-cross-h { left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%); }
 
-    .window-cross-v {
-      top: 0; bottom: 0; left: 50%; width: 3px; transform: translateX(-50%);
+    .window-sun {
+      position: absolute;
+      width: 22px; height: 22px; border-radius: 50%;
+      top: 12px; right: 14px;
+      background: radial-gradient(circle, #fff7b8 0%, #ffd36b 75%);
+      box-shadow: 0 0 12px rgba(255, 214, 102, 0.85);
+      transition: opacity 0.45s ease;
     }
-
-    .window-cross-h {
-      left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%);
-    }
+    body.is-night .window-sun { opacity: 0; }
 
     .window-cloud {
       position: absolute;
       background: rgba(255, 255, 255, 0.9);
       border-radius: 999px;
-      height: 14px;
-      width: 34px;
-      top: 22px;
-      left: 12px;
+      height: 13px; width: 32px;
+      top: 22px; left: 12px;
       animation: cloudDrift 18s linear infinite;
     }
-
     .window-cloud::after {
       content: "";
       position: absolute;
-      width: 18px;
-      height: 18px;
+      width: 16px; height: 16px;
       background: rgba(255, 255, 255, 0.9);
       border-radius: 50%;
-      top: -7px;
-      left: 8px;
+      top: -6px; left: 8px;
     }
-
     body.is-night .window-cloud { opacity: 0; }
-
-    .window-sun {
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      top: 12px;
-      right: 14px;
-      background: radial-gradient(circle, #fff7b8 0%, #ffd36b 75%);
-      box-shadow: 0 0 12px rgba(255, 214, 102, 0.85);
-      transition: opacity 0.6s ease;
-    }
-
-    body.is-night .window-sun { opacity: 0; }
 
     .window-moon {
       position: absolute;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      top: 14px;
-      right: 16px;
+      width: 22px; height: 22px; border-radius: 50%;
+      top: 14px; right: 16px;
       box-shadow: -6px 3px 0 0 #ffe999;
       opacity: 0;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.45s ease;
     }
-
     body.is-night .window-moon { opacity: 1; }
 
     .window-star {
       position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
+      width: 4px; height: 4px; border-radius: 50%;
       background: #fff4b8;
       opacity: 0;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.45s ease;
     }
+    body.is-night .window-star { opacity: 0.95; animation: twinkle 2.8s ease-in-out infinite; }
 
-    body.is-night .window-star {
-      opacity: 0.9;
-      animation: twinkle 2.8s ease-in-out infinite;
-    }
+    /* Room-specific decor visibility */
+    .room-decor { position: absolute; inset: 0; display: none; }
+    body.room-cream  .decor-cream  { display: block; }
+    body.room-peach  .decor-peach  { display: block; }
+    body.room-mint   .decor-mint   { display: block; }
+    body.room-starry .decor-starry { display: block; }
 
     .room-bookshelf {
       position: absolute;
-      left: 14px;
-      bottom: 30%;
-      width: 74px;
-      height: 92px;
+      left: 14px; bottom: 28%;
+      width: 72px; height: 90px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.62);
-      border: 2px solid rgba(226, 178, 198, 0.55);
+      background: rgba(255, 255, 255, 0.68);
+      border: 2px solid rgba(226, 178, 198, 0.6);
       padding: 6px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-
     body.is-night .room-bookshelf {
-      background: rgba(54, 44, 84, 0.72);
-      border-color: rgba(114, 96, 160, 0.45);
+      background: rgba(124, 80, 106, 0.62);
+      border-color: rgba(206, 152, 182, 0.45);
     }
-
     .shelf-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
+      display: flex; align-items: flex-end; gap: 3px;
       border-bottom: 3px solid rgba(214, 159, 181, 0.65);
-      padding-bottom: 2px;
-      height: 24px;
+      padding-bottom: 2px; height: 23px;
     }
+    .book { width: 9px; border-radius: 2px; }
 
-    .book {
-      width: 9px;
-      border-radius: 2px;
-    }
-
-    .room-teddy {
+    .decor-prop-left {
       position: absolute;
-      right: 18px;
-      bottom: 18%;
-      font-size: 34px;
+      left: 16px; bottom: 26%;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: rgba(255,255,255,0.52);
+      border: 2px solid rgba(255,255,255,0.6);
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 26px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    body.is-night .decor-prop-left {
+      background: rgba(255, 232, 245, 0.16);
+      border-color: rgba(255, 224, 240, 0.25);
+    }
+
+    .decor-prop-right {
+      position: absolute;
+      right: 16px; bottom: 18%;
+      font-size: 32px;
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
-      opacity: 0.9;
+    }
+
+    .decor-banner-top {
+      position: absolute;
+      top: 44px; left: 18px;
+      font-size: 16px;
+      letter-spacing: 6px;
+      opacity: 0.78;
     }
 
     .room-rug {
       position: absolute;
       left: 50%;
-      bottom: 6%;
+      bottom: 5%;
       transform: translateX(-50%);
-      width: 72%;
-      max-width: 280px;
+      width: 74%;
+      max-width: 286px;
       height: 46px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, var(--rug-b) 0%, var(--rug-a) 75%);
-      border: 3px dashed rgba(255, 255, 255, 0.55);
-      transition: background 0.5s ease;
+      border: 3px dashed rgba(255, 255, 255, 0.6);
+      transition: background 0.45s ease;
     }
 
     /* Bedroom Layer (when sleeping at night) */
@@ -380,113 +354,57 @@
       z-index: 2;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.6s ease;
-      background: linear-gradient(180deg, #1b1633 0%, #261e45 64%, #1d1633 64%, #1a132d 100%);
+      transition: opacity 0.3s ease;
+      background: linear-gradient(180deg, #4b3148 0%, #5e3d59 64%, #452d42 64%, #3c2639 100%);
     }
 
-    .stage-frame.in-bedroom .bedroom-layer {
-      opacity: 1;
-    }
-
-    .stage-frame.in-bedroom .room-bookshelf,
-    .stage-frame.in-bedroom .room-teddy,
-    .stage-frame.in-bedroom .room-rug {
-      opacity: 0;
-    }
+    .stage-frame.in-bedroom .bedroom-layer { opacity: 1; }
+    .stage-frame.in-bedroom .room-decor,
+    .stage-frame.in-bedroom .room-rug { opacity: 0; }
 
     .bed-nightlight {
       position: absolute;
-      left: 18px;
-      bottom: 24%;
-      width: 34px;
-      height: 48px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      left: 18px; bottom: 26%;
+      width: 36px; height: 50px;
+      display: flex; flex-direction: column; align-items: center;
     }
-
     .nightlight-bulb {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #ffe7a3;
-      box-shadow: 0 0 28px 10px rgba(255, 217, 128, 0.45);
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #ffe9a8;
+      box-shadow: 0 0 30px 12px rgba(255, 220, 132, 0.55);
     }
-
     .nightlight-base {
-      width: 20px;
-      height: 12px;
-      background: #7b5d4c;
+      width: 20px; height: 12px;
+      background: #8a6250;
       border-radius: 4px;
       margin-top: -2px;
     }
 
     .bed-frame {
       position: absolute;
-      left: 50%;
-      bottom: 4%;
+      left: 50%; bottom: 4%;
       transform: translateX(-50%);
-      width: 82%;
-      max-width: 300px;
-      height: 112px;
+      width: 86%; max-width: 318px;
+      height: 128px;
     }
-
     .bed-headboard {
       position: absolute;
-      left: 8%;
-      right: 8%;
-      top: 0;
-      height: 54px;
-      background: #6c4d44;
-      border-radius: 18px 18px 4px 4px;
-      border: 3px solid #8a6458;
+      left: 6%; right: 6%; top: 0;
+      height: 66px;
+      background: linear-gradient(180deg, #9c6e58, #7a5241);
+      border-radius: 20px 20px 4px 4px;
+      border: 3px solid #b5856c;
     }
-
-    .bed-pillow {
-      position: absolute;
-      left: 18%;
-      right: 18%;
-      top: 18px;
-      height: 36px;
-      background: #f5ebf8;
-      border-radius: 18px;
-      box-shadow: inset 0 -4px 8px rgba(130, 100, 160, 0.18);
-    }
-
     .bed-mattress {
       position: absolute;
-      left: 2%;
-      right: 2%;
-      bottom: 0;
-      height: 66px;
-      background: #4e3b6e;
+      left: 2%; right: 2%; bottom: 0;
+      height: 74px;
+      background: #8c5c79;
       border-radius: 16px;
-      border: 3px solid #755b9e;
+      border: 3px solid #b882a2;
     }
 
-    .bed-quilt-front {
-      position: absolute;
-      left: 50%;
-      bottom: 5%;
-      transform: translateX(-50%);
-      width: 78%;
-      max-width: 286px;
-      height: 62px;
-      z-index: 7;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      background: linear-gradient(180deg, #ffb6d2 0%, #f594bb 22%, #e67aa8 100%);
-      border-radius: 18px 18px 14px 14px;
-      border-top: 8px solid #ffe4ef;
-      box-shadow: 0 -4px 14px rgba(12, 6, 26, 0.35);
-    }
-
-    .stage-frame.in-bedroom.placeholder-sleep .bed-quilt-front {
-      opacity: 1;
-    }
-
-    /* Behind-Doll Effects Layer (Fireworks, Stage Lights, Floating Symbols) */
+    /* Behind-Doll Effects Layer */
     .fx-behind-layer {
       position: absolute;
       inset: 0;
@@ -498,8 +416,7 @@
     #fireworksCanvas {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       pointer-events: none;
     }
 
@@ -507,13 +424,10 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.35s ease;
       pointer-events: none;
     }
-
-    .stage-spotlight.active {
-      opacity: 1;
-    }
+    .stage-spotlight.active { opacity: 1; }
 
     .float-layer {
       position: absolute;
@@ -525,12 +439,12 @@
     .float-particle {
       position: absolute;
       font-size: 18px;
-      animation: floatUp 3.2s ease-out forwards;
+      animation: floatUp 3s ease-out forwards;
       opacity: 0;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
     }
 
-    /* Doll Stage Container */
+    /* Doll Stage Container — feet planted solidly ON the rug & shadow */
     .doll-wrap {
       position: absolute;
       inset: 0;
@@ -538,115 +452,38 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 3%;
+      padding-bottom: 1%;
       pointer-events: none;
     }
 
     .doll-shadow {
       position: absolute;
-      bottom: 10%;
+      bottom: 8.5%;
       left: 50%;
       transform: translateX(-50%);
-      width: 112px;
-      height: 18px;
+      width: 108px;
+      height: 16px;
       border-radius: 50%;
-      background: rgba(110, 56, 82, 0.20);
+      background: rgba(110, 52, 82, 0.24);
       filter: blur(4px);
       z-index: 4;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.25s ease;
     }
-
-    .stage-frame.in-bedroom .doll-shadow {
-      opacity: 0;
-    }
+    .stage-frame.in-bedroom .doll-shadow { opacity: 0; }
 
     .doll-viewport {
       position: relative;
-      height: 86%;
+      height: 92%;
       aspect-ratio: 9 / 16;
-      max-width: 90%;
+      max-width: 92%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       pointer-events: auto;
     }
 
-    .doll-viewport.mode-sheet {
-      aspect-ratio: 1 / 1;
-    }
-
-    .stage-frame.in-bedroom .doll-wrap {
-      padding-bottom: 4%;
-    }
-
-    .stage-frame.in-bedroom .doll-viewport {
-      height: 78%;
-      aspect-ratio: 1 / 1;
-      max-width: 92%;
-    }
-
-    /* Hair Accessories actually worn on her head */
-    .head-accessories {
-      position: absolute;
-      top: 2%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 58%;
-      height: 22%;
-      z-index: 9;
-      pointer-events: none;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      animation: accFloat 3.2s ease-in-out infinite;
-    }
-
-    .stage-frame.in-bedroom .head-accessories {
-      opacity: 0;
-    }
-
-    .acc-item {
-      position: absolute;
-      font-size: 18px;
-      filter: drop-shadow(0 2px 3px rgba(90, 35, 65, 0.25));
-    }
-
-    .acc-bow   { left: 10%; top: 28%; transform: rotate(-16deg); }
-    .acc-star  { right: 12%; top: 26%; transform: rotate(14deg); }
-    .acc-berry { left: 22%; top: 52%; font-size: 15px; }
-    .acc-crown { left: 50%; top: -4%; transform: translateX(-50%); font-size: 19px; }
-
-    @keyframes accFloat {
-      0%, 100% { transform: translate(-50%, 0); }
-      50% { transform: translate(-50%, -2px); }
-    }
-
-    /* Non-blocking Milestone Toast */
-    .milestone-toast {
-      position: absolute;
-      top: 44px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      z-index: 14;
-      background: rgba(255, 255, 255, 0.96);
-      color: #5a2d44;
-      border: 2px solid #ff8fb8;
-      border-radius: 14px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(173, 94, 128, 0.25);
-      max-width: 88%;
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .milestone-toast.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .stage-frame.in-bedroom .doll-wrap { padding-bottom: 0%; }
+    .stage-frame.in-bedroom .doll-viewport { height: 96%; }
 
     #dollCanvas {
       position: absolute;
@@ -654,33 +491,70 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      display: none;
-      pointer-events: none;
-    }
-
-    #dollPlaceholder {
-      position: relative;
-      max-height: 100%;
-      max-width: 100%;
-      width: auto;
-      height: 100%;
-      object-fit: contain;
       display: block;
       pointer-events: none;
-      transition: opacity 0.24s ease, filter 0.35s ease;
     }
 
-    .stage-frame.in-bedroom.placeholder-sleep #dollPlaceholder {
-      filter: brightness(0.92);
+    #dollFallback {
+      position: relative;
+      max-height: 92%;
+      max-width: 100%;
+      width: auto;
+      height: 92%;
+      object-fit: contain;
+      display: none;
+      pointer-events: none;
+      margin-bottom: 7%;
     }
+
+    /* Hair Accessories anchored directly on her bear-ear headband (no sky floating!) */
+    .head-accessories {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52%;
+      height: 15%;
+      z-index: 9;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .stage-frame.in-bedroom .head-accessories { opacity: 0; }
+
+    .acc-item {
+      position: absolute;
+      font-size: 15px;
+      line-height: 1;
+      filter: drop-shadow(0 1px 2px rgba(80, 30, 55, 0.35));
+    }
+    .acc-bow   { left: 10%; top: 18%; transform: rotate(-18deg); }
+    .acc-star  { right: 10%; top: 18%; transform: rotate(16deg); }
+    .acc-berry { left: 18%; top: 68%; font-size: 13px; }
+    .acc-crown { left: 50%; top: -18%; transform: translateX(-50%); font-size: 16px; }
+
+    /* Instant synchronized RPS Hand Gesture Bubble on stage */
+    .rps-stage-gesture {
+      position: absolute;
+      right: 12%;
+      top: 46%;
+      z-index: 11;
+      background: rgba(255, 255, 255, 0.96);
+      color: #4f3140;
+      border: 2px solid #ff7ba9;
+      border-radius: 18px;
+      padding: 6px 12px;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(173, 94, 128, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .rps-stage-gesture.visible { display: inline-flex; animation: popCount 0.25s ease; }
 
     /* Direct Body Hotspots */
-    .hotspots {
-      position: absolute;
-      inset: 0;
-      z-index: 8;
-    }
-
+    .hotspots { position: absolute; inset: 0; z-index: 8; }
     .hotspot-btn {
       position: absolute;
       background: transparent;
@@ -689,192 +563,136 @@
       padding: 0;
       border-radius: 50%;
     }
-
-    .hotspot-btn:focus-visible {
-      background: rgba(255, 123, 169, 0.18);
-    }
-
-    .hs-cherry { top: 4%; left: 37%; width: 26%; height: 14%; }
-    .hs-ear-l  { top: 12%; left: 14%; width: 22%; height: 15%; }
-    .hs-ear-r  { top: 12%; right: 14%; width: 22%; height: 15%; }
-    .hs-head   { top: 18%; left: 26%; width: 48%; height: 18%; }
-    .hs-cheek  { top: 36%; left: 25%; width: 50%; height: 14%; }
-    .hs-hug    { top: 52%; left: 22%; width: 56%; height: 34%; border-radius: 28px; }
+    .hotspot-btn:focus-visible { background: rgba(255, 123, 169, 0.18); }
+    .hs-cherry { top: 18%; left: 37%; width: 26%; height: 11%; }
+    .hs-ear-l  { top: 23%; left: 14%; width: 22%; height: 12%; }
+    .hs-ear-r  { top: 23%; right: 14%; width: 22%; height: 12%; }
+    .hs-head   { top: 28%; left: 26%; width: 48%; height: 14%; }
+    .hs-cheek  { top: 43%; left: 25%; width: 50%; height: 12%; }
+    .hs-hug    { top: 56%; left: 22%; width: 56%; height: 32%; border-radius: 28px; }
 
     /* Sleep Zzz overlay */
     .sleep-zzz {
       position: absolute;
-      top: 16%;
-      right: 18%;
+      top: 16%; right: 16%;
       z-index: 9;
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 20px; font-weight: 800;
       color: #ffe9a8;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
+      text-shadow: 0 2px 8px rgba(40, 16, 36, 0.55);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
     }
-
-    .stage-frame.in-bedroom .sleep-zzz {
-      opacity: 1;
-      animation: zzzFloat 2.8s ease-in-out infinite;
-    }
+    .stage-frame.in-bedroom .sleep-zzz { opacity: 1; animation: zzzFloat 2.8s ease-in-out infinite; }
 
     /* Stage Top Overlays */
     .stage-top-bar {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      top: 10px; left: 10px; right: 10px;
       z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
       pointer-events: none;
     }
-
-    .stage-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      pointer-events: auto;
-    }
-
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
     .mini-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.86);
-      color: var(--text-main);
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.9);
+      color: #4f3140;
       border: 1px solid var(--border);
       backdrop-filter: blur(6px);
       cursor: pointer;
     }
-
     body.is-night .mini-pill {
-      background: rgba(36, 31, 56, 0.84);
-      color: #f6ecf5;
+      background: rgba(93, 62, 81, 0.9);
+      color: #fff5fa;
     }
-
-    .mini-pill.static {
-      cursor: default;
-    }
+    .mini-pill.static { cursor: default; }
 
     .nye-countdown {
       position: absolute;
-      top: 12px;
-      right: 14px;
+      top: 12px; right: 14px;
       z-index: 12;
-      font-size: 56px;
-      line-height: 1;
-      font-weight: 900;
+      font-size: 56px; line-height: 1; font-weight: 900;
       color: #ffe77a;
       text-shadow: 0 4px 16px rgba(255, 92, 148, 0.75), 0 0 24px rgba(255, 224, 102, 0.8);
-      display: none;
-      pointer-events: none;
+      display: none; pointer-events: none;
     }
-
-    .nye-countdown.active {
-      display: block;
-      animation: popCount 0.9s ease;
-    }
+    .nye-countdown.active { display: block; animation: popCount 0.85s ease; }
 
     .nye-banner {
       position: absolute;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: 14px; left: 50%; transform: translateX(-50%);
       z-index: 12;
-      padding: 7px 18px;
-      border-radius: 999px;
+      padding: 7px 18px; border-radius: 999px;
       background: linear-gradient(135deg, #ff5f96, #ffb84d);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 2px;
+      color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 2px;
       box-shadow: 0 6px 20px rgba(255, 95, 150, 0.45);
-      display: none;
-      white-space: nowrap;
-      pointer-events: none;
+      display: none; white-space: nowrap; pointer-events: none;
     }
+    .nye-banner.active { display: block; }
 
-    .nye-banner.active {
-      display: block;
+    .milestone-toast {
+      position: absolute;
+      top: 44px; left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 14;
+      background: rgba(255, 255, 255, 0.96);
+      color: #5a2d44;
+      border: 2px solid #ff8fb8;
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 12px; font-weight: 700;
+      box-shadow: 0 6px 18px rgba(173, 94, 128, 0.25);
+      max-width: 88%; text-align: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
+    .milestone-toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .audio-unlock-pill {
       position: absolute;
-      top: 56px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: 56px; left: 50%; transform: translateX(-50%);
       z-index: 13;
-      padding: 6px 14px;
-      border-radius: 999px;
+      padding: 6px 14px; border-radius: 999px;
       border: 2px solid #ffe48f;
-      background: rgba(34, 24, 54, 0.9);
-      color: #ffeaa0;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
+      background: rgba(74, 48, 64, 0.94);
+      color: #ffeaa0; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: none;
     }
+    .audio-unlock-pill.active { display: inline-flex; align-items: center; gap: 6px; }
 
-    .audio-unlock-pill.active {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Action / Placeholder Subtle Badge */
     .clip-badge {
       position: absolute;
-      left: 10px;
-      bottom: 8px;
+      left: 10px; bottom: 8px;
       z-index: 9;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      background: rgba(255, 255, 255, 0.78);
-      color: var(--text-sub);
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.84);
+      color: #6f495c;
       border: 1px solid var(--border);
       pointer-events: none;
     }
-
     body.is-night .clip-badge {
-      background: rgba(36, 31, 56, 0.78);
+      background: rgba(93, 62, 81, 0.86);
+      color: #ffeef6;
     }
 
-    /* Night Go-Back-to-Sleep Button (single fixed pill, never blocks doll face) */
     .back-sleep-btn {
       position: absolute;
-      right: 10px;
-      bottom: 8px;
+      right: 10px; bottom: 8px;
       z-index: 12;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1.5px solid #bfa4ff;
-      background: rgba(45, 34, 78, 0.92);
-      color: #fff2c6;
-      font-size: 12px;
-      font-weight: 700;
+      padding: 7px 12px; border-radius: 999px;
+      border: 1.5px solid #ffd4e5;
+      background: rgba(96, 56, 82, 0.94);
+      color: #fff3c9; font-size: 12px; font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(10, 6, 28, 0.45);
+      box-shadow: 0 4px 14px rgba(42, 16, 36, 0.4);
       display: none;
     }
+    .back-sleep-btn.visible { display: inline-flex; align-items: center; gap: 5px; }
 
-    .back-sleep-btn.visible {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* Speech Bubble (warm white rounded bubble with pointer tail) */
+    /* White Rounded Speech Bubble with upward tail */
     .speech-bubble {
       position: relative;
       margin-top: 8px;
@@ -884,560 +702,230 @@
       color: #4f3140;
       border: 1.5px solid #f4cfe0;
       box-shadow: 0 4px 14px rgba(173, 94, 128, 0.12);
-      font-size: 13.5px;
-      line-height: 1.45;
+      font-size: 13.5px; line-height: 1.45;
       min-height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-
     .speech-bubble::before {
       content: "";
       position: absolute;
-      top: -7px;
-      left: 50%;
-      width: 12px;
-      height: 12px;
+      top: -7px; left: 50%;
+      width: 12px; height: 12px;
       background: #ffffff;
       border-left: 1.5px solid #f4cfe0;
       border-top: 1.5px solid #f4cfe0;
       transform: translateX(-50%) rotate(45deg);
     }
-
     body.is-night .speech-bubble {
-      background: #fff7fc;
-      color: #4a2e42;
-      border-color: #d8b5d6;
+      background: #fff8fb;
+      color: #4a2d3e;
+      border-color: #eabfd4;
     }
-
     body.is-night .speech-bubble::before {
-      background: #fff7fc;
-      border-color: #d8b5d6;
+      background: #fff8fb;
+      border-color: #eabfd4;
     }
 
-    .speech-text {
-      flex: 1;
-      word-break: break-word;
-    }
-
+    .speech-text { flex: 1; word-break: break-word; }
     .wish-chip {
       flex: 0 0 auto;
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--bg-chip);
-      color: var(--accent-strong);
-      font-weight: 700;
-      white-space: nowrap;
-      display: none;
+      font-size: 11px; padding: 3px 8px; border-radius: 999px;
+      background: #ffe6f0; color: #e24f84; font-weight: 700;
+      white-space: nowrap; display: none;
     }
-
-    .wish-chip.active {
-      display: inline-block;
-    }
+    .wish-chip.active { display: inline-block; }
 
     /* Panel Column */
     .panel-column {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      padding: 0 12px 10px;
-      gap: 8px;
+      flex: 1; min-height: 0;
+      display: flex; flex-direction: column;
+      padding: 0 12px 10px; gap: 8px;
     }
 
-    /* Status Bar */
     .status-bar {
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
       padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      display: flex; flex-direction: column; gap: 6px;
       flex-shrink: 0;
     }
-
-    .status-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    .doll-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
+    .status-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .doll-name-wrap { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14px; }
     .mood-tag {
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--bg-chip);
-      color: var(--accent-strong);
-      font-weight: 600;
+      font-size: 12px; padding: 2px 8px; border-radius: 999px;
+      background: var(--bg-chip); color: var(--accent-strong); font-weight: 600;
     }
+    body.is-night .mood-tag { color: #ffd4e7; }
+    .accessory-badges { display: inline-flex; gap: 3px; font-size: 13px; }
 
-    .accessory-badges {
-      display: inline-flex;
-      gap: 3px;
-      font-size: 13px;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      font-size: 11px;
-      color: var(--text-sub);
-    }
-
-    .stat-head {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 600;
-    }
-
-    .stat-track {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--bg-chip);
-      overflow: hidden;
-    }
-
-    .stat-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .stat-item { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--text-sub); }
+    .stat-head { display: flex; justify-content: space-between; font-weight: 600; }
+    .stat-track { height: 6px; border-radius: 999px; background: var(--bg-chip); overflow: hidden; }
+    .stat-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
     .fill-intimacy { background: #ff7ba9; }
     .fill-fullness { background: #ffad60; }
     .fill-mood     { background: #ff6b8b; }
     .fill-energy   { background: #6fd3a7; }
 
-    /* Nav Tabs */
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; flex-shrink: 0; }
     .nav-btn {
       border: 1.5px solid var(--border);
       background: var(--bg-card);
       border-radius: 12px;
       padding: 7px 4px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 12px; font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
       transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
       white-space: nowrap;
     }
+    .nav-btn:active { transform: scale(0.97); }
+    .nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent-strong); }
 
-    .nav-btn:active {
-      transform: scale(0.97);
-    }
-
-    .nav-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent-strong);
-    }
-
-    /* Scrollable Panel Body */
     .panel-card {
-      flex: 1;
-      min-height: 0;
+      flex: 1; min-height: 0;
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      display: flex; flex-direction: column; overflow: hidden;
     }
-
     .panel-scroll {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      flex: 1; min-height: 0;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
       padding: 12px;
     }
-
-    .tab-pane {
-      display: none;
-    }
-
-    .tab-pane.active {
-      display: block;
-    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
 
     .section-title {
       margin: 0 0 8px;
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      font-size: 14px; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between;
     }
+    .section-hint { font-size: 12px; color: var(--text-sub); margin: 0 0 10px; line-height: 1.45; }
 
-    .section-hint {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin: 0 0 10px;
-      line-height: 1.45;
-    }
-
-    /* Action Grids */
-    .btn-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .btn-grid.cols-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
+    .btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .btn-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
 
     .action-btn {
       border: 1.5px solid var(--border);
       background: var(--bg-soft);
       border-radius: 14px;
-      padding: 10px 10px;
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      padding: 9px 10px;
+      cursor: pointer; text-align: left;
+      display: flex; flex-direction: column; gap: 3px;
       transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
     }
+    .action-btn:hover { border-color: var(--accent); }
+    .action-btn:active { transform: scale(0.98); }
+    .action-btn.selected { border-color: var(--accent-strong); background: var(--bg-chip); }
+    .action-btn.locked { opacity: 0.62; }
+    .action-btn .title { font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .action-btn .sub { font-size: 11px; color: var(--text-sub); line-height: 1.3; }
+    .fav-heart { color: #ff4f86; font-size: 13px; }
 
-    .action-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .action-btn:active {
-      transform: scale(0.98);
-    }
-
-    .action-btn.selected {
-      border-color: var(--accent-strong);
-      background: var(--bg-chip);
-    }
-
-    .action-btn.locked {
-      opacity: 0.62;
-    }
-
-    .action-btn .title {
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
-
-    .action-btn .sub {
-      font-size: 11px;
-      color: var(--text-sub);
-      line-height: 1.3;
-    }
-
-    .fav-heart {
-      color: #ff4f86;
-      font-size: 13px;
-    }
-
-    /* Cheer Row */
-    .cheer-box {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .cheer-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
+    .cheer-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .cheer-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .cheer-btn {
       border: 1.5px solid var(--border);
       background: var(--bg-soft);
       border-radius: 12px;
       padding: 8px 4px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
+      font-size: 12px; font-weight: 700;
+      cursor: pointer; text-align: center;
     }
-
     .cheer-btn:active { transform: scale(0.95); }
 
-    /* RPS */
     .rps-arena {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
+      display: flex; align-items: center; justify-content: space-around;
       background: var(--bg-soft);
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-      text-align: center;
+      padding: 12px; margin-bottom: 10px; text-align: center;
     }
+    .rps-hand { font-size: 32px; line-height: 1.1; }
+    .rps-label { font-size: 11px; color: var(--text-sub); margin-top: 4px; }
+    .rps-vs { font-weight: 900; color: var(--accent-strong); font-size: 14px; }
+    .rps-score-bar { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
 
-    .rps-hand {
-      font-size: 32px;
-      line-height: 1.1;
-    }
+    #pane-chat.active { display: flex; flex-direction: column; height: 100%; }
+    .chat-wrap { display: flex; flex-direction: column; height: 100%; min-height: 180px; }
+    .chat-log { flex: 1; min-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+    .chat-msg { max-width: 86%; padding: 8px 12px; border-radius: 14px; font-size: 13px; line-height: 1.45; word-break: break-word; }
+    .chat-msg.doll { align-self: flex-start; background: var(--bg-soft); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .chat-msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
 
-    .rps-label {
-      font-size: 11px;
-      color: var(--text-sub);
-      margin-top: 4px;
-    }
-
-    .rps-vs {
-      font-weight: 900;
-      color: var(--accent-strong);
-      font-size: 14px;
-    }
-
-    .rps-score-bar {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 10px;
-    }
-
-    /* Chat Pane */
-    #pane-chat.active {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .chat-wrap {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      min-height: 180px;
-    }
-
-    .chat-log {
-      flex: 1;
-      min-height: 110px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-bottom: 8px;
-    }
-
-    .chat-msg {
-      max-width: 86%;
-      padding: 8px 12px;
-      border-radius: 14px;
-      font-size: 13px;
-      line-height: 1.45;
-      word-break: break-word;
-    }
-
-    .chat-msg.doll {
-      align-self: flex-start;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
-    }
-
-    .chat-msg.user {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
-
-    .chat-chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 4px 0 8px;
-      flex-shrink: 0;
-    }
-
+    .chat-chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; flex-shrink: 0; }
     .chat-chip {
       flex: 0 0 auto;
       border: 1px solid var(--border);
       background: var(--bg-soft);
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
+      padding: 5px 10px; font-size: 12px; cursor: pointer; white-space: nowrap;
     }
 
-    .chat-form {
-      display: flex;
-      gap: 6px;
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
+    .chat-form { display: flex; gap: 6px; padding-top: 6px; border-top: 1px solid var(--border); flex-shrink: 0; }
     .text-input {
-      flex: 1;
-      min-width: 0;
+      flex: 1; min-width: 0;
       border: 1.5px solid var(--border);
       background: var(--bg-soft);
       border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 14px;
+      padding: 9px 12px; font-size: 14px;
     }
-
     .primary-btn {
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
+      border: none; background: var(--accent); color: #fff;
+      border-radius: 12px; padding: 9px 14px; font-size: 13px; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
     }
-
     .primary-btn:hover { background: var(--accent-strong); }
 
     .danger-btn {
-      border: 1.5px solid #e66b85;
-      background: transparent;
-      color: #e05270;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1.5px solid #e66b85; background: transparent; color: #e05270;
+      border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
+    body.is-night .danger-btn { color: #ff9cb0; border-color: #ff9cb0; }
+    .danger-btn.confirming { background: #e05270; color: #fff; }
 
-    .danger-btn.confirming {
-      background: #e05270;
-      color: #fff;
-    }
+    .setting-block { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+    .setting-block:last-child { border-bottom: none; }
+    .row-flex { display: flex; gap: 8px; align-items: center; }
 
-    .setting-block {
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .setting-block:last-child {
-      border-bottom: none;
-    }
-
-    .row-flex {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .milestone-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-
+    .milestone-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
     .milestone-item {
-      padding: 7px 9px;
-      border-radius: 10px;
-      font-size: 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      padding: 7px 9px; border-radius: 10px; font-size: 12px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 6px;
     }
-
-    .milestone-item.unlocked {
-      border-color: var(--accent);
-      background: var(--bg-chip);
-      font-weight: 700;
-    }
+    .milestone-item.unlocked { border-color: var(--accent); background: var(--bg-chip); font-weight: 700; }
 
     /* Desktop Layout */
     @media (min-width: 820px) {
-      .app-shell {
-        flex-direction: row;
-        padding: 18px;
-        gap: 18px;
-        align-items: stretch;
-      }
-
-      .stage-column {
-        flex: 0 0 430px;
-        max-height: none;
-        padding: 0;
-      }
-
-      .panel-column {
-        flex: 1;
-        padding: 0;
-      }
-
-      .nav-tabs {
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      .btn-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .app-shell { flex-direction: row; padding: 18px; gap: 18px; align-items: stretch; }
+      .stage-column { flex: 0 0 430px; max-height: none; padding: 0; }
+      .panel-column { flex: 1; padding: 0; }
     }
 
-    /* Animations */
     @keyframes cloudDrift {
       0% { transform: translateX(-18px); }
       100% { transform: translateX(92px); }
     }
-
     @keyframes twinkle {
       0%, 100% { opacity: 0.35; transform: scale(0.9); }
       50% { opacity: 1; transform: scale(1.2); }
     }
-
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.75); opacity: 0; }
       18% { opacity: 1; }
       100% { transform: translateY(-130px) scale(1.15); opacity: 0; }
     }
-
     @keyframes zzzFloat {
       0%, 100% { transform: translateY(0); opacity: 0.7; }
       50% { transform: translateY(-10px); opacity: 1; }
     }
-
     @keyframes popCount {
-      0% { transform: scale(1.35); opacity: 0.4; }
+      0% { transform: scale(1.28); opacity: 0.4; }
       100% { transform: scale(1); opacity: 1; }
     }
 
@@ -1482,25 +970,49 @@
             <div class="window-cross-h"></div>
           </div>
 
-          <div class="room-bookshelf">
-            <div class="shelf-row">
-              <div class="book" style="height:18px;background:#ffb6cc;"></div>
-              <div class="book" style="height:21px;background:#ffe09c;"></div>
-              <div class="book" style="height:16px;background:#b9e8d8;"></div>
-              <div class="book" style="height:19px;background:#cbb8ff;"></div>
+          <!-- Room 1: 奶油粉房 -->
+          <div class="room-decor decor-cream">
+            <div class="room-bookshelf">
+              <div class="shelf-row">
+                <div class="book" style="height:18px;background:#ffb6cc;"></div>
+                <div class="book" style="height:21px;background:#ffe09c;"></div>
+                <div class="book" style="height:16px;background:#b9e8d8;"></div>
+                <div class="book" style="height:19px;background:#cbb8ff;"></div>
+              </div>
+              <div class="shelf-row">
+                <div class="book" style="height:19px;background:#ffd0b0;"></div>
+                <div class="book" style="height:15px;background:#ffb6cc;"></div>
+                <div class="book" style="height:20px;background:#a8daf5;"></div>
+              </div>
+              <div class="shelf-row">
+                <div class="book" style="height:17px;background:#d2f0c5;"></div>
+                <div class="book" style="height:20px;background:#f7b9d6;"></div>
+              </div>
             </div>
-            <div class="shelf-row">
-              <div class="book" style="height:19px;background:#ffd0b0;"></div>
-              <div class="book" style="height:15px;background:#ffb6cc;"></div>
-              <div class="book" style="height:20px;background:#a8daf5;"></div>
-            </div>
-            <div class="shelf-row">
-              <div class="book" style="height:17px;background:#d2f0c5;"></div>
-              <div class="book" style="height:20px;background:#f7b9d6;"></div>
-            </div>
+            <div class="decor-prop-right">🧸</div>
           </div>
 
-          <div class="room-teddy">🧸</div>
+          <!-- Room 2: 蜜桃書房 -->
+          <div class="room-decor decor-peach">
+            <div class="decor-banner-top">🍑 ✨ 🍑</div>
+            <div class="decor-prop-left"><span>📚</span><span>🕯️</span></div>
+            <div class="decor-prop-right">🪴</div>
+          </div>
+
+          <!-- Room 3: 薄荷午茶室 -->
+          <div class="room-decor decor-mint">
+            <div class="decor-banner-top">🍃 🧁 🍃</div>
+            <div class="decor-prop-left"><span>🫖</span><span>🧁</span></div>
+            <div class="decor-prop-right">🌿</div>
+          </div>
+
+          <!-- Room 4: 星空閣樓 -->
+          <div class="room-decor decor-starry">
+            <div class="decor-banner-top">✦ 🌙 ✦ ⭐</div>
+            <div class="decor-prop-left"><span>🔮</span><span>🌙</span></div>
+            <div class="decor-prop-right">⭐</div>
+          </div>
+
           <div class="room-rug"></div>
         </div>
 
@@ -1512,7 +1024,6 @@
           </div>
           <div class="bed-frame">
             <div class="bed-headboard"></div>
-            <div class="bed-pillow"></div>
             <div class="bed-mattress"></div>
           </div>
         </div>
@@ -1528,22 +1039,21 @@
         <div class="doll-shadow" aria-hidden="true"></div>
         <div class="doll-wrap">
           <div class="doll-viewport" id="dollViewport">
-            <canvas id="dollCanvas" width="420" height="420"></canvas>
-            <img id="dollPlaceholder" src="./assets/ref-pet.png" alt="互動玩偶" />
+            <canvas id="dollCanvas" width="360" height="640"></canvas>
+            <img id="dollFallback" src="./assets/ref-pet.png" alt="互動玩偶" />
             <div class="head-accessories" id="headAccessories" aria-hidden="true"></div>
             <div class="hotspots" id="dollHotspots">
               <button type="button" class="hotspot-btn hs-cherry" data-body="cherry" aria-label="點頭頂櫻桃"></button>
               <button type="button" class="hotspot-btn hs-ear-l" data-body="ears" aria-label="點左熊耳"></button>
               <button type="button" class="hotspot-btn hs-ear-r" data-body="ears" aria-label="點右熊耳"></button>
               <button type="button" class="hotspot-btn hs-head" data-body="head" aria-label="摸摸頭"></button>
-              <button type="button" class="hotspot-btn hs-cheek" data-body="cheek" aria-label="點臉頰"></button>
+              <button type="button" class="hotspot-btn hs-cheek" data-body="cheek" aria-label="戳戳臉頰"></button>
               <button type="button" class="hotspot-btn hs-hug" data-body="hug" aria-label="抱抱她"></button>
             </div>
           </div>
         </div>
 
-        <!-- Quilt overlay when placeholder is sleeping -->
-        <div class="bed-quilt-front" aria-hidden="true"></div>
+        <div class="rps-stage-gesture" id="rpsStageGesture" aria-live="polite"></div>
         <div class="sleep-zzz" aria-hidden="true">Zzz</div>
 
         <!-- Top Controls & Event Overlays -->
@@ -1559,7 +1069,7 @@
         <div class="milestone-toast" id="milestoneToast" role="status" aria-live="polite"></div>
         <button type="button" class="audio-unlock-pill" id="audioUnlockPill">♪ 點一下補播新年音樂</button>
 
-        <div class="clip-badge" id="clipBadge">待機中</div>
+        <div class="clip-badge" id="clipBadge">奶油日常服｜待機中</div>
         <button type="button" class="back-sleep-btn" id="backSleepBtn">☾ 回去睡覺</button>
       </div>
 
@@ -1618,7 +1128,7 @@
         <div class="panel-scroll" id="panelScroll">
           <!-- INTERACT TAB -->
           <div class="tab-pane active" id="pane-interact">
-            <h2 class="section-title">陪陪 <span class="js-doll-name">小奶油</span></h2>
+            <h2 class="section-title">陪陪 <span class="js-doll-name">小玩偶</span></h2>
             <p class="section-hint">也可以直接點她的頭頂櫻桃、熊耳朵、臉頰或身體互動喔。</p>
             <div class="btn-grid">
               <button type="button" class="action-btn" data-interact="head">
@@ -1702,7 +1212,7 @@
               <div class="rps-vs" id="rpsVsText">VS</div>
               <div>
                 <div class="rps-hand" id="rpsDollHand">❔</div>
-                <div class="rps-label js-doll-name">小奶油</div>
+                <div class="rps-label js-doll-name">小玩偶</div>
               </div>
             </div>
             <div class="rps-score-bar">
@@ -1736,7 +1246,7 @@
           <!-- ROOM TAB -->
           <div class="tab-pane" id="pane-room">
             <h2 class="section-title">切換房間佈置</h2>
-            <p class="section-hint">半夜 00:00–07:00 會自動換上溫馨夜色與暖光串燈。</p>
+            <p class="section-hint">四間房間各有專屬佈置與窗景，半夜 00:00–07:00 會換上月光星星與暖光串燈。</p>
             <div class="btn-grid" id="roomGrid"></div>
           </div>
 
@@ -1776,12 +1286,8 @@
 
       const OUTFITS = {
         pet: {
-          id: "pet",
-          name: "奶油日常服",
-          desc: "軟綿綿的奶油白長袖毛衣",
-          prefix: "pet",
-          keyMode: 0, // green screen #00FF00
-          refImg: "./assets/ref-pet.png",
+          id: "pet", name: "奶油日常服", desc: "軟綿綿的奶油白長袖毛衣",
+          prefix: "pet", keyMode: 0, refImg: "./assets/ref-pet.png",
           lines: [
             "換回最舒服的奶油毛衣啦，袖子長長的特別暖和。",
             "這件奶油日常服穿起來最自在了，你覺得好看嗎？",
@@ -1789,12 +1295,8 @@
           ]
         },
         pajama: {
-          id: "pajama",
-          name: "草莓睡衣",
-          desc: "粉色波點睡衣，袖子上有小熊",
-          prefix: "pajama",
-          keyMode: 0,
-          refImg: "./assets/ref-pajama.png",
+          id: "pajama", name: "草莓睡衣", desc: "粉色睡衣，袖子上有小熊圖案",
+          prefix: "pajama", keyMode: 0, refImg: "./assets/ref-pajama.png",
           lines: [
             "換上草莓睡衣了～你看袖子上的小熊，是不是很可愛？",
             "穿睡衣整個人都放鬆下來了，待在房間裡好舒服。",
@@ -1802,12 +1304,8 @@
           ]
         },
         mint: {
-          id: "mint",
-          name: "薄荷毛衣",
-          desc: "清爽薄荷綠針織毛衣，長袖遮手",
-          prefix: "mint",
-          keyMode: 1, // blue screen #0000FF
-          refImg: "./assets/ref-mint.png",
+          id: "mint", name: "薄荷毛衣", desc: "清爽薄荷綠針織毛衣，長袖遮手",
+          prefix: "mint", keyMode: 1, refImg: "./assets/ref-mint.png",
           lines: [
             "薄荷毛衣穿起來好清爽～像薄荷冰淇淋一樣。",
             "這件針織毛衣的顏色我很喜歡，配熊耳也很搭吧？",
@@ -1815,12 +1313,8 @@
           ]
         },
         festival: {
-          id: "festival",
-          name: "櫻桃慶典洋裝",
-          desc: "紅白慶典洋裝，配金色蝴蝶結與蓬蓬裙襬",
-          prefix: "festival",
-          keyMode: 0,
-          refImg: "./assets/ref-festival.png",
+          id: "festival", name: "櫻桃慶典洋裝", desc: "紅白慶典洋裝，配金色蝴蝶結與蓬蓬裙襬",
+          prefix: "festival", keyMode: 0, refImg: "./assets/ref-festival.png",
           lines: [
             "換上櫻桃慶典洋裝啦！轉圈的時候裙襬會飛起來喔～",
             "金色蝴蝶結綁好了～今天是不是有什麼值得慶祝的事？",
@@ -1830,17 +1324,16 @@
       };
 
       const ROOMS = {
-        cream: { id: "cream", name: "奶油粉房", desc: "溫柔粉白牆面與暖光串燈" },
-        peach: { id: "peach", name: "蜜桃書房", desc: "暖杏色牆面與午後陽光感" },
-        mint:  { id: "mint",  name: "薄荷午茶室", desc: "清新薄荷奶油色系" },
-        starry:{ id: "starry",name: "星空閣樓", desc: "淡紫微光與星夜氛圍" }
+        cream:  { id: "cream",  name: "奶油粉房",   desc: "粉色牆面、小書架、泰迪熊與暖光串燈" },
+        peach:  { id: "peach",  name: "蜜桃書房",   desc: "拱形窗戶、書堆燭台與溫暖盆栽" },
+        mint:   { id: "mint",   name: "薄荷午茶室", desc: "清爽薄荷色、茶壺杯子蛋糕與綠植" },
+        starry: { id: "starry", name: "星空閣樓",   desc: "圓形星夜閣樓窗、星月掛飾與水晶燈" }
       };
 
       const FOODS = [
         {
           id: "cake", name: "草莓蛋糕", icon: "🍰", isDrink: false, unlockAt: 0,
-          fullness: 24, mood: 16, energy: 14, favorite: true,
-          desc: "用小叉子一口口吃",
+          fullness: 24, mood: 16, energy: 14, favorite: true, desc: "用小叉子一口口吃",
           lines: [
             "哇，是草莓蛋糕！鮮奶油入口即化，好好吃～",
             "草莓酸酸甜甜的，跟你一起吃點心最幸福了。",
@@ -1849,8 +1342,7 @@
         },
         {
           id: "pudding", name: "焦糖布丁", icon: "🍮", isDrink: false, unlockAt: 0,
-          fullness: 18, mood: 14, energy: 12, favorite: true,
-          desc: "用小湯匙挖著吃",
+          fullness: 18, mood: 14, energy: 12, favorite: true, desc: "用小湯匙挖著吃",
           lines: [
             "布丁晃呀晃的～挖一大口，焦糖香好溫柔喔。",
             "滑滑嫩嫩的布丁，吃下去心情瞬間變超好！",
@@ -1859,8 +1351,7 @@
         },
         {
           id: "cookie", name: "奶油餅乾", icon: "🍪", isDrink: false, unlockAt: 0,
-          fullness: 16, mood: 10, energy: 10, favorite: false,
-          desc: "雙袖捧著喀滋喀滋咬",
+          fullness: 16, mood: 10, energy: 10, favorite: false, desc: "雙袖捧著喀滋喀滋咬",
           lines: [
             "喀滋喀滋～奶油香氣好濃喔，餅乾酥酥脆脆的。",
             "用袖子捧著慢慢咬，小心不要掉餅乾屑在地毯上。",
@@ -1869,8 +1360,7 @@
         },
         {
           id: "cherry", name: "新鮮櫻桃", icon: "🍒", isDrink: false, unlockAt: 15,
-          fullness: 12, mood: 20, energy: 10, favorite: true,
-          desc: "捏著小梗送進嘴裡",
+          fullness: 12, mood: 20, energy: 10, favorite: true, desc: "捏著小梗送進嘴裡",
           lines: [
             "是我最愛的紅櫻桃！跟頭頂上那顆一樣亮晶晶的～",
             "捏著梗咬下去，多汁又甜，真的好喜歡櫻桃喔！",
@@ -1879,8 +1369,7 @@
         },
         {
           id: "milk", name: "草莓牛奶", icon: "🍓", isDrink: true, unlockAt: 0,
-          fullness: 8, fullSip: 4, mood: 14, energy: 16, favorite: true,
-          desc: "用吸管小口喝（飽也能喝）",
+          fullness: 8, fullSip: 4, mood: 14, energy: 16, favorite: true, desc: "用吸管小口喝（飽也能喝）",
           lines: [
             "咕嚕咕嚕～冰涼香甜的草莓牛奶，好好喝！",
             "用吸管慢慢吸，粉粉的草莓香氣在嘴裡散開了。",
@@ -1889,8 +1378,7 @@
         },
         {
           id: "cocoa", name: "熱可可", icon: "☕", isDrink: true, unlockAt: 25,
-          fullness: 8, fullSip: 4, mood: 15, energy: 18, favorite: true,
-          desc: "雙袖捧著馬克杯小口喝",
+          fullness: 8, fullSip: 4, mood: 15, energy: 18, favorite: true, desc: "雙袖捧著馬克杯小口喝",
           lines: [
             "呼呼～熱可可暖到指尖了，小口喝好療癒喔。",
             "雙手捧著暖暖的馬克杯，感覺整個人都被包圍起來了。",
@@ -1902,8 +1390,8 @@
       const DANCES = [
         {
           id: "danceCandy", name: "草莓糖果舞", icon: "🍬",
-          desc: "可愛輕快・小跳與比愛心",
-          light: "radial-gradient(circle at 50% 25%, rgba(255,155,198,0.45), transparent 68%)",
+          desc: "可愛輕快・小跳揮袖比愛心",
+          light: "radial-gradient(circle at 50% 30%, rgba(255,130,185,0.58), rgba(255,195,220,0.22) 55%, transparent 78%)",
           particles: ["💗", "💕", "🍓", "✨"],
           lines: [
             "草莓糖果舞開始囉～跟著節拍一起輕輕點頭吧！",
@@ -1912,8 +1400,8 @@
         },
         {
           id: "danceWaltz", name: "奶油圓舞曲", icon: "✨",
-          desc: "溫柔圓舞曲・慢轉與鞠躬",
-          light: "radial-gradient(circle at 50% 25%, rgba(255,222,140,0.45), transparent 68%)",
+          desc: "溫柔圓舞曲・展開袖子慢轉行禮",
+          light: "radial-gradient(circle at 50% 28%, rgba(255,214,112,0.56), rgba(255,235,175,0.22) 55%, transparent 78%)",
           particles: ["✦", "⭐", "💛", "✨"],
           lines: [
             "這首奶油圓舞曲好溫柔…想牽著你的手慢慢轉圈。",
@@ -1922,18 +1410,18 @@
         },
         {
           id: "danceLullaby", name: "月光搖籃曲", icon: "🌙",
-          desc: "睡前搖籃曲・抱小熊輕搖",
-          light: "radial-gradient(circle at 50% 25%, rgba(164,178,255,0.42), transparent 68%)",
+          desc: "睡前搖籃曲・抱小熊輕搖揉眼",
+          light: "radial-gradient(circle at 50% 28%, rgba(162,184,255,0.55), rgba(205,195,255,0.22) 55%, transparent 78%)",
           particles: ["🌙", "✦", "💫", "⭐"],
           lines: [
-            "月光搖籃曲響起來了，跟著音樂輕輕左右搖晃吧。",
+            "月光搖籃曲響起來了，抱著小熊輕輕左右搖晃吧。",
             "聽著這首曲子，心裡會慢慢安靜下來呢。"
           ]
         },
         {
           id: "danceFestival", name: "櫻桃慶典舞", icon: "🎉",
-          desc: "活潑慶典・高舉雙手轉圈",
-          light: "radial-gradient(circle at 50% 25%, rgba(255,130,150,0.48), rgba(145,235,200,0.22) 55%, transparent 75%)",
+          desc: "活潑慶典・大跳舉手快轉踢腿",
+          light: "radial-gradient(circle at 50% 26%, rgba(255,112,144,0.56), rgba(145,235,205,0.30) 52%, transparent 78%)",
           particles: ["✦", "🌟", "🍒", "🎊"],
           lines: [
             "櫻桃慶典舞來囉！全力轉圈給你看，幫我拍拍手嘛～",
@@ -1943,10 +1431,10 @@
       ];
 
       const MILESTONES = [
-        { at: 20, id: "bow",    icon: "🎀", name: "小粉蝴蝶結", line: "親密度到 20 啦！我戴上了你送的小粉蝴蝶結，以後要更常來陪我喔。" },
-        { at: 40, id: "star",   icon: "⭐", name: "閃亮星星夾", line: "親密度到 40 了！這顆星星髮夾是我珍藏的，代表你對我很重要。" },
-        { at: 60, id: "berry",  icon: "🍓", name: "草莓愛心飾", line: "親密度 60 達成！覺得跟你在一起的每一天都甜甜的，好像離不開你了。" },
-        { at: 85, id: "crown",  icon: "👑", name: "奶油小皇冠", line: "親密度 85 了…謝謝你一直這麼溫柔地陪著我，你是我最喜歡的人。" }
+        { at: 20, id: "bow",   icon: "🎀", name: "小粉蝴蝶結", line: "親密度到 20 啦！我戴上了你送的小粉蝴蝶結，以後要更常來陪我喔。" },
+        { at: 40, id: "star",  icon: "⭐", name: "閃亮星星夾", line: "親密度到 40 了！這顆星星髮夾是我珍藏的，代表你對我很重要。" },
+        { at: 60, id: "berry", icon: "🍓", name: "草莓愛心飾", line: "親密度 60 達成！覺得跟你在一起的每一天都甜甜的，好像離不開你了。" },
+        { at: 85, id: "crown", icon: "👑", name: "奶油小皇冠", line: "親密度 85 了…謝謝你一直這麼溫柔地陪著我，你是我最喜歡的人。" }
       ];
 
       const ACTION_LABELS = {
@@ -1970,14 +1458,16 @@
         sleep: "躺床睡覺中"
       };
 
-      // Per-clip alignment table (centerX offset, footY offset, scale)
-      const CLIP_ALIGN = {
-        default: { x: 0, y: 0, scale: 1.0 }
-      };
+      const ALL_STANDING_ACTIONS = [
+        "idle", "wave", "nuzzle", "laugh", "stretch",
+        "dance", "danceCandy", "danceWaltz", "danceLullaby", "danceFestival",
+        "cake", "pudding", "cookie", "cherry", "milk", "cocoa"
+      ];
 
-      // Available generated chroma-key sprite sheets (sleep closed-eye bed loop)
-      const AVAILABLE_SHEETS = {
-        "pajama-sleep": { src: "./assets/sheets/pajama-sleep.jpg", cols: 3, rows: 2, fps: 2.4, keyMode: 0 }
+      // Align feet directly onto the pink rug & ground shadow (positive y shifts doll DOWN toward rug!)
+      const CLIP_ALIGN = {
+        default: { x: 0, y: 0.065, scale: 1.04 },
+        "pajama-sleep": { x: 0, y: 0.04, scale: 1.06 }
       };
 
       /* ============================================================
@@ -2044,9 +1534,9 @@
           if (!ROOMS[merged.room]) merged.room = "cream";
           if (!DANCES.some(d => d.id === merged.selectedSong)) merged.selectedSong = "danceCandy";
           merged.intimacy = clamp(Number.isFinite(Number(parsed.intimacy)) ? Number(parsed.intimacy) : 0, 0, 100);
-          merged.fullness = clamp(Number(merged.fullness) || 65, 0, 100);
-          merged.mood = clamp(Number(merged.mood) || 75, 0, 100);
-          merged.energy = clamp(Number(merged.energy) || 80, 0, 100);
+          merged.fullness = clamp(Number.isFinite(Number(parsed.fullness)) ? Number(parsed.fullness) : 65, 0, 100);
+          merged.mood = clamp(Number.isFinite(Number(parsed.mood)) ? Number(parsed.mood) : 75, 0, 100);
+          merged.energy = clamp(Number.isFinite(Number(parsed.energy)) ? Number(parsed.energy) : 80, 0, 100);
           return merged;
         } catch (e) {
           return defaultState();
@@ -2056,17 +1546,13 @@
       let state = migrateAndLoad();
 
       function saveState() {
-        try {
-          localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-        } catch (e) {
-          // ignore quota errors
-        }
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
       function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
       /* ============================================================
-         3. CONTROLLABLE CLOCK (for real time + NYE/night testing)
+         3. CONTROLLABLE CLOCK
          ============================================================ */
       let mockTimeBaseMs = null;
       let mockSetAtRealMs = null;
@@ -2091,7 +1577,7 @@
       }
 
       /* ============================================================
-         4. RUNTIME STATE
+         4. SINGLE SOURCE OF TRUTH RUNTIME STATE
          ============================================================ */
       const rt = {
         activeTab: "interact",
@@ -2101,20 +1587,22 @@
         isDancing: false,
         currentDanceId: null,
         currentAction: "idle",
-        displayOutfit: state.outfit, // may temporarily be pajama at night or festival on NYE
+        currentBadgeLabel: "待機中",
+        displayOutfit: state.outfit,
         lastLines: {},
         lastActionKey: "",
         repeatCount: 0,
         lastActivityMs: Date.now(),
-        idleStage: 0, // 0=active, 1=yawned, 2=dozing
+        idleStage: 0,
         actionTimer: null,
         particleTimer: null,
+        rpsGestureTimer: null,
         currentWish: null,
         justDancedAt: 0,
         pendingChatQuestion: null,
         rpsMatch: { player: 0, doll: 0, locked: false },
         resetConfirming: false,
-        nyePhase: "none", // none | waiting | countdown | celebrating
+        nyePhase: "none",
         nyeCountdownSec: 0,
         nyeCelebrationEndMs: 0,
         hasGreetedSession: false,
@@ -2136,7 +1624,7 @@
       }
 
       /* ============================================================
-         5. WEBAUDIO MUSIC BOX SYNTHESIZER (No external audio files)
+         5. WEBAUDIO MUSIC BOX SYNTHESIZER
          ============================================================ */
       class MusicBoxSynth {
         constructor() {
@@ -2202,7 +1690,6 @@
           g2.connect(filter);
 
           if (!isBass) {
-            // Subtle music-box metal tine sparkle on attack
             const tine = ctx.createOscillator();
             tine.type = "sine";
             tine.frequency.setValueAtTime(freq * 3, now);
@@ -2217,7 +1704,6 @@
 
           filter.connect(master);
           master.connect(ctx.destination);
-
           osc1.start(now);
           osc2.start(now);
           osc1.stop(now + durationSec + 0.04);
@@ -2270,73 +1756,49 @@
           }
 
           const SONGS = {
-            // 草莓糖果舞: C major cute bouncy 4/4 music box (32 steps)
             danceCandy: {
-              bpm: 128,
-              sustain: 1.9,
-              notes: [
-                523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 0,
-                698.46, 880.0,  783.99, 659.25, 587.33, 0, 587.33, 0,
-                523.25, 659.25, 783.99, 1046.5, 1174.66, 1046.5, 880.0, 783.99,
-                880.0,  783.99, 659.25, 587.33, 523.25, 0, 0, 0
-              ],
-              bass: [
-                261.63, 0, 392.0, 0, 220.0, 0, 329.63, 0,
-                174.61, 0, 261.63, 0, 196.0, 0, 293.66, 0,
-                261.63, 0, 392.0, 0, 174.61, 0, 261.63, 0,
-                196.0,  0, 293.66, 0, 261.63, 0, 329.63, 0
-              ]
+              bpm: 128, sustain: 1.9,
+              notes: [523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 0,
+                      698.46, 880.0,  783.99, 659.25, 587.33, 0, 587.33, 0,
+                      523.25, 659.25, 783.99, 1046.5, 1174.66, 1046.5, 880.0, 783.99,
+                      880.0,  783.99, 659.25, 587.33, 523.25, 0, 0, 0],
+              bass:  [261.63, 0, 392.0, 0, 220.0, 0, 329.63, 0,
+                      174.61, 0, 261.63, 0, 196.0, 0, 293.66, 0,
+                      261.63, 0, 392.0, 0, 174.61, 0, 261.63, 0,
+                      196.0,  0, 293.66, 0, 261.63, 0, 329.63, 0]
             },
-            // 奶油圓舞曲: F major gentle 3/4 waltz (24 steps = 4 bars of 6 eighth-notes)
             danceWaltz: {
-              bpm: 100,
-              sustain: 2.4,
-              notes: [
-                698.46, 0, 880.0,  1046.5, 880.0, 783.99,
-                698.46, 0, 587.33, 659.25, 0,     523.25,
-                587.33, 0, 698.46, 880.0,  783.99, 698.46,
-                783.99, 0, 659.25, 698.46, 0,     0
-              ],
-              bass: [
-                174.61, 0, 261.63, 0, 349.23, 0,
-                233.08, 0, 349.23, 0, 261.63, 0,
-                220.0,  0, 293.66, 0, 233.08, 0,
-                261.63, 0, 329.63, 0, 174.61, 0
-              ]
+              bpm: 100, sustain: 2.4,
+              notes: [698.46, 0, 880.0,  1046.5, 880.0, 783.99,
+                      698.46, 0, 587.33, 659.25, 0,     523.25,
+                      587.33, 0, 698.46, 880.0,  783.99, 698.46,
+                      783.99, 0, 659.25, 698.46, 0,     0],
+              bass:  [174.61, 0, 261.63, 0, 349.23, 0,
+                      233.08, 0, 349.23, 0, 261.63, 0,
+                      220.0,  0, 293.66, 0, 233.08, 0,
+                      261.63, 0, 329.63, 0, 174.61, 0]
             },
-            // 月光搖籃曲: G major calm dreamy lullaby (24 steps)
             danceLullaby: {
-              bpm: 74,
-              sustain: 3.1,
-              notes: [
-                587.33, 0, 493.88, 587.33, 783.99, 0,
-                659.25, 0, 587.33, 493.88, 440.0,  0,
-                523.25, 0, 587.33, 659.25, 587.33, 493.88,
-                440.0,  0, 493.88, 392.0,  0,      0
-              ],
-              bass: [
-                196.0, 0, 0, 293.66, 0, 0,
-                261.63, 0, 0, 329.63, 0, 0,
-                220.0, 0, 0, 293.66, 0, 0,
-                196.0, 0, 0, 246.94, 0, 0
-              ]
+              bpm: 74, sustain: 3.1,
+              notes: [587.33, 0, 493.88, 587.33, 783.99, 0,
+                      659.25, 0, 587.33, 493.88, 440.0,  0,
+                      523.25, 0, 587.33, 659.25, 587.33, 493.88,
+                      440.0,  0, 493.88, 392.0,  0,      0],
+              bass:  [196.0, 0, 0, 293.66, 0, 0,
+                      261.63, 0, 0, 329.63, 0, 0,
+                      220.0, 0, 0, 293.66, 0, 0,
+                      196.0, 0, 0, 246.94, 0, 0]
             },
-            // 櫻桃慶典舞: D major bright celebratory fanfare (32 steps)
             danceFestival: {
-              bpm: 138,
-              sustain: 1.8,
-              notes: [
-                587.33, 739.99, 880.0,  1174.66, 987.77, 880.0,  739.99, 880.0,
-                987.77, 1174.66, 1318.51, 1174.66, 987.77, 880.0, 739.99, 0,
-                659.25, 739.99, 880.0,  987.77,  1174.66, 987.77, 880.0, 739.99,
-                880.0,  1174.66, 1318.51, 1174.66, 1174.66, 0, 880.0, 0
-              ],
-              bass: [
-                293.66, 0, 440.0, 0, 246.94, 0, 369.99, 0,
-                196.0,  0, 293.66, 0, 220.0, 0, 329.63, 0,
-                196.0,  0, 293.66, 0, 293.66, 0, 440.0, 0,
-                220.0,  0, 329.63, 0, 293.66, 0, 369.99, 0
-              ]
+              bpm: 138, sustain: 1.8,
+              notes: [587.33, 739.99, 880.0,  1174.66, 987.77, 880.0,  739.99, 880.0,
+                      987.77, 1174.66, 1318.51, 1174.66, 987.77, 880.0, 739.99, 0,
+                      659.25, 739.99, 880.0,  987.77,  1174.66, 987.77, 880.0, 739.99,
+                      880.0,  1174.66, 1318.51, 1174.66, 1174.66, 0, 880.0, 0],
+              bass:  [293.66, 0, 440.0, 0, 246.94, 0, 369.99, 0,
+                      196.0,  0, 293.66, 0, 220.0, 0, 329.63, 0,
+                      196.0,  0, 293.66, 0, 293.66, 0, 440.0, 0,
+                      220.0,  0, 329.63, 0, 293.66, 0, 369.99, 0]
             }
           };
 
@@ -2359,10 +1821,7 @@
         }
 
         stop() {
-          if (this.timer) {
-            clearInterval(this.timer);
-            this.timer = null;
-          }
+          if (this.timer) { clearInterval(this.timer); this.timer = null; }
           this.playingId = null;
           dom.audioUnlockPill.classList.remove("active");
         }
@@ -2371,68 +1830,25 @@
       const synth = new MusicBoxSynth();
 
       /* ============================================================
-         6. WEBGL CHROMAKEY + DESPILL ANIMATION ENGINE (Sprite Sheets + MP4)
+         6. WEBGL CHROMAKEY + DESPILL PLAYER WITH PRELOAD POOL & REQ TOKEN
          ============================================================ */
       class ChromakeyPlayer {
-        constructor(canvas, placeholderImg) {
+        constructor(canvas, fallbackImg) {
           this.canvas = canvas;
-          this.placeholderImg = placeholderImg;
+          this.fallbackImg = fallbackImg;
           this.gl = null;
-          this.program = null;
-          this.activeMode = "none"; // "sheet" | "video" | "none"
-          this.availabilityCache = new Map();
-          this.sheetCache = new Map();
-          this.slots = [this._makeSlot(), this._makeSlot()];
-          this.activeIdx = 0;
+          this.videoPool = new Map(); // clipKey -> HTMLVideoElement (pre-decoded!)
+          this.preloadedOutfits = new Set();
+          this.reqId = 0; // monotonic generation token to cancel ALL stale loads!
+          this.activeEntry = null; // { key, video, keyMode, align }
+          this.prevEntry = null;
           this.fadeStartMs = 0;
-          this.fadeDurationMs = 180;
+          this.fadeDurationMs = 150;
+          this.fadeTimer = null;
           this.rafId = null;
+          this.texA = null;
+          this.texB = null;
           this._initWebGL();
-          this.preloadAll();
-        }
-
-        preloadAll() {
-          this.preloadedVideos = [];
-          Object.values(OUTFITS).forEach(o => {
-            const img = new Image();
-            img.src = o.refImg;
-            // Warm browser HTTP cache for each outfit's idle video for instant wardrobe switching
-            const v = document.createElement("video");
-            v.muted = true;
-            v.preload = "auto";
-            v.src = `./assets/${o.prefix}-idle.mp4`;
-            this.preloadedVideos.push(v);
-          });
-          Object.entries(AVAILABLE_SHEETS).forEach(([key, cfg]) => {
-            const img = new Image();
-            img.crossOrigin = "anonymous";
-            img.onload = () => { this.sheetCache.set(key, { img, cfg }); };
-            img.src = cfg.src;
-          });
-        }
-
-        _makeSlot() {
-          const v = document.createElement("video");
-          v.muted = true;
-          v.loop = true;
-          v.playsInline = true;
-          v.setAttribute("playsinline", "");
-          v.crossOrigin = "anonymous";
-          v.preload = "auto";
-          return {
-            kind: "none",
-            video: v,
-            sheetImg: null,
-            sheetCfg: null,
-            sheetStartMs: 0,
-            playbackRate: 1.0,
-            key: "",
-            keyMode: 0,
-            align: CLIP_ALIGN.default,
-            ready: false,
-            tex: null,
-            uploaded: false
-          };
         }
 
         _initWebGL() {
@@ -2458,42 +1874,37 @@
               uniform float uKeyModeB;
               uniform vec3 uAlignA;
               uniform vec3 uAlignB;
-              uniform vec4 uRectA;
-              uniform vec4 uRectB;
 
-              vec4 chromaSample(sampler2D tex, vec2 uv, float keyMode, vec3 align, vec4 rect) {
+              vec4 chromaSample(sampler2D tex, vec2 uv, float keyMode, vec3 align) {
                 vec2 p = (uv - vec2(0.5, 1.0)) / align.z + vec2(0.5 - align.x, 1.0 - align.y);
                 if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) return vec4(0.0);
-                // Inset cell UV slightly by 0.5% to prevent adjacent cell bleed
-                vec2 inset = p * 0.99 + 0.005;
-                vec2 suv = rect.xy + inset * rect.zw;
-                vec4 c = texture2D(tex, suv);
+                vec4 c = texture2D(tex, p);
                 float keyVal, maxOther;
                 if (keyMode < 0.5) {
-                  // Green screen #00FF00 + strong despill
+                  // Pure Green Screen #00FF00 + strong despill
                   maxOther = max(c.r, c.b);
                   keyVal = c.g - maxOther;
                   float alpha = 1.0 - smoothstep(0.06, 0.26, keyVal);
                   float spill = max(0.0, c.g - maxOther);
-                  c.g -= spill * 0.85;
+                  c.g -= spill * 0.88;
                   return vec4(c.rgb * alpha, alpha);
                 } else {
-                  // Blue screen #0000FF + strong despill (for mint sweater)
+                  // Pure Blue Screen #0000FF + strong despill (mint sweater)
                   maxOther = max(c.r, c.g);
                   keyVal = c.b - maxOther;
                   float alpha = 1.0 - smoothstep(0.06, 0.26, keyVal);
                   float spill = max(0.0, c.b - maxOther);
-                  c.b -= spill * 0.85;
+                  c.b -= spill * 0.88;
                   return vec4(c.rgb * alpha, alpha);
                 }
               }
 
               void main() {
-                vec4 colA = chromaSample(uTexA, vUv, uKeyModeA, uAlignA, uRectA);
+                vec4 colA = chromaSample(uTexA, vUv, uKeyModeA, uAlignA);
                 if (uMix <= 0.001) {
                   gl_FragColor = colA;
                 } else {
-                  vec4 colB = chromaSample(uTexB, vUv, uKeyModeB, uAlignB, uRectB);
+                  vec4 colB = chromaSample(uTexB, vUv, uKeyModeB, uAlignB);
                   gl_FragColor = mix(colA, colB, uMix);
                 }
               }
@@ -2526,18 +1937,19 @@
             gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 16, 0);
             gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 16, 8);
 
-            this.slots.forEach((slot) => {
+            const makeTex = () => {
               const tex = gl.createTexture();
               gl.bindTexture(gl.TEXTURE_2D, tex);
               gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
               gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
               gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
               gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-              slot.tex = tex;
-            });
+              return tex;
+            };
 
+            this.texA = makeTex();
+            this.texB = makeTex();
             this.gl = gl;
-            this.program = prog;
             this.uTexA = gl.getUniformLocation(prog, "uTexA");
             this.uTexB = gl.getUniformLocation(prog, "uTexB");
             this.uMix = gl.getUniformLocation(prog, "uMix");
@@ -2545,214 +1957,191 @@
             this.uKeyModeB = gl.getUniformLocation(prog, "uKeyModeB");
             this.uAlignA = gl.getUniformLocation(prog, "uAlignA");
             this.uAlignB = gl.getUniformLocation(prog, "uAlignB");
-            this.uRectA = gl.getUniformLocation(prog, "uRectA");
-            this.uRectB = gl.getUniformLocation(prog, "uRectB");
           } catch (e) {
             this.gl = null;
           }
         }
 
-        play(outfitId, action, playbackRate = 1.0) {
-          const outfit = OUTFITS[outfitId] || OUTFITS.pet;
-          const mappedAction = (action === "hug") ? "nuzzle" : action;
-          const clipKey = `${outfit.prefix}-${mappedAction}`;
-
-          if (this.placeholderImg.getAttribute("src") !== outfit.refImg) {
-            this.placeholderImg.src = outfit.refImg;
+        _getOrCreateVideo(clipKey) {
+          let v = this.videoPool.get(clipKey);
+          if (!v) {
+            v = document.createElement("video");
+            v.muted = true;
+            v.loop = true;
+            v.playsInline = true;
+            v.setAttribute("playsinline", "");
+            v.crossOrigin = "anonymous";
+            v.preload = "auto";
+            v.src = `./assets/${clipKey}.mp4`;
+            v.load();
+            this.videoPool.set(clipKey, v);
           }
+          return v;
+        }
+
+        preloadCore() {
+          // Immediately warm pajama-sleep + all 4 outfits' idle & wave for instant wardrobe & sleep switching!
+          this._getOrCreateVideo("pajama-sleep");
+          Object.values(OUTFITS).forEach(o => {
+            const img = new Image();
+            img.src = o.refImg;
+            this._getOrCreateVideo(`${o.prefix}-idle`);
+            this._getOrCreateVideo(`${o.prefix}-wave`);
+          });
+        }
+
+        preloadOutfit(outfitId) {
+          const outfit = OUTFITS[outfitId];
+          if (!outfit || this.preloadedOutfits.has(outfitId)) return;
+          this.preloadedOutfits.add(outfitId);
+          // Stagger lightly so current active clip gets priority bandwidth
+          ALL_STANDING_ACTIONS.forEach((act, idx) => {
+            setTimeout(() => {
+              this._getOrCreateVideo(`${outfit.prefix}-${act}`);
+            }, idx * 70);
+          });
+        }
+
+        cancelPending() {
+          this.reqId++;
+          if (this.fadeTimer) { clearTimeout(this.fadeTimer); this.fadeTimer = null; }
+        }
+
+        /**
+         * Single authoritative playback switcher.
+         * Cancels any older in-flight load via generation token (reqId).
+         * Invokes onReady() ONLY when the new clip's pixels are actually ready to draw!
+         */
+        play(outfitId, action, { playbackRate = 1.0, instant = false, onReady = null } = {}) {
+          const myReq = ++this.reqId;
+          if (this.fadeTimer) { clearTimeout(this.fadeTimer); this.fadeTimer = null; }
+
+          // Sleep ALWAYS uses pajama-sleep.mp4 (verified 48-frame 24fps closed-eye bed animation)
+          const effectiveOutfitId = (action === "sleep") ? "pajama" : (OUTFITS[outfitId] ? outfitId : "pet");
+          const outfit = OUTFITS[effectiveOutfitId];
+          const mappedAction = (action === "hug") ? "nuzzle" : action;
+          const clipKey = (action === "sleep") ? "pajama-sleep" : `${outfit.prefix}-${mappedAction}`;
 
           if (!this.gl) {
-            this._showPlaceholder(outfit, action);
+            this.canvas.style.display = "none";
+            this.fallbackImg.style.display = "block";
+            this.fallbackImg.src = outfit.refImg;
+            if (onReady) onReady();
             return;
           }
 
-          // 1. Prioritize real 360x640 MP4 video in assets/{prefix}-{action}.mp4
-          const knownMp4 = this.availabilityCache.get(clipKey);
-          if (knownMp4 !== false) {
-            const nextIdx = 1 - this.activeIdx;
-            const nextSlot = this.slots[nextIdx];
-            const curSlot = this.slots[this.activeIdx];
+          const v = this._getOrCreateVideo(clipKey);
+          const keyMode = (action === "sleep") ? 0 : outfit.keyMode;
+          const align = CLIP_ALIGN[clipKey] || CLIP_ALIGN.default;
 
-            if (curSlot.key === clipKey && curSlot.ready && curSlot.kind === "video" && this.activeMode === "video") {
-              curSlot.video.playbackRate = playbackRate;
+          const activate = () => {
+            if (myReq !== this.reqId) return; // STALE REQUEST CANCELLED!
+            try {
+              if (this.activeEntry && this.activeEntry.key !== clipKey) {
+                v.currentTime = 0;
+              }
+            } catch (e) {}
+            v.playbackRate = playbackRate;
+            v.play().catch(() => {});
+
+            if (this.activeEntry && this.activeEntry.key === clipKey) {
+              this.canvas.style.display = "block";
+              this.fallbackImg.style.display = "none";
+              if (onReady) onReady();
+              this._startLoop();
               return;
             }
 
-            nextSlot.kind = "video";
-            nextSlot.ready = false;
-            nextSlot.uploaded = false;
-            nextSlot.key = clipKey;
-            nextSlot.keyMode = outfit.keyMode;
-            nextSlot.align = CLIP_ALIGN[clipKey] || CLIP_ALIGN[outfit.prefix] || CLIP_ALIGN.default;
+            const oldEntry = this.activeEntry;
+            const newEntry = { key: clipKey, video: v, keyMode, align };
 
-            const v = nextSlot.video;
-            v.onloadeddata = null;
-            v.onerror = null;
-
-            v.onloadeddata = () => {
-              this.availabilityCache.set(clipKey, true);
-              nextSlot.ready = true;
-              v.playbackRate = playbackRate;
-              v.play().catch(() => {});
-              this.canvas.width = 360;
-              this.canvas.height = 640;
-              dom.dollViewport.classList.remove("mode-sheet");
-              this.fadeStartMs = performance.now();
-              this.activeMode = "video";
-              this.canvas.style.display = "block";
-              this.placeholderImg.style.display = "none";
-              dom.stageFrame.classList.remove("placeholder-sleep");
-              this._startLoop();
-              setTimeout(() => {
-                this.activeIdx = nextIdx;
-                if (curSlot.kind === "video" && curSlot !== nextSlot) curSlot.video.pause();
-              }, this.fadeDurationMs + 30);
-            };
-
-            v.onerror = () => {
-              this.availabilityCache.set(clipKey, false);
-              this._playSheetOrPlaceholder(clipKey, outfit, action, playbackRate);
-            };
-
-            v.src = `./assets/${clipKey}.mp4`;
-            v.load();
-            return;
-          }
-
-          // 2. Fallback to sprite sheet if available, else transparent standee
-          this._playSheetOrPlaceholder(clipKey, outfit, action, playbackRate);
-        }
-
-        _playSheetOrPlaceholder(clipKey, outfit, action, playbackRate) {
-          const sheetCfg = AVAILABLE_SHEETS[clipKey];
-          if (sheetCfg) {
-            const cached = this.sheetCache.get(clipKey);
-            if (cached) {
-              this._activateSheet(clipKey, cached.img, cached.cfg, playbackRate);
+            if (instant || !oldEntry || (oldEntry.key === "pajama-sleep") !== (clipKey === "pajama-sleep")) {
+              // Instant crisp cut when transitioning to/from bedroom sleep (never blends bed with standing!)
+              if (oldEntry && oldEntry.video !== v) oldEntry.video.pause();
+              this.prevEntry = null;
+              this.activeEntry = newEntry;
+              this.fadeStartMs = 0;
             } else {
-              const img = new Image();
-              img.crossOrigin = "anonymous";
-              img.onload = () => {
-                this.sheetCache.set(clipKey, { img, cfg: sheetCfg });
-                const curMapped = rt.currentAction === "hug" ? "nuzzle" : rt.currentAction;
-                if (`${(OUTFITS[rt.displayOutfit] || OUTFITS.pet).prefix}-${curMapped}` === clipKey) {
-                  this._activateSheet(clipKey, img, sheetCfg, playbackRate);
+              this.prevEntry = oldEntry;
+              this.activeEntry = newEntry;
+              this.fadeStartMs = performance.now();
+              this.fadeTimer = setTimeout(() => {
+                if (myReq !== this.reqId) return;
+                if (this.prevEntry && this.prevEntry.video !== v) {
+                  this.prevEntry.video.pause();
                 }
-              };
-              img.onerror = () => this._showPlaceholder(outfit, action);
-              img.src = sheetCfg.src;
+                this.prevEntry = null;
+                this.fadeStartMs = 0;
+              }, this.fadeDurationMs + 20);
             }
-            return;
-          }
-          this._showPlaceholder(outfit, action);
-        }
 
-        _activateSheet(clipKey, img, cfg, playbackRate) {
-          const curSlot = this.slots[this.activeIdx];
-          if (curSlot.key === clipKey && curSlot.ready && curSlot.kind === "sheet" && this.activeMode === "sheet") {
-            curSlot.playbackRate = playbackRate;
-            return;
-          }
-          const nextIdx = 1 - this.activeIdx;
-          const nextSlot = this.slots[nextIdx];
-          nextSlot.kind = "sheet";
-          nextSlot.sheetImg = img;
-          nextSlot.sheetCfg = cfg;
-          nextSlot.sheetStartMs = performance.now();
-          nextSlot.playbackRate = playbackRate;
-          nextSlot.key = clipKey;
-          nextSlot.keyMode = cfg.keyMode;
-          nextSlot.align = CLIP_ALIGN[clipKey] || CLIP_ALIGN.default;
-          nextSlot.ready = true;
-          nextSlot.uploaded = false;
+            this.canvas.style.display = "block";
+            this.fallbackImg.style.display = "none";
+            if (onReady) onReady();
+            this._startLoop();
+          };
 
-          this.canvas.width = 420;
-          this.canvas.height = 420;
-          dom.dollViewport.classList.add("mode-sheet");
-          this.fadeStartMs = performance.now();
-          this.activeMode = "sheet";
-          this.canvas.style.display = "block";
-          this.placeholderImg.style.display = "none";
-          dom.stageFrame.classList.remove("placeholder-sleep");
-          this._startLoop();
-          setTimeout(() => {
-            this.activeIdx = nextIdx;
-            if (curSlot.kind === "video" && curSlot !== nextSlot) curSlot.video.pause();
-          }, this.fadeDurationMs + 25);
-        }
-
-        _showPlaceholder(outfit, action) {
-          this.activeMode = "none";
-          this.canvas.style.display = "none";
-          this.placeholderImg.style.display = "block";
-          this.placeholderImg.src = outfit.refImg;
-          if (action === "sleep" && rt.inBedroom) {
-            dom.stageFrame.classList.add("placeholder-sleep");
+          if (v.readyState >= 2) {
+            activate();
           } else {
-            dom.stageFrame.classList.remove("placeholder-sleep");
+            const onCanPlay = () => {
+              v.removeEventListener("loadeddata", onCanPlay);
+              v.removeEventListener("canplay", onCanPlay);
+              activate();
+            };
+            const onErr = () => {
+              v.removeEventListener("loadeddata", onCanPlay);
+              v.removeEventListener("canplay", onCanPlay);
+              if (myReq !== this.reqId) return;
+              // Fallback to outfit's idle video if a clip fails
+              if (mappedAction !== "idle" && action !== "sleep") {
+                this.play(effectiveOutfitId, "idle", { playbackRate, instant: true, onReady });
+              }
+            };
+            v.addEventListener("loadeddata", onCanPlay, { once: true });
+            v.addEventListener("canplay", onCanPlay, { once: true });
+            v.addEventListener("error", onErr, { once: true });
           }
-        }
-
-        _getSlotRect(slot, now) {
-          if (slot.kind !== "sheet" || !slot.sheetCfg) return [0, 0, 1, 1];
-          const { cols, rows, fps } = slot.sheetCfg;
-          const total = cols * rows;
-          const elapsedSec = (now - slot.sheetStartMs) / 1000;
-          const idx = Math.floor(elapsedSec * fps * (slot.playbackRate || 1)) % total;
-          const c = idx % cols;
-          const r = Math.floor(idx / cols);
-          return [c / cols, r / rows, 1 / cols, 1 / rows];
         }
 
         _startLoop() {
           if (this.rafId) return;
           const render = (now) => {
-            if (this.activeMode === "none" || !this.gl) {
+            if (!this.gl || !this.activeEntry) {
               this.rafId = null;
               return;
             }
             const gl = this.gl;
-            const slotA = this.slots[this.activeIdx];
-            const slotB = this.slots[1 - this.activeIdx];
+            const cur = this.activeEntry;
+            const prev = this.prevEntry;
 
             let mixVal = 0;
-            if (slotB.ready && this.fadeStartMs > 0 && slotA.ready) {
-              mixVal = clamp((now - this.fadeStartMs) / this.fadeDurationMs, 0, 1);
-            } else if (!slotA.ready && slotB.ready) {
-              mixVal = 1.0;
+            if (prev && this.fadeStartMs > 0) {
+              mixVal = 1.0 - clamp((now - this.fadeStartMs) / this.fadeDurationMs, 0, 1);
             }
 
             gl.viewport(0, 0, this.canvas.width, this.canvas.height);
             gl.clearColor(0, 0, 0, 0);
             gl.clear(gl.COLOR_BUFFER_BIT);
 
-            const bindSlot = (slot, unit) => {
-              if (!slot.ready) return;
-              gl.activeTexture(unit);
-              gl.bindTexture(gl.TEXTURE_2D, slot.tex);
-              if (slot.kind === "video" && slot.video.readyState >= 2) {
-                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, slot.video);
-              } else if (slot.kind === "sheet" && slot.sheetImg && !slot.uploaded) {
-                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, slot.sheetImg);
-                slot.uploaded = true;
-              }
-            };
-
-            bindSlot(slotA, gl.TEXTURE0);
-            bindSlot(slotB, gl.TEXTURE1);
-
-            const rA = this._getSlotRect(slotA, now);
-            const rB = this._getSlotRect(slotB, now);
+            if (cur.video.readyState >= 2) {
+              gl.activeTexture(gl.TEXTURE0);
+              gl.bindTexture(gl.TEXTURE_2D, this.texA);
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cur.video);
+            }
+            if (prev && mixVal > 0.001 && prev.video.readyState >= 2) {
+              gl.activeTexture(gl.TEXTURE1);
+              gl.bindTexture(gl.TEXTURE_2D, this.texB);
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, prev.video);
+            }
 
             gl.uniform1i(this.uTexA, 0);
             gl.uniform1i(this.uTexB, 1);
-            gl.uniform1f(this.uMix, mixVal);
-            gl.uniform1f(this.uKeyModeA, slotA.keyMode);
-            gl.uniform1f(this.uKeyModeB, slotB.keyMode);
-            gl.uniform3f(this.uAlignA, slotA.align.x, slotA.align.y, slotA.align.scale);
-            gl.uniform3f(this.uAlignB, slotB.align.x, slotB.align.y, slotB.align.scale);
-            gl.uniform4f(this.uRectA, rA[0], rA[1], rA[2], rA[3]);
-            gl.uniform4f(this.uRectB, rB[0], rB[1], rB[2], rB[3]);
+            gl.uniform1f(this.uMix, prev ? mixVal : 0);
+            gl.uniform1f(this.uKeyModeA, cur.keyMode);
+            gl.uniform1f(this.uKeyModeB, prev ? prev.keyMode : cur.keyMode);
+            gl.uniform3f(this.uAlignA, cur.align.x, cur.align.y, cur.align.scale);
+            gl.uniform3f(this.uAlignB, prev ? prev.align.x : cur.align.x, prev ? prev.align.y : cur.align.y, prev ? prev.align.scale : cur.align.scale);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
             this.rafId = requestAnimationFrame(render);
@@ -2762,7 +2151,7 @@
       }
 
       /* ============================================================
-         7. BEHIND-DOLL FIREWORKS ENGINE (New Year Celebration)
+         7. BEHIND-DOLL FIREWORKS ENGINE
          ============================================================ */
       class FireworksCanvas {
         constructor(canvas) {
@@ -2773,19 +2162,15 @@
           this.raf = null;
           this.spawnTimer = null;
         }
-
         start() {
           if (this.active) return;
           this.active = true;
           this._resize();
           const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           this._burst();
-          if (!reduced) {
-            this.spawnTimer = setInterval(() => this._burst(), 750);
-          }
+          if (!reduced) this.spawnTimer = setInterval(() => this._burst(), 750);
           this._loop();
         }
-
         stop() {
           this.active = false;
           if (this.spawnTimer) { clearInterval(this.spawnTimer); this.spawnTimer = null; }
@@ -2793,55 +2178,33 @@
           this.particles = [];
           this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         }
-
         _resize() {
           const rect = this.canvas.getBoundingClientRect();
           this.canvas.width = Math.max(300, Math.round(rect.width));
           this.canvas.height = Math.max(240, Math.round(rect.height));
         }
-
         _burst() {
-          const w = this.canvas.width;
-          const h = this.canvas.height;
-          // Place fireworks toward left/right/upper sky behind her (never over center face)
+          const w = this.canvas.width, h = this.canvas.height;
           const side = Math.random() < 0.5 ? (0.14 + Math.random() * 0.18) : (0.68 + Math.random() * 0.18);
-          const cx = w * side;
-          const cy = h * (0.15 + Math.random() * 0.25);
+          const cx = w * side, cy = h * (0.15 + Math.random() * 0.25);
           const colors = ["#ffe47a", "#ff88b8", "#ffd08a", "#9cebd8", "#ffffff"];
           const color = colors[Math.floor(Math.random() * colors.length)];
           for (let i = 0; i < 22; i++) {
             const ang = (Math.PI * 2 * i) / 22 + Math.random() * 0.2;
             const spd = 1.4 + Math.random() * 2.4;
-            this.particles.push({
-              x: cx, y: cy,
-              vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd,
-              alpha: 1,
-              size: 2 + Math.random() * 2.2,
-              color
-            });
+            this.particles.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, alpha: 1, size: 2 + Math.random() * 2.2, color });
           }
         }
-
         _loop() {
           if (!this.active) return;
           const ctx = this.ctx;
           ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
           for (let i = this.particles.length - 1; i >= 0; i--) {
             const p = this.particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.035;
-            p.alpha -= 0.018;
-            if (p.alpha <= 0) {
-              this.particles.splice(i, 1);
-              continue;
-            }
-            ctx.globalAlpha = p.alpha;
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fill();
+            p.x += p.vx; p.y += p.vy; p.vy += 0.035; p.alpha -= 0.018;
+            if (p.alpha <= 0) { this.particles.splice(i, 1); continue; }
+            ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
           }
           ctx.globalAlpha = 1;
           this.raf = requestAnimationFrame(() => this._loop());
@@ -2859,9 +2222,10 @@
         floatLayer: document.getElementById("floatLayer"),
         dollViewport: document.getElementById("dollViewport"),
         dollCanvas: document.getElementById("dollCanvas"),
-        dollPlaceholder: document.getElementById("dollPlaceholder"),
+        dollFallback: document.getElementById("dollFallback"),
         headAccessories: document.getElementById("headAccessories"),
         dollHotspots: document.getElementById("dollHotspots"),
+        rpsStageGesture: document.getElementById("rpsStageGesture"),
         soundToggleBtn: document.getElementById("soundToggleBtn"),
         timePhaseBadge: document.getElementById("timePhaseBadge"),
         nyeCountdown: document.getElementById("nyeCountdown"),
@@ -2908,21 +2272,31 @@
         resetCancelBtn: document.getElementById("resetCancelBtn")
       };
 
-      const player = new ChromakeyPlayer(dom.dollCanvas, dom.dollPlaceholder);
+      const player = new ChromakeyPlayer(dom.dollCanvas, dom.dollFallback);
       const fireworks = new FireworksCanvas(dom.fireworksCanvas);
 
       /* ============================================================
-         9. STAGE ACTIONS, EFFECTS & INTIMACY
+         9. SYNCHRONIZED STAGE CONTROLLER
          ============================================================ */
       function touchActivity() {
         rt.lastActivityMs = Date.now();
-        if (rt.idleStage > 0) {
-          rt.idleStage = 0;
-        }
+        if (rt.idleStage > 0) rt.idleStage = 0;
       }
 
       function setSpeech(text) {
         dom.speechText.textContent = formatName(text);
+      }
+
+      function hideRpsGesture() {
+        if (rt.rpsGestureTimer) { clearTimeout(rt.rpsGestureTimer); rt.rpsGestureTimer = null; }
+        dom.rpsStageGesture.classList.remove("visible");
+      }
+
+      function showRpsGesture(icon, label) {
+        if (rt.rpsGestureTimer) clearTimeout(rt.rpsGestureTimer);
+        dom.rpsStageGesture.textContent = `${icon} ${label}`;
+        dom.rpsStageGesture.classList.add("visible");
+        rt.rpsGestureTimer = setTimeout(() => dom.rpsStageGesture.classList.remove("visible"), 2600);
       }
 
       function spawnFloat(symbol, count = 3) {
@@ -2935,44 +2309,67 @@
           el.style.bottom = `${18 + Math.random() * 24}%`;
           el.style.animationDelay = `${i * 0.12}s`;
           dom.floatLayer.appendChild(el);
-          setTimeout(() => el.remove(), 3400);
+          setTimeout(() => el.remove(), 3200);
         }
       }
 
-      function playAction(action, durationMs = 0) {
-        if (rt.actionTimer) {
-          clearTimeout(rt.actionTimer);
-          rt.actionTimer = null;
-        }
-        rt.currentAction = action;
-        const rate = rt.isDrowsy ? 0.72 : 1.0;
-        player.play(rt.displayOutfit, action, rate);
-
-        const outfitName = OUTFITS[rt.displayOutfit]?.name || "";
-        const actLabel = ACTION_LABELS[action] || action;
+      function updateClipBadge(outfitId, label) {
+        const outfitName = OUTFITS[outfitId]?.name || "";
         const drowsyPrefix = (rt.isDrowsy && !rt.inBedroom) ? "睡眼惺忪・" : "";
-        dom.clipBadge.textContent = `${outfitName}｜${drowsyPrefix}${actLabel}`;
+        dom.clipBadge.textContent = `${outfitName}｜${drowsyPrefix}${label}`;
+      }
 
-        if (durationMs > 0) {
-          rt.actionTimer = setTimeout(() => {
-            if (rt.isDancing && rt.currentDanceId) {
-              playAction(rt.currentDanceId);
-            } else if (rt.inBedroom) {
-              playAction("sleep");
-            } else {
-              playAction("idle");
+      /**
+       * Unified synchronized action player.
+       * Visual frame, clip badge, speech, and sparkles all sync together when the video is ready!
+       */
+      function playAction(action, durationMs = 0, opts = {}) {
+        if (rt.actionTimer) { clearTimeout(rt.actionTimer); rt.actionTimer = null; }
+        if (!opts.keepRpsGesture) hideRpsGesture();
+
+        const targetOutfit = (action === "sleep") ? "pajama" : rt.displayOutfit;
+        const label = opts.badgeLabel || ACTION_LABELS[action] || action;
+        const rate = (rt.isDrowsy && action !== "sleep") ? 0.72 : 1.0;
+
+        rt.currentAction = action;
+        rt.currentBadgeLabel = label;
+
+        player.play(targetOutfit, action, {
+          playbackRate: rate,
+          instant: Boolean(opts.instant),
+          onReady: () => {
+            updateClipBadge(targetOutfit, label);
+            if (opts.speech) setSpeech(opts.speech);
+            if (opts.fx) spawnFloat(opts.fx, opts.fxCount || 3);
+            if (opts.onVisualReady) opts.onVisualReady();
+
+            if (durationMs > 0) {
+              if (rt.actionTimer) clearTimeout(rt.actionTimer);
+              rt.actionTimer = setTimeout(() => {
+                if (rt.isDancing && rt.currentDanceId) {
+                  playAction(rt.currentDanceId);
+                } else if (rt.inBedroom) {
+                  playAction("sleep", 0, { instant: true });
+                } else {
+                  playAction("idle");
+                }
+              }, durationMs);
             }
-          }, durationMs);
-        }
+          }
+        });
+      }
+
+      let milestoneToastTimer = null;
+      function showMilestoneToast(text) {
+        dom.milestoneToast.textContent = text;
+        dom.milestoneToast.classList.add("visible");
+        if (milestoneToastTimer) clearTimeout(milestoneToastTimer);
+        milestoneToastTimer = setTimeout(() => dom.milestoneToast.classList.remove("visible"), 5200);
       }
 
       function addIntimacy(actionKey, baseGain = 3) {
-        if (rt.lastActionKey === actionKey) {
-          rt.repeatCount++;
-        } else {
-          rt.lastActionKey = actionKey;
-          rt.repeatCount = 1;
-        }
+        if (rt.lastActionKey === actionKey) rt.repeatCount++;
+        else { rt.lastActionKey = actionKey; rt.repeatCount = 1; }
         let mult = 1.0;
         if (rt.repeatCount === 2) mult = 0.6;
         else if (rt.repeatCount >= 3) mult = 0.25;
@@ -2981,12 +2378,11 @@
         const prev = state.intimacy;
         state.intimacy = clamp(state.intimacy + gain, 0, 100);
 
-        // Check intimacy milestones 20 / 40 / 60 / 85 (non-blocking toast so it never overwrites current action speech)
         for (const m of MILESTONES) {
           if (prev < m.at && state.intimacy >= m.at && !state.unlockedRewards.includes(m.id)) {
             state.unlockedRewards.push(m.id);
             synth.playChime("milestone");
-            spawnFloat([m.icon, "✨", "💗"], 6);
+            spawnFloat([m.icon, "✨", "💗"], 5);
             showMilestoneToast(`${m.icon} 解鎖「${m.name}」！${m.line}`);
           }
         }
@@ -2994,17 +2390,6 @@
         renderStatus();
         renderFoodGrid();
         renderMilestones();
-      }
-
-      let milestoneToastTimer = null;
-      function showMilestoneToast(text) {
-        if (!dom.milestoneToast) return;
-        dom.milestoneToast.textContent = text;
-        dom.milestoneToast.classList.add("visible");
-        if (milestoneToastTimer) clearTimeout(milestoneToastTimer);
-        milestoneToastTimer = setTimeout(() => {
-          dom.milestoneToast.classList.remove("visible");
-        }, 5200);
       }
 
       function adjustStats({ fullness = 0, mood = 0, energy = 0 }) {
@@ -3020,27 +2405,36 @@
         rt.inBedroom = false;
         rt.isDrowsy = true;
         rt.displayOutfit = "pajama";
-        dom.stageFrame.classList.remove("in-bedroom", "placeholder-sleep");
+        dom.stageFrame.classList.remove("in-bedroom");
         dom.backSleepBtn.classList.add("visible");
-        playAction("stretch", 1200);
+        renderOutfitGrid();
+        renderStatus();
+        player.preloadOutfit("pajama");
         return true;
       }
 
       function goBackToBedroom(manual = false) {
-        stopDance(true);
+        // Cancel ALL dances, timers, and pending video loads IMMEDIATELY!
+        stopDance(true, { skipIdle: true });
+        hideRpsGesture();
+        if (rt.actionTimer) { clearTimeout(rt.actionTimer); rt.actionTimer = null; }
+        player.cancelPending();
+
         rt.inBedroom = true;
         rt.isDrowsy = true;
         rt.displayOutfit = "pajama";
         dom.stageFrame.classList.add("in-bedroom");
         dom.backSleepBtn.classList.remove("visible");
-        playAction("sleep");
-        if (manual) {
-          setSpeech(pickLine("backSleep", [
-            "嗯…那我先蓋好被子回去睡囉，晚安。",
-            "好呀，我回床上窩著了，有事再叫我喔…晚安。",
-            "揉揉眼睛…那我繼續睡一下下，你也早點休息喔。"
-          ]));
-        }
+        renderOutfitGrid();
+        renderStatus();
+
+        const speech = manual ? pickLine("backSleep", [
+          "嗯…那我先蓋好被子回去睡囉，晚安。",
+          "好呀，我回床上窩著了，有事再叫我喔…晚安。",
+          "揉揉眼睛…那我繼續睡一下下，你也早點休息喔。"
+        ]) : null;
+
+        playAction("sleep", 0, { instant: true, badgeLabel: "躺床睡覺中", speech });
       }
 
       function checkCountdownGuard() {
@@ -3058,76 +2452,74 @@
         touchActivity();
         if (checkCountdownGuard()) return;
         const woke = wakeUpToLivingRoomIfSleeping();
-        if (rt.isDancing) stopDance(true);
+        if (rt.isDancing) stopDance(true, { skipIdle: true });
 
         const drowsyNote = woke ? "唔…揉揉眼睛，你找我呀？" : "";
         synth.playChime("cute");
 
-        if (part === "head") {
-          playAction("nuzzle", 4800);
-          spawnFloat(["💗", "✨"], 4);
-          adjustStats({ mood: 4 });
-          addIntimacy("head", 3);
-          setSpeech(drowsyNote + pickLine("head", [
-            "唔嗯…你的手暖暖的，再多摸一下嘛。",
-            "被你摸頭就好安心，忍不住想蹭蹭你。",
-            "嘿嘿…頭髮要被摸亂了啦，不過我很喜歡。"
-          ]));
-        } else if (part === "hug") {
-          playAction("hug", 4800);
-          spawnFloat(["🤍", "💗", "✨"], 5);
-          adjustStats({ mood: 6, energy: 2 });
-          addIntimacy("hug", 4);
-          setSpeech(drowsyNote + pickLine("hug", [
-            "抱緊緊～不管今天發生什麼事，我都在這裡陪你。",
-            "暖呼呼的擁抱最棒了，多靠一下也沒關係喔。",
-            "嗯～被你抱著感覺整個人都充飽電了。"
-          ]));
-        } else if (part === "ears") {
-          playAction("laugh", 4800);
-          spawnFloat(["🐻", "✨"], 3);
-          adjustStats({ mood: 3 });
-          addIntimacy("ears", 2);
-          setSpeech(drowsyNote + pickLine("ears", [
-            "呀！熊耳朵毛茸茸的，被你捏到好癢喔～",
-            "這對熊耳髮箍是不是很軟？輕輕捏可以喔。",
-            "嘿嘿，你每次都喜歡戳我的熊耳朵耶。"
-          ]));
-        } else if (part === "cheek") {
-          playAction("nuzzle", 2500);
-          spawnFloat(["🌸", "💗"], 3);
-          adjustStats({ mood: 4 });
-          addIntimacy("cheek", 2);
-          setSpeech(drowsyNote + pickLine("cheek", [
-            "欸～不要一直戳臉頰啦，臉會紅起來的。",
-            "軟軟的對吧？可是再捏下去我會害羞喔。",
-            "唔…你這樣戳我，我也要偷偷笑出來了。"
-          ]));
-        } else if (part === "cherry") {
-          playAction("laugh", 4800);
-          spawnFloat(["🍒", "✨"], 3);
-          adjustStats({ mood: 4 });
-          addIntimacy("cherry", 3);
-          setSpeech(drowsyNote + pickLine("cherry", [
-            "哇！小心不要把頭頂的櫻桃和鮮奶油碰歪啦～",
-            "這顆櫻桃是我最得意的裝飾喔，不可以偷偷吃掉！",
-            "點頭頂的櫻桃會帶來好運喔，今天也要順順利利。"
-          ]));
-        } else {
-          playAction("wave", 4800);
-          spawnFloat(["👋", "✨"], 3);
-          adjustStats({ mood: 3 });
-          addIntimacy("wave", 2);
-          setSpeech(drowsyNote + pickLine("wave", [
-            "嗨嗨～我在這裡喔！今天過得還好嗎？",
-            "揮揮長袖子～隨時想找我都沒問題喔。",
-            "看到你跟我打招呼，心情馬上亮起來了！"
-          ]));
-        }
+        const cfg = {
+          head: {
+            clip: "nuzzle", label: "摸摸頭", fx: ["💗", "✨"], mood: 4, intimacy: 3,
+            lines: [
+              "唔嗯…你的手暖暖的，再多摸一下嘛。",
+              "被你摸頭就好安心，忍不住想蹭蹭你。",
+              "嘿嘿…頭髮要被摸亂了啦，不過我很喜歡。"
+            ]
+          },
+          hug: {
+            clip: "hug", label: "暖暖抱抱", fx: ["🤍", "💗", "✨"], mood: 6, energy: 2, intimacy: 4,
+            lines: [
+              "抱緊緊～不管今天發生什麼事，我都在這裡陪你。",
+              "暖呼呼的擁抱最棒了，多靠一下也沒關係喔。",
+              "嗯～被你抱著感覺整個人都充飽電了。"
+            ]
+          },
+          ears: {
+            clip: "laugh", label: "碰熊耳朵", fx: ["✨", "💗"], mood: 3, intimacy: 2,
+            lines: [
+              "呀！熊耳朵毛茸茸的，被你捏到好癢喔～",
+              "這對熊耳髮箍是不是很軟？輕輕捏可以喔。",
+              "嘿嘿，你每次都喜歡戳我的熊耳朵耶。"
+            ]
+          },
+          cheek: {
+            clip: "nuzzle", label: "戳戳臉頰", fx: ["🌸", "💗"], mood: 4, intimacy: 2,
+            lines: [
+              "欸～不要一直戳臉頰啦，臉會紅起來的。",
+              "軟軟的對吧？可是再捏下去我會害羞喔。",
+              "唔…你這樣戳我，我也要偷偷笑出來了。"
+            ]
+          },
+          cherry: {
+            clip: "laugh", label: "點頭頂櫻桃", fx: ["✨", "💗"], mood: 4, intimacy: 3,
+            lines: [
+              "哇！小心不要把頭頂的櫻桃和鮮奶油碰歪啦～",
+              "這顆櫻桃是我最得意的裝飾喔，不可以偷偷吃掉！",
+              "點頭頂的櫻桃會帶來好運喔，今天也要順順利利。"
+            ]
+          },
+          wave: {
+            clip: "wave", label: "揮手打招呼", fx: ["✨"], mood: 3, intimacy: 2,
+            lines: [
+              "嗨嗨～我在這裡喔！今天過得還好嗎？",
+              "揮揮長袖子～隨時想找我都沒問題喔。",
+              "看到你跟我打招呼，心情馬上亮起來了！"
+            ]
+          }
+        }[part] || { clip: "wave", label: "揮手打招呼", fx: ["✨"], mood: 3, intimacy: 2, lines: ["嗨嗨～我在這裡喔！"] };
+
+        adjustStats({ mood: cfg.mood || 0, energy: cfg.energy || 0 });
+        addIntimacy(part, cfg.intimacy || 2);
+        playAction(cfg.clip, 5000, {
+          badgeLabel: cfg.label,
+          speech: drowsyNote + pickLine(part, cfg.lines),
+          fx: cfg.fx,
+          fxCount: 3
+        });
       }
 
       /* ============================================================
-         11. FEEDING SYSTEM
+         11. FEEDING SYSTEM (No premature food icons!)
          ============================================================ */
       function maybeGenerateWish() {
         const unlocked = FOODS.filter(f => state.intimacy >= f.unlockAt);
@@ -3139,10 +2531,7 @@
       }
 
       function renderWishChip() {
-        if (!rt.currentWish) {
-          dom.wishChip.classList.remove("active");
-          return;
-        }
+        if (!rt.currentWish) { dom.wishChip.classList.remove("active"); return; }
         const food = FOODS.find(f => f.id === rt.currentWish);
         if (!food) return;
         dom.wishChip.textContent = `💭 想吃${food.name}`;
@@ -3162,16 +2551,15 @@
         }
 
         const woke = wakeUpToLivingRoomIfSleeping();
-        if (rt.isDancing) stopDance(true);
+        if (rt.isDancing) stopDance(true, { skipIdle: true });
 
         const isTooFull = state.fullness >= 90;
         if (isTooFull && !food.isDrink) {
-          playAction("wave", 2200);
           const msg = pickLine("tooFull", [
             `我現在肚子圓滾滾的好飽喔，${food.name}先留著等一下吃好嗎？喝點草莓牛奶或熱可可倒是可以喔。`,
             `真的吃不下${food.name}了啦～不過如果你端草莓牛奶或熱可可給我，我可以小口喝一點點。`
           ]);
-          setSpeech(msg);
+          playAction("wave", 3600, { badgeLabel: "吃不下囉", speech: msg });
           return { ok: false, reason: "full", msg };
         }
 
@@ -3195,16 +2583,21 @@
 
         adjustStats({ fullness: fullGain, mood: moodGain, energy: food.energy });
         addIntimacy(`feed-${food.id}`, intimacyGain);
-
         synth.playChime("cute");
-        playAction(food.id, 5000);
-        spawnFloat([food.icon, food.favorite ? "💗" : "✨"], 4);
 
         const prefix = woke ? "唔…半夜還有點心吃呀，謝謝你。" : "";
         const sipNote = (isTooFull && food.isDrink) ? "雖然已經很飽了，但這杯我可以小口慢慢喝～" : "";
         const baseLine = pickLine(`food-${food.id}`, food.lines);
         const finalMsg = `${prefix}${sipNote}${baseLine}${wishBonus ? " " + wishBonus : ""}`;
-        setSpeech(finalMsg);
+
+        // Visual, badge, speech, and subtle hearts sync together when the eating video renders!
+        playAction(food.id, 5000, {
+          badgeLabel: ACTION_LABELS[food.id],
+          speech: finalMsg,
+          fx: food.favorite ? ["💗", "✨"] : ["✨"],
+          fxCount: 3
+        });
+
         renderFoodGrid();
         saveState();
         return { ok: true, msg: finalMsg };
@@ -3219,17 +2612,13 @@
 
         const song = DANCES.find(d => d.id === songId) || DANCES[0];
         if (!options.force && state.energy < 15) {
-          playAction("stretch", 2400);
           const msg = "我現在有點累了、腳步快抬不起來了…餵我吃點點心或喝杯熱可可恢復體力，我再跳給你看喔。";
-          setSpeech(msg);
+          playAction("stretch", 4000, { badgeLabel: "有點累了", speech: msg });
           return { ok: false, reason: "tired", msg };
         }
 
         const woke = !options.force && wakeUpToLivingRoomIfSleeping();
-
-        if (!options.dontSaveSong) {
-          state.selectedSong = song.id;
-        }
+        if (!options.dontSaveSong) state.selectedSong = song.id;
         if (!options.force) {
           adjustStats({ energy: -14, mood: 8, fullness: -4 });
           addIntimacy(`dance-${song.id}`, 4);
@@ -3239,44 +2628,55 @@
         rt.currentDanceId = song.id;
         rt.justDancedAt = Date.now();
         dom.stopDanceBtn.style.display = "inline-flex";
-        dom.stageSpotlight.style.background = song.light;
-        dom.stageSpotlight.classList.add("active");
 
-        playAction(song.id);
-        synth.startSong(song.id, rt.isDrowsy && !options.force);
+        const prefix = woke ? "揉揉眼睛…雖然有點想睡，但你想看的話我就慢慢跳給你看喔。" : "";
+        const speech = options.silentSpeech ? null : (prefix + pickLine(`dance-${song.id}`, song.lines));
 
-        if (rt.particleTimer) clearInterval(rt.particleTimer);
-        rt.particleTimer = setInterval(() => {
-          if (rt.isDancing) spawnFloat(song.particles, 2);
-        }, 1200);
-        spawnFloat(song.particles, 4);
-
-        if (!options.silentSpeech) {
-          const prefix = woke ? "揉揉眼睛…雖然有點想睡，但你想看的話我就慢慢跳給你看喔。" : "";
-          setSpeech(prefix + pickLine(`dance-${song.id}`, song.lines));
-        }
+        // Sync video, spotlight, particles, badge, speech, and music together when dance frame is ready!
+        playAction(song.id, 0, {
+          badgeLabel: song.name,
+          speech,
+          onVisualReady: () => {
+            if (!rt.isDancing || rt.currentDanceId !== song.id) return;
+            dom.stageSpotlight.style.background = song.light;
+            dom.stageSpotlight.classList.add("active");
+            synth.startSong(song.id, rt.isDrowsy && !options.force);
+            if (rt.particleTimer) clearInterval(rt.particleTimer);
+            rt.particleTimer = setInterval(() => {
+              if (rt.isDancing && rt.currentDanceId === song.id) spawnFloat(song.particles, 2);
+            }, 1200);
+            spawnFloat(song.particles, 4);
+          }
+        });
 
         renderDanceGrid();
         saveState();
         return { ok: true, song };
       }
 
-      function stopDance(silent = false) {
-        if (!rt.isDancing) return;
+      function stopDance(silent = false, opts = {}) {
+        if (!rt.isDancing && !synth.playingId) return;
         rt.isDancing = false;
         rt.currentDanceId = null;
         synth.stop();
         if (rt.particleTimer) { clearInterval(rt.particleTimer); rt.particleTimer = null; }
         dom.stageSpotlight.classList.remove("active");
         dom.stopDanceBtn.style.display = "none";
-        if (!silent) {
-          playAction("wave", 2000);
-          setSpeech(pickLine("stopDance", [
-            "呼～跳得超開心的！謝謝你當我的觀眾。",
-            "稍微喘口氣～下次想聽哪一首再點給我就好喔。"
-          ]));
-        }
         renderDanceGrid();
+
+        if (!opts.skipIdle) {
+          if (!silent) {
+            playAction("wave", 3000, {
+              badgeLabel: "休息一下",
+              speech: pickLine("stopDance", [
+                "呼～跳得超開心的！謝謝你當我的觀眾。",
+                "稍微喘口氣～下次想聽哪一首再點給我就好喔。"
+              ])
+            });
+          } else if (!rt.inBedroom) {
+            playAction("idle", 0, { instant: true });
+          }
+        }
       }
 
       function triggerCheer(kind) {
@@ -3285,33 +2685,21 @@
         synth.playChime("cheer");
 
         const map = {
-          clap: {
-            fx: ["👏", "✨"],
-            lines: ["聽到你的掌聲了！跳起來更有勁了呢～", "謝謝拍手！我會更努力轉圈給你看喔！"]
-          },
-          heart: {
-            fx: ["💗", "💕", "❤️"],
-            lines: ["哇，收到滿滿的愛心了！我也回送你一個～", "愛心都飄過來了，心裡暖暖的！"]
-          },
-          encore: {
-            fx: ["🌟", "✨", "🎵"],
-            lines: ["安可收到！那我再多跳一段給你喔～", "喊安可讓我好開心，這首我最喜歡跳給你看了！"]
-          },
-          praise: {
-            fx: ["✨", "🌸", "💫"],
-            lines: ["被你這樣誇獎我會不好意思啦…不過超開心的！", "真的嗎？你一直稱讚我，我會越來越有自信喔！"]
-          }
+          clap:   { fx: ["👏", "✨"], lines: ["聽到你的掌聲了！跳起來更有勁了呢～", "謝謝拍手！我會更努力轉圈給你看喔！"] },
+          heart:  { fx: ["💗", "💕"], lines: ["哇，收到滿滿的愛心了！我也回送你一個～", "愛心都飄過來了，心裡暖暖的！"] },
+          encore: { fx: ["🌟", "🎵"], lines: ["安可收到！那我再多跳一段給你喔～", "喊安可讓我好開心，這首我最喜歡跳給你看了！"] },
+          praise: { fx: ["✨", "🌸"], lines: ["被你這樣誇獎我會不好意思啦…不過超開心的！", "真的嗎？你一直稱讚我，我會越來越有自信喔！"] }
         };
         const c = map[kind] || map.clap;
-        spawnFloat(c.fx, 5);
+        spawnFloat(c.fx, 4);
         adjustStats({ mood: 4 });
         addIntimacy(`cheer-${kind}`, 2);
-        // IMPORTANT: cheering must NOT interrupt the dance!
+        // Cheering NEVER interrupts the dance!
         setSpeech(pickLine(`cheer-${kind}`, c.lines));
       }
 
       /* ============================================================
-         13. ROCK-PAPER-SCISSORS (Best of 3)
+         13. ROCK-PAPER-SCISSORS (Instant synced gesture!)
          ============================================================ */
       const RPS_META = {
         rock:     { icon: "✊", name: "石頭", beats: "scissors" },
@@ -3325,13 +2713,16 @@
         if (rt.rpsMatch.locked) return;
 
         const woke = wakeUpToLivingRoomIfSleeping();
-        if (rt.isDancing) stopDance(true);
+        if (rt.isDancing) stopDance(true, { skipIdle: true });
 
         const moves = ["rock", "scissors", "paper"];
         const dollMove = moves[Math.floor(Math.random() * 3)];
+        const dMeta = RPS_META[dollMove];
 
+        // Show exact thrown gesture INSTANTLY on both arena & stage!
         dom.rpsPlayerHand.textContent = RPS_META[playerMove].icon;
-        dom.rpsDollHand.textContent = RPS_META[dollMove].icon;
+        dom.rpsDollHand.textContent = dMeta.icon;
+        showRpsGesture(dMeta.icon, dMeta.name);
         synth.playChime("cute");
 
         let roundResult = "tie";
@@ -3357,25 +2748,32 @@
 
           if (rt.rpsMatch.player >= 2) {
             state.rps.wins++;
-            playAction("wave", 2400);
             adjustStats({ mood: 4 });
             addIntimacy("rps", 3);
             dom.rpsRoundLabel.textContent = "你獲勝！";
-            setSpeech(prefix + pickLine("rpsPlayerWin", [
-              "哇～三戰兩勝是你贏了！你猜拳好厲害喔，下次我不會輸的。",
-              "居然被你看穿了！恭喜你獲勝，給你拍拍手～"
-            ]));
+            playAction("nuzzle", 2400, {
+              keepRpsGesture: true,
+              badgeLabel: `猜拳出${dMeta.name}・你贏了`,
+              speech: prefix + pickLine("rpsPlayerWin", [
+                `我出了${dMeta.name}…三戰兩勝是你贏了！你猜拳好厲害喔，下次我不會輸的。`,
+                `我出${dMeta.name}居然被你看穿了！恭喜你獲勝，給你拍拍手～`
+              ])
+            });
           } else {
             state.rps.losses++;
-            playAction("laugh", 2600);
-            spawnFloat(["🎉", "✨", "💗"], 5);
             adjustStats({ mood: 8 });
             addIntimacy("rps", 3);
             dom.rpsRoundLabel.textContent = `${state.name}獲勝！`;
-            setSpeech(prefix + pickLine("rpsDollWin", [
-              "耶～三戰兩勝我贏啦！今天手氣超好的～",
-              "嘿嘿，是我拿下勝利喔！等一下再來挑戰我吧。"
-            ]));
+            playAction("laugh", 2400, {
+              keepRpsGesture: true,
+              badgeLabel: `猜拳出${dMeta.name}・她贏了`,
+              fx: ["🎉", "✨", "💗"],
+              fxCount: 4,
+              speech: prefix + pickLine("rpsDollWin", [
+                `耶～我出${dMeta.name}拿下三戰兩勝！今天手氣超好的～`,
+                `嘿嘿，是我出${dMeta.name}贏了喔！等一下再來挑戰我吧。`
+              ])
+            });
           }
           saveState();
           renderRps();
@@ -3388,17 +2786,18 @@
             renderRps();
           }, 2200);
         } else {
-          if (roundResult === "tie") {
-            state.rps.ties++;
-            saveState();
-          }
+          if (roundResult === "tie") { state.rps.ties++; saveState(); }
           dom.rpsRoundLabel.textContent = "進行中（先拿 2 勝）";
-          playAction("wave", 1400);
-          setSpeech(prefix + (
-            roundResult === "win" ? `我出了${RPS_META[dollMove].name}，這回合算你贏～下一把我要扳回來！` :
-            roundResult === "lose" ? `我出了${RPS_META[dollMove].name}，我先拿一分囉！` :
-            `我們都出了${RPS_META[dollMove].name}耶，好有默契！再來一次～`
-          ));
+          const clip = (roundResult === "lose") ? "laugh" : (roundResult === "win" ? "nuzzle" : "idle");
+          playAction(clip, 1800, {
+            keepRpsGesture: true,
+            badgeLabel: `猜拳出${dMeta.name}`,
+            speech: prefix + (
+              roundResult === "win" ? `我出了${dMeta.name}，這回合算你贏～下一把我要扳回來！` :
+              roundResult === "lose" ? `我出了${dMeta.name}，我先拿一分囉！` :
+              `我們都出了${dMeta.name}耶，好有默契！再來一次～`
+            )
+          });
           renderRps();
         }
       }
@@ -3418,25 +2817,27 @@
 
         if (!options.force) {
           wakeUpToLivingRoomIfSleeping();
+          if (rt.isDancing) stopDance(true, { skipIdle: true });
         }
 
         state.outfit = outfitId;
         rt.displayOutfit = outfitId;
         saveState();
+        player.preloadOutfit(outfitId);
         renderOutfitGrid();
 
         if (!options.silent) {
           synth.playChime("cute");
-          spawnFloat(["✨", "💗"], 4);
-          if (rt.isDancing && rt.currentDanceId) {
-            playAction(rt.currentDanceId);
-          } else {
-            playAction("wave", 2600);
-          }
-          setSpeech(pickLine(`outfit-${outfitId}`, outfit.lines));
+          playAction("wave", 3600, {
+            instant: true,
+            badgeLabel: "換裝展示",
+            speech: pickLine(`outfit-${outfitId}`, outfit.lines),
+            fx: ["✨", "💗"],
+            fxCount: 3
+          });
           addIntimacy("wardrobe", 2);
         } else {
-          playAction(rt.currentAction);
+          playAction(rt.currentAction, 0, { instant: true });
         }
         return true;
       }
@@ -3446,7 +2847,10 @@
         if (!silent && checkCountdownGuard()) return false;
         if (!ROOMS[roomId]) return false;
 
-        if (!silent) wakeUpToLivingRoomIfSleeping();
+        if (!silent) {
+          wakeUpToLivingRoomIfSleeping();
+          if (rt.isDancing) stopDance(true);
+        }
         state.room = roomId;
         document.body.classList.remove("room-cream", "room-peach", "room-mint", "room-starry");
         document.body.classList.add(`room-${roomId}`);
@@ -3467,16 +2871,19 @@
         const clean = newName.trim().slice(0, 10);
         if (!clean) return;
         wakeUpToLivingRoomIfSleeping();
+        if (rt.isDancing) stopDance(true, { skipIdle: true });
         state.name = clean;
         saveState();
         renderNames();
-        playAction("laugh", 2200);
-        spawnFloat(["💗", "✨"], 4);
-        setSpeech(`從現在開始我就叫「${clean}」囉！這個名字我很喜歡，多叫幾次給我聽嘛。`);
+        playAction("laugh", 3200, {
+          badgeLabel: "開心改名",
+          fx: ["💗", "✨"],
+          speech: `從現在開始我就叫「${clean}」囉！這個名字我很喜歡，多叫幾次給我聽嘛。`
+        });
       }
 
       /* ============================================================
-         15. LOCAL SMART CHAT ENGINE (Memory + Context + Commands)
+         15. LOCAL SMART CHAT ENGINE
          ============================================================ */
       function appendChat(role, text) {
         const clean = formatName(text);
@@ -3513,7 +2920,6 @@
         const close = state.intimacy >= 50;
         const uName = mem.userName ? `${mem.userName}` : "你";
 
-        // 1. Forget memory command
         if (/忘記我剛剛說的|忘掉剛剛|忘記剛剛|忘掉我說的|清除記憶/.test(t)) {
           if (/全部|所有/.test(t)) {
             state.chatMemory = defaultState().chatMemory;
@@ -3530,7 +2936,6 @@
           return prefix + "好喔，剛剛那段我都忘得乾乾淨淨了。";
         }
 
-        // 2. Ask what she remembers
         if (/記得我|還記得|我叫什麼|我喜歡吃什麼|我最近在忙/.test(t)) {
           const facts = [];
           if (mem.userName) facts.push(`你叫${mem.userName}`);
@@ -3538,20 +2943,17 @@
           if (mem.dislikedFoods.length) facts.push(`不太喜歡${mem.dislikedFoods.join("、")}`);
           if (mem.examTopic) facts.push(`最近在準備${mem.examTopic}`);
           if (mem.busyReason) facts.push(`最近因為${mem.busyReason}有點忙`);
-          if (!facts.length) {
-            return prefix + "你還沒告訴我名字或喜歡吃什麼耶，現在跟我說的話我會好好記在心裡喔。";
-          }
-          playAction("wave", 2000);
+          if (!facts.length) return prefix + "你還沒告訴我名字或喜歡吃什麼耶，現在跟我說的話我會好好記在心裡喔。";
+          playAction("wave", 3000, { badgeLabel: "聊天中" });
           return prefix + `我當然記得呀！${facts.join("，")}，我有認真聽你說話的。`;
         }
 
-        // 3. Extract memory from user message
         const nameMatch = text.match(/(?:我叫|叫我|我的名字是)\s*([^\s，。！？,!?]{1,8})/);
         if (nameMatch && nameMatch[1]) {
           mem.userName = nameMatch[1];
           mem.lastSavedKey = "userName";
           saveState();
-          playAction("laugh", 2200);
+          playAction("laugh", 3000, { badgeLabel: "記住名字" });
           return prefix + `${mem.userName}～這個名字真好聽，我記下來囉！以後就這樣叫你。`;
         }
 
@@ -3564,44 +2966,27 @@
           return prefix + `原來${uName}不喜歡吃${item}呀，我記起來了，以後絕對不會亂推薦給你。`;
         }
 
-        // 4. REAL COMMAND EXECUTION
-        // 4a. Sleep command at night
         if (rt.isNight && /(回去睡覺|去睡覺|快去睡|睡覺吧)/.test(t)) {
           goBackToBedroom(true);
           return "好呀，那我乖乖回床上蓋好被子囉，晚安～";
         }
 
-        // 4b. Change outfit
-        if (/(換|穿).*(奶油|日常|白毛衣)/.test(t)) {
-          selectOutfit("pet");
-          return prefix + "好喔，已經換上奶油日常服了！軟綿綿的很舒服吧？";
-        }
-        if (/(換|穿).*(草莓|睡衣|粉)/.test(t)) {
-          selectOutfit("pajama");
-          return prefix + "換好草莓睡衣囉～你看袖子上的小熊也在跟你打招呼。";
-        }
-        if (/(換|穿).*(薄荷|綠)/.test(t)) {
-          selectOutfit("mint");
-          return prefix + "薄荷毛衣換好啦！這個顏色是不是很清爽？";
-        }
-        if (/(換|穿).*(櫻桃|慶典|洋裝|紅)/.test(t)) {
-          selectOutfit("festival");
-          return prefix + "換上櫻桃慶典洋裝了！轉一圈給你看～";
-        }
+        if (/(換|穿).*(奶油|日常|白毛衣)/.test(t)) { selectOutfit("pet"); return prefix + "好喔，已經換上奶油日常服了！軟綿綿的很舒服吧？"; }
+        if (/(換|穿).*(草莓|睡衣|粉)/.test(t))     { selectOutfit("pajama"); return prefix + "換好草莓睡衣囉～你看袖子上的小熊也在跟你打招呼。"; }
+        if (/(換|穿).*(薄荷|綠)/.test(t))         { selectOutfit("mint"); return prefix + "薄荷毛衣換好啦！這個顏色是不是很清爽？"; }
+        if (/(換|穿).*(櫻桃|慶典|洋裝|紅)/.test(t)){ selectOutfit("festival"); return prefix + "換上櫻桃慶典洋裝了！轉一圈給你看～"; }
 
-        // 4c. Change room
         if (/換.*房|切.*房/.test(t)) {
           if (/蜜桃|書房/.test(t)) { selectRoom("peach"); return prefix + "換到蜜桃書房囉，暖暖的燈光很適合一起發呆。"; }
           if (/薄荷|午茶/.test(t)) { selectRoom("mint"); return prefix + "換到薄荷午茶室了，好像聞得到下午茶的香氣。"; }
           if (/星空|閣樓/.test(t)) { selectRoom("starry"); return prefix + "換到星空閣樓囉，這裡的氣氛很溫柔吧？"; }
-          if (/奶油|粉/.test(t)) { selectRoom("cream"); return prefix + "換回奶油粉房啦，最熟悉的溫馨角落。"; }
+          if (/奶油|粉/.test(t))   { selectRoom("cream"); return prefix + "換回奶油粉房啦，最熟悉的溫馨角落。"; }
           const order = ["cream", "peach", "mint", "starry"];
           const nextRoom = order[(order.indexOf(state.room) + 1) % order.length];
           selectRoom(nextRoom);
           return prefix + `幫你換到「${ROOMS[nextRoom].name}」囉，喜不喜歡這個風格？`;
         }
 
-        // 4d. Dance command
         if (/跳.*舞|跳舞|放音樂|來首/.test(t)) {
           let targetSong = state.selectedSong;
           if (/草莓|糖果/.test(t)) targetSong = "danceCandy";
@@ -3613,16 +2998,12 @@
           return prefix + `沒問題！馬上為${uName}跳這首「${res.song.name}」～記得幫我拍拍手喔！`;
         }
 
-        // 4e. Feed command — carefully distinguish "餵你吃X / 給你吃X" vs "我想吃X"
         const isUserWantingFood = /我想吃|我好想吃|我想喝|我好想喝|我喜歡吃/.test(t);
         const isFeedingHer = /餵你|給你吃|給你喝|請你吃|請你喝|吃點|喝點|吃.*吧|喝.*吧/.test(t);
         const foodMap = [
-          { re: /蛋糕/, id: "cake" },
-          { re: /布丁/, id: "pudding" },
-          { re: /餅乾/, id: "cookie" },
-          { re: /櫻桃/, id: "cherry" },
-          { re: /草莓牛奶|牛奶/, id: "milk" },
-          { re: /可可/, id: "cocoa" }
+          { re: /蛋糕/, id: "cake" }, { re: /布丁/, id: "pudding" },
+          { re: /餅乾/, id: "cookie" }, { re: /櫻桃/, id: "cherry" },
+          { re: /草莓牛奶|牛奶/, id: "milk" }, { re: /可可/, id: "cocoa" }
         ];
         const mentionedFood = foodMap.find(f => f.re.test(t));
 
@@ -3642,21 +3023,10 @@
           }
         }
 
-        // 4f. Direct hug / pet / RPS commands
-        if (/抱抱|抱我|給我抱/.test(t)) {
-          triggerBodyInteract("hug");
-          return prefix + `來，張開雙手抱緊${uName}～今天辛苦了，靠著我休息一下吧。`;
-        }
-        if (/摸頭|摸摸頭/.test(t)) {
-          triggerBodyInteract("head");
-          return prefix + "蹭蹭你的手心～被你摸頭心情一下就變好了。";
-        }
-        if (/猜拳/.test(t)) {
-          switchTab("rps");
-          return prefix + "好呀，我們來三戰兩勝猜拳！我已經切到猜拳畫面囉，出拳吧～";
-        }
+        if (/抱抱|抱我|給我抱/.test(t)) { triggerBodyInteract("hug"); return prefix + `來，張開雙手抱緊${uName}～今天辛苦了，靠著我休息一下吧。`; }
+        if (/摸頭|摸摸頭/.test(t))       { triggerBodyInteract("head"); return prefix + "蹭蹭你的手心～被你摸頭心情一下就變好了。"; }
+        if (/猜拳/.test(t))              { switchTab("rps"); return prefix + "好呀，我們來三戰兩勝猜拳！我已經切到猜拳畫面囉，出拳吧～"; }
 
-        // 5. Context follow-up from previous question
         if (rt.pendingChatQuestion) {
           const q = rt.pendingChatQuestion;
           const isYes = /^(嗯|嗯嗯|對|是啊|有點|有一點|超|好|非常|還滿|會|想)$|有點|有一點|是啊|還蠻/.test(t);
@@ -3665,10 +3035,7 @@
           if (isYes || isMid || isNo) {
             rt.pendingChatQuestion = null;
             if (q === "tired") {
-              if (isYes) {
-                playAction("hug", 2500);
-                return prefix + `辛苦${uName}了…先把手邊的事放一下下，喝口水深呼吸，我在這裡安靜陪你。`;
-              }
+              if (isYes) { playAction("hug", 3600, { badgeLabel: "安慰抱抱" }); return prefix + `辛苦${uName}了…先把手邊的事放一下下，喝口水深呼吸，我在這裡安靜陪你。`; }
               if (isMid) return prefix + "那就好～就算只是有一點累，也別忘記讓眼睛和肩膀放鬆一下喔。";
               return prefix + "精神還不錯太好了！那今天可以一起開心地玩～";
             }
@@ -3680,13 +3047,12 @@
           rt.pendingChatQuestion = null;
         }
 
-        // 6. Emotion & topic understanding
         if (/考試|要考|準備考|明天考|期中|期末|面試|報告|測驗/.test(t)) {
           const ex = text.match(/(?:要考|準備考|明天考|考|準備)\s*([^\s，。！？,!?]{1,10})/);
           mem.examTopic = ex ? ex[1] : "考試";
           mem.lastSavedKey = "examTopic";
           saveState();
-          playAction("wave", 2200);
+          playAction("wave", 3000, { badgeLabel: "幫你加油" });
           return prefix + `準備${mem.examTopic}一定很有壓力吧，${uName}已經很努力了！一步一步來就好，考完記得回來跟我分享，我幫你加油。`;
         }
 
@@ -3694,7 +3060,7 @@
           mem.busyReason = "工作";
           mem.lastSavedKey = "busyReason";
           saveState();
-          playAction("nuzzle", 2400);
+          playAction("nuzzle", 3200, { badgeLabel: "溫柔陪伴" });
           return prefix + `工作忙起來真的好耗神喔…${uName}今天已經做得很棒了，下班後就讓大腦關機一下，來這裡讓我陪你吧。`;
         }
 
@@ -3702,15 +3068,15 @@
           mem.recentMood = "不舒服";
           mem.lastSavedKey = "recentMood";
           saveState();
-          playAction("nuzzle", 2500);
-          return prefix + `怎麼不舒服了？有沒有多喝溫開水、好好休息？現在別硬撐喔，我會乖乖在這裡等你康復。`;
+          playAction("nuzzle", 3200, { badgeLabel: "關心你" });
+          return prefix + "怎麼不舒服了？有沒有多喝溫開水、好好休息？現在別硬撐喔，我會乖乖在這裡等你康復。";
         }
 
         if (/難過|傷心|委屈|想哭|心情不好|低落|壓力大|煩/.test(t)) {
           mem.recentMood = "難過";
           mem.lastSavedKey = "recentMood";
           saveState();
-          playAction("hug", 2600);
+          playAction("hug", 3600, { badgeLabel: "暖暖抱抱" });
           return prefix + pickLine("chatSad", [
             `抱抱${uName}…不用勉強自己馬上振作，想說出來或只是靜靜待著，我都陪著你。`,
             `聽到你難過我也跟著心疼了。不管發生什麼，你都不是一個人喔，我在這裡聽你說。`
@@ -3722,7 +3088,7 @@
           mem.lastSavedKey = "recentMood";
           saveState();
           rt.pendingChatQuestion = "tired";
-          playAction("nuzzle", 2200);
+          playAction("nuzzle", 3200, { badgeLabel: "溫柔安慰" });
           return prefix + pickLine("chatTired", [
             `辛苦${uName}了，今天是不是忙了很久？肩頸有沒有很緊、累到不想動了？`,
             `先深呼吸一口氣吧～累的時候就靠過來一點，我可以安靜陪你發呆。`
@@ -3731,18 +3097,18 @@
 
         if (/想睡|好睏|熬夜|失眠|晚安/.test(t)) {
           if (/晚安/.test(t)) {
-            playAction("wave", 2000);
+            playAction("wave", 3000, { badgeLabel: "說晚安" });
             return prefix + pickLine("chatGoodnight", [
               `晚安，${uName}～把煩惱都先放一邊，今晚做個甜甜的夢喔。`,
               `晚安啦，被子蓋好不要著涼，明天醒來我還會在這裡等你。`
             ]);
           }
-          playAction("stretch", 2200);
+          playAction("stretch", 3400, { badgeLabel: "打哈欠" });
           return prefix + "眼皮已經在打架了對吧？如果事情忙完了就早點去躺著吧，身體最重要喔。";
         }
 
         if (/早安|剛起床|起床了/.test(t)) {
-          playAction("stretch", 2200);
+          playAction("stretch", 3200, { badgeLabel: "說早安" });
           return prefix + pickLine("chatMorning", [
             `早安呀${uName}！昨晚睡得好嗎？新的一天也要慢慢來，不用太趕喔。`,
             `早安～看到你一早就來看我，今天一定會是很棒的一天！`
@@ -3766,8 +3132,7 @@
         if (/開心|高興|好棒|順利|超爽|幸福/.test(t)) {
           mem.recentMood = "開心";
           saveState();
-          playAction("laugh", 2400);
-          spawnFloat(["✨", "💗"], 4);
+          playAction("laugh", 3200, { badgeLabel: "一起開心", fx: ["✨", "💗"] });
           return prefix + pickLine("chatHappy", [
             `看到${uName}這麼開心，我也跟著笑出來了！快多跟我分享一點好事吧～`,
             "太好了！把這份開心的感覺好好存起來，今天值得吃個小點心慶祝喔。"
@@ -3775,17 +3140,15 @@
         }
 
         if (/想你|好想你|喜歡你|愛你/.test(t)) {
-          playAction("nuzzle", 2500);
-          spawnFloat(["💗", "💕"], 5);
           addIntimacy("chatLove", 3);
+          playAction("nuzzle", 3400, { badgeLabel: "臉紅害羞", fx: ["💗", "💕"] });
           return prefix + (close
             ? `我也是，剛剛還一直在想${uName}什麼時候會來呢。能這樣一直陪著你真的很幸福。`
             : `欸…突然這樣說我會臉紅啦！不過我也一直很期待你來找我喔。`);
         }
 
         if (/可愛|漂亮|好看|厲害|聰明|棒/.test(t)) {
-          playAction("laugh", 2200);
-          spawnFloat(["🌸", "✨"], 4);
+          playAction("laugh", 3000, { badgeLabel: "開心害羞", fx: ["🌸", "✨"] });
           return prefix + pickLine("chatPraise", [
             "嘿嘿，被你稱讚得尾巴都要翹起來了～今天穿這套你真的喜歡對吧？",
             "謝謝你這麼溫柔地誇我，跟你聊天每次都覺得心裡亮晶晶的。"
@@ -3793,12 +3156,12 @@
         }
 
         if (/對不起|抱歉|不好意思/.test(t)) {
-          playAction("wave", 2000);
+          playAction("wave", 2800, { badgeLabel: "沒關係喔" });
           return prefix + "沒關係啦，不用跟我道歉喔！你願意回來跟我說話我就很開心了。";
         }
 
         if (/笑話|好笑|逗我/.test(t)) {
-          playAction("laugh", 2400);
+          playAction("laugh", 3200, { badgeLabel: "講笑話" });
           return prefix + pickLine("chatJoke", [
             "好呀～你知道為什麼草莓去上學都會遲到嗎？因為它在路上一直「莓」完「莓」了！嘿嘿，有一點點好笑吧？",
             "那我講一個：有一天布丁跟蛋糕賽跑，結果布丁贏了，因為它一直在「抖」腿加速！哈哈～",
@@ -3809,27 +3172,16 @@
         if (/在做什麼|在幹嘛|在幹嗎/.test(t)) {
           const outfitName = OUTFITS[rt.displayOutfit].name;
           const roomName = ROOMS[state.room].name;
-          if (Date.now() - rt.justDancedAt < 90000) {
-            return prefix + `剛剛跳完舞還意猶未盡呢，穿著${outfitName}在${roomName}裡稍微喘口氣～`;
-          }
-          if (rt.isNight) {
-            return prefix + `現在已經很晚了，本來有點想打瞌睡，不過你在的話我可以再陪你聊一下喔。`;
-          }
+          if (Date.now() - rt.justDancedAt < 90000) return prefix + `剛剛跳完舞還意猶未盡呢，穿著${outfitName}在${roomName}裡稍微喘口氣～`;
+          if (rt.isNight) return prefix + "現在已經很晚了，本來有點想打瞌睡，不過你在的話我可以再陪你聊一下喔。";
           return prefix + `我正穿著${outfitName}待在${roomName}裡等${uName}呀，偶爾看看窗外，偶爾想著待會要不要吃點心。`;
         }
 
-        if (/喜歡什麼|最愛/.test(t)) {
-          return prefix + "我最喜歡草莓蛋糕、焦糖布丁、紅櫻桃跟熱可可～還有聽著音樂盒跳舞，以及你來陪我的時候。";
-        }
+        if (/喜歡什麼|最愛/.test(t)) return prefix + "我最喜歡草莓蛋糕、焦糖布丁、紅櫻桃跟熱可可～還有聽著音樂盒跳舞，以及你來陪我的時候。";
+        if (/陪我|在嗎|在不在/.test(t)) { playAction("wave", 2800, { badgeLabel: "我在這裡" }); return prefix + `我在喔！不管什麼時候叫我，我都會在這裡陪著${uName}。`; }
 
-        if (/陪我|在嗎|在不在/.test(t)) {
-          playAction("wave", 2000);
-          return prefix + `我在喔！不管什麼時候叫我，我都會在這裡陪著${uName}。`;
-        }
-
-        // 7. State-aware & memory-aware natural fallback
         addIntimacy("chat", 2);
-        playAction("wave", 1800);
+        playAction("wave", 2600, { badgeLabel: "聊天中" });
         const stateReplies = [];
         if (state.fullness < 35) stateReplies.push("對了，我肚子有點咕嚕咕嚕叫了，等一下要不要一起吃點小點心？");
         if (state.fullness >= 90) stateReplies.push("剛剛吃得好滿足喔，現在整個人暖洋洋的，很適合慢慢聊天。");
@@ -3848,12 +3200,12 @@
       }
 
       /* ============================================================
-         16. NIGHTTIME ROUTINE & NEW YEAR'S EVE EVENT SCHEDULER
+         16. NIGHTTIME ROUTINE & NEW YEAR'S EVE SCHEDULER
          ============================================================ */
       function evaluateSchedule(forceCheck = false) {
         const now = getNow();
         const year = now.getFullYear();
-        const month = now.getMonth() + 1; // 1..12
+        const month = now.getMonth() + 1;
         const day = now.getDate();
         const hour = now.getHours();
         const min = now.getMinutes();
@@ -3862,19 +3214,17 @@
         const isDec31 = (month === 12 && day === 31);
         const isJan1 = (month === 1 && day === 1);
         const isNightHour = (hour >= 0 && hour < 7);
-
-        // Theme night mode (00:00-07:00, OR 12/31 23:50+ NYE waiting)
         const isNyeWaiting = isDec31 && hour === 23 && min >= 50;
         const nightVisual = isNightHour || isNyeWaiting;
 
         if (rt.isNight !== nightVisual || forceCheck) {
           rt.isNight = nightVisual;
           document.body.classList.toggle("is-night", nightVisual);
-          dom.metaThemeColor.setAttribute("content", nightVisual ? "#191528" : "#ffb7cf");
+          dom.metaThemeColor.setAttribute("content", nightVisual ? "#4a3040" : "#ffb7cf");
           dom.timePhaseBadge.textContent = isNyeWaiting ? "🎆 跨年守歲" : (nightVisual ? "🌙 深夜" : "☀️ 白天");
         }
 
-        // --- NEW YEAR'S EVE: 12/31 Daytime Reminder ---
+        // 12/31 Daytime reminder (once per time slot)
         if (isDec31 && hour >= 7 && hour < 23) {
           const slot = hour < 12 ? "morning" : (hour < 18 ? "afternoon" : "evening");
           const slotKey = `${year}-${slot}`;
@@ -3890,32 +3240,35 @@
           }
         }
 
-        // --- NEW YEAR'S EVE: 12/31 23:50 - 23:59:49 Waiting ---
+        // 12/31 23:50 - 23:59:49 Waiting
         if (isNyeWaiting && !(min === 59 && sec >= 50)) {
           if (rt.nyePhase !== "waiting") {
             rt.nyePhase = "waiting";
             dom.nyeCountdown.classList.remove("active");
             dom.nyeBanner.classList.remove("active");
             fireworks.stop();
-            // Stay in living room, do NOT auto-sleep!
             rt.inBedroom = false;
             rt.isDrowsy = false;
-            dom.stageFrame.classList.remove("in-bedroom", "placeholder-sleep");
+            dom.stageFrame.classList.remove("in-bedroom");
             dom.backSleepBtn.classList.remove("visible");
             rt.displayOutfit = state.outfit;
-            playAction("wave", 2400);
-            setSpeech("快到跨年倒數了！今晚我不會先去睡喔，串燈都點亮了，我們在大廳一起等新年到來吧。");
+            renderOutfitGrid();
+            playAction("wave", 3600, {
+              instant: true,
+              badgeLabel: "跨年守歲",
+              speech: "快到跨年倒數了！今晚我不會先去睡喔，串燈都點亮了，我們在大廳一起等新年到來吧。"
+            });
           }
           return;
         }
 
-        // --- NEW YEAR'S EVE: 12/31 23:59:50 - 23:59:59 Countdown ---
+        // 12/31 23:59:50 - 23:59:59 Countdown
         if (isDec31 && hour === 23 && min === 59 && sec >= 50) {
-          const remain = 60 - sec; // 10..1
+          const remain = 60 - sec;
           rt.nyePhase = "countdown";
           rt.inBedroom = false;
           rt.isDrowsy = false;
-          dom.stageFrame.classList.remove("in-bedroom", "placeholder-sleep");
+          dom.stageFrame.classList.remove("in-bedroom");
           dom.backSleepBtn.classList.remove("visible");
           if (rt.nyeCountdownSec !== remain) {
             rt.nyeCountdownSec = remain;
@@ -3924,6 +3277,7 @@
             void dom.nyeCountdown.offsetWidth;
             dom.nyeCountdown.classList.add("active");
             synth.playChime("tick");
+            if (!player.activeEntry) playAction("idle", 0, { instant: true });
             if (remain === 10 || !rt.hasGreetedSession) {
               setSpeech(`倒數 ${remain} 秒！準備好一起迎接新年了嗎？`);
             }
@@ -3931,22 +3285,18 @@
           return;
         }
 
-        // --- NEW YEAR: 1/1 00:00 - 00:30 Celebration (or Catch-up within 30 mins) ---
+        // 1/1 00:00 - 00:30 Celebration (or Catch-up within 30 mins)
         if (isJan1 && hour === 0 && min < 30 && state.nyeCelebratedYear !== year) {
           const isCatchup = (min >= 1 || sec >= 15);
           startNyeCelebration(year, isCatchup);
           return;
         }
 
-        // End celebration when duration finishes
         if (rt.nyePhase === "celebrating") {
-          if (Date.now() >= rt.nyeCelebrationEndMs) {
-            finishNyeCelebration();
-          }
+          if (Date.now() >= rt.nyeCelebrationEndMs) finishNyeCelebration();
           return;
         }
 
-        // Clear countdown/banner if outside NYE window
         if (rt.nyePhase !== "none") {
           rt.nyePhase = "none";
           dom.nyeCountdown.classList.remove("active");
@@ -3954,24 +3304,24 @@
           fireworks.stop();
         }
 
-        // --- NORMAL 23:50 YAWN (non-NYE) ---
+        // Normal 23:50 yawn
         if (!isDec31 && hour === 23 && min >= 50) {
           const yKey = `${year}-${month}-${day}`;
           if (rt.yawned2350Key !== yKey) {
             rt.yawned2350Key = yKey;
-            playAction("stretch", 2600);
-            setSpeech("哈欠～快十二點了呢，眼皮有點重重的，等一下零點我就要換睡衣去睡覺囉。");
+            playAction("stretch", 4000, {
+              badgeLabel: "有點睏了",
+              speech: "哈欠～快十二點了呢，眼皮有點重重的，等一下零點我就要換睡衣去睡覺囉。"
+            });
           }
         }
 
-        // --- NIGHTTIME 00:00 - 07:00 SLEEP ROUTINE ---
+        // 00:00 - 07:00 Nighttime sleep routine
         if (isNightHour) {
           if (!rt.inBedroom && !rt.isDrowsy) {
-            // Transition into bedroom at 00:00
             goBackToBedroom(false);
             setSpeech("零點到了，我換上草莓睡衣躺進被窩囉…晚安。");
           } else if (!rt.inBedroom && rt.isDrowsy) {
-            // Woken up in living room: auto return to bedroom after 3 mins idle (unless busy)
             dom.backSleepBtn.classList.add("visible");
             const idleMs = Date.now() - rt.lastActivityMs;
             if (idleMs >= 180000 && !rt.isDancing && !rt.rpsMatch.locked) {
@@ -3982,52 +3332,75 @@
           return;
         }
 
-        // --- 07:00+ DAYTIME WAKE UP ---
+        // 07:00+ Daytime
         if (!isNightHour) {
           dom.backSleepBtn.classList.remove("visible");
           if (rt.inBedroom || rt.isDrowsy) {
             rt.inBedroom = false;
             rt.isDrowsy = false;
-            dom.stageFrame.classList.remove("in-bedroom", "placeholder-sleep");
+            dom.stageFrame.classList.remove("in-bedroom");
             rt.displayOutfit = state.outfit;
-            playAction("stretch", 2600);
+            renderOutfitGrid();
+            renderStatus();
+            player.preloadOutfit(state.outfit);
             if (isJan1 && state.nyMorningGreetedYear !== year) {
               state.nyMorningGreetedYear = year;
               saveState();
-              setSpeech(`元旦早安！新的一年第一天，換回${OUTFITS[state.outfit].name}了，今年也請多多指教喔！`);
+              playAction("stretch", 4000, {
+                instant: true,
+                badgeLabel: "元旦早安",
+                speech: `元旦早安！新的一年第一天，換回${OUTFITS[state.outfit].name}了，今年也請多多指教喔！`
+              });
             } else {
-              setSpeech(`早安呀～伸個大懶腰！我已經換回${OUTFITS[state.outfit].name}回到大廳了，今天也一起加油吧。`);
+              playAction("stretch", 4000, {
+                instant: true,
+                badgeLabel: "起床伸懶腰",
+                speech: `早安呀～伸個大懶腰！我已經換回${OUTFITS[state.outfit].name}回到大廳了，今天也一起加油吧。`
+              });
             }
             return;
           }
 
-          // 1/1 Daytime first open vs second open
           if (isJan1 && !rt.hasGreetedSession) {
             rt.hasGreetedSession = true;
             if (state.nyMorningGreetedYear !== year) {
               state.nyMorningGreetedYear = year;
               saveState();
-              playAction("wave", 2400);
-              spawnFloat(["🌅", "✨", "💗"], 4);
-              setSpeech(`元旦早安！${year} 年的第一天見到你真好，新的一年我也會一直陪著你喔！`);
+              const nyMsg = `元旦早安！${year} 年的第一天見到你真好，新的一年我也會一直陪著你喔！`;
+              setSpeech(nyMsg);
+              playAction("wave", 3600, {
+                instant: true,
+                badgeLabel: "元旦早安",
+                fx: ["🌅", "✨", "💗"],
+                speech: nyMsg
+              });
             } else {
-              playAction("wave", 2000);
-              setSpeech(`歡迎回來～元旦假期過得還舒服嗎？想吃點心還是聊聊天呢？`);
+              const normalMsg = "歡迎回來～元旦假期過得還舒服嗎？想吃點心還是聊聊天呢？";
+              setSpeech(normalMsg);
+              playAction("wave", 3000, {
+                instant: true,
+                badgeLabel: "歡迎回來",
+                speech: normalMsg
+              });
             }
             return;
           }
 
-          // Daytime idle behavior: 2.5m yawn, 3m standing doze
+          // Daytime idle behavior
           if (!rt.isDancing && !rt.rpsMatch.locked) {
             const idleMs = Date.now() - rt.lastActivityMs;
             if (idleMs >= 180000 && rt.idleStage < 2) {
               rt.idleStage = 2;
-              playAction("stretch", 3000);
-              setSpeech("嗯…站著站著有點想打瞌睡了，點點我或滑一下螢幕我就醒過來囉。");
+              playAction("stretch", 4000, {
+                badgeLabel: "打瞌睡",
+                speech: "嗯…站著站著有點想打瞌睡了，點點我或滑一下螢幕我就醒過來囉。"
+              });
             } else if (idleMs >= 150000 && rt.idleStage < 1) {
               rt.idleStage = 1;
-              playAction("stretch", 2600);
-              setSpeech("哈欠～安安靜靜的午後，有點想伸懶腰呢。");
+              playAction("stretch", 3600, {
+                badgeLabel: "伸懶腰打哈欠",
+                speech: "哈欠～安安靜靜的午後，有點想伸懶腰呢。"
+              });
             }
           }
         }
@@ -4041,16 +3414,16 @@
         rt.inBedroom = false;
         rt.isDrowsy = false;
         rt.displayOutfit = "festival";
-        dom.stageFrame.classList.remove("in-bedroom", "placeholder-sleep");
+        dom.stageFrame.classList.remove("in-bedroom");
         dom.backSleepBtn.classList.remove("visible");
         dom.nyeCountdown.classList.remove("active");
         dom.nyeBanner.classList.add("active");
         fireworks.start();
+        renderOutfitGrid();
 
         const durMs = isCatchup ? 9000 : 15000;
         rt.nyeCelebrationEndMs = Date.now() + durMs;
 
-        // Auto dance Cherry Festival without touching saved song or energy limits
         startDance("danceFestival", { force: true, dontSaveSong: true, silentSpeech: true });
         spawnFloat(["🎉", "🌟", "✨", "💛"], 7);
         setSpeech(isCatchup
@@ -4061,18 +3434,21 @@
 
       function finishNyeCelebration() {
         rt.nyePhase = "none";
-        stopDance(true);
+        stopDance(true, { skipIdle: true });
         dom.nyeBanner.classList.remove("active");
         dom.audioUnlockPill.classList.remove("active");
         fireworks.stop();
 
-        // Transition into drowsy mode with back-to-sleep button
         rt.isDrowsy = true;
         rt.displayOutfit = "pajama";
         rt.lastActivityMs = Date.now();
         dom.backSleepBtn.classList.add("visible");
-        playAction("stretch", 2600);
-        setSpeech("跨年好開心喔…呼，換上草莓睡衣突然有點睏了。如果想陪我再聊一下也可以，不然點「回去睡覺」我就去躺床囉。");
+        renderOutfitGrid();
+        playAction("stretch", 3600, {
+          instant: true,
+          badgeLabel: "跨完年有點睏",
+          speech: "跨年好開心喔…呼，換上草莓睡衣突然有點睏了。如果想陪我再聊一下也可以，不然點「回去睡覺」我就去躺床囉。"
+        });
       }
 
       /* ============================================================
@@ -4111,14 +3487,11 @@
           .map(m => `<span title="${m.name}">${m.icon}</span>`)
           .join("");
 
-        // Actually wear unlocked accessories on her head
-        if (dom.headAccessories) {
-          const classMap = { bow: "acc-bow", star: "acc-star", berry: "acc-berry", crown: "acc-crown" };
-          dom.headAccessories.innerHTML = MILESTONES
-            .filter(m => state.unlockedRewards.includes(m.id))
-            .map(m => `<span class="acc-item ${classMap[m.id] || ""}" title="${m.name}">${m.icon}</span>`)
-            .join("");
-        }
+        const classMap = { bow: "acc-bow", star: "acc-star", berry: "acc-berry", crown: "acc-crown" };
+        dom.headAccessories.innerHTML = MILESTONES
+          .filter(m => state.unlockedRewards.includes(m.id))
+          .map(m => `<span class="acc-item ${classMap[m.id] || ""}" title="${m.name}">${m.icon}</span>`)
+          .join("");
       }
 
       function renderFoodGrid() {
@@ -4218,9 +3591,12 @@
 
       function switchTab(tabId) {
         touchActivity();
-        if (rt.isDancing && (tabId === "feed" || tabId === "rps" || tabId === "settings")) {
+        // Switching away from dance to ANY other tab IMMEDIATELY stops dance + music + dance animation!
+        if (tabId !== "dance" && rt.isDancing) {
           stopDance(true);
         }
+        if (tabId !== "rps") hideRpsGesture();
+
         rt.activeTab = tabId;
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
         document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === `pane-${tabId}`));
@@ -4321,7 +3697,6 @@
         goBackToBedroom(true);
       });
 
-      // Two-step reset confirmation
       dom.resetBtn.addEventListener("click", () => {
         if (!rt.resetConfirming) {
           rt.resetConfirming = true;
@@ -4336,14 +3711,17 @@
         rt.currentWish = null;
         rt.rpsMatch = { player: 0, doll: 0, locked: false };
         rt.displayOutfit = state.outfit;
-        stopDance(true);
+        stopDance(true, { skipIdle: true });
+        hideRpsGesture();
         dom.resetBtn.textContent = "重置進度";
         dom.resetBtn.classList.remove("confirming");
         dom.resetCancelBtn.style.display = "none";
         selectRoom(state.room, true);
         renderAll();
-        playAction("wave", 2000);
-        setSpeech("所有進度都重置完成囉～很高興重新認識你！");
+        evaluateSchedule(true);
+        if (!rt.inBedroom) {
+          playAction("wave", 3000, { instant: true, speech: "所有進度都重置完成囉～很高興重新認識你！" });
+        }
       });
 
       dom.resetCancelBtn.addEventListener("click", () => {
@@ -4353,11 +3731,9 @@
         dom.resetCancelBtn.style.display = "none";
       });
 
-      // Scrolling or interacting counts as keeping her company
       dom.panelScroll.addEventListener("scroll", touchActivity, { passive: true });
       window.addEventListener("pointerdown", () => { touchActivity(); synth.unlock(); }, { passive: true });
 
-      // Keyboard open detection on mobile so doll's face is never covered
       if (window.visualViewport) {
         const onVvResize = () => {
           const shrunk = window.visualViewport.height < window.innerHeight * 0.78;
@@ -4367,7 +3743,7 @@
       }
 
       /* ============================================================
-         19. BOOT & PERIODIC TICK
+         19. BOOT (Schedule FIRST so night NEVER flashes standing on bed!)
          ============================================================ */
       function renderAll() {
         renderNames();
@@ -4399,24 +3775,38 @@
             mockSetAtRealMs = Date.now();
           }
         }
+
         selectRoom(state.room, true);
         rt.displayOutfit = state.outfit;
-        renderAll();
-        playAction("idle");
+        player.preloadCore();
+
+        // Evaluate schedule FIRST before playing any idle clip!
         evaluateSchedule(true);
+
+        // Only play daytime idle if NOT sleeping in bedroom and NOT in NYE celebration
+        if (!rt.inBedroom && rt.nyePhase === "none" && !player.activeEntry) {
+          playAction("idle", 0, { instant: true });
+          player.preloadOutfit(rt.displayOutfit);
+        } else if (rt.inBedroom) {
+          player.preloadOutfit("pajama");
+        }
+
+        renderAll();
+
         if (!rt.hasGreetedSession) {
           rt.hasGreetedSession = true;
           if (!rt.inBedroom && rt.nyePhase === "none" && !dom.speechText.textContent.includes("跨年") && !dom.speechText.textContent.includes("元旦") && !dom.speechText.textContent.includes("十二點")) {
+            const nameHint = (state.name === "小玩偶") ? "也可以去「設定」幫我取一個專屬名字喔！" : "";
             setSpeech(pickLine("welcome", [
-              `嗨～你來陪我了呀，我在${ROOMS[state.room].name}等你呢。`,
-              `歡迎回來！今天想先聊聊天、吃點心，還是看我跳舞？`
+              `嗨～你來陪我了呀，我在${ROOMS[state.room].name}等你呢。${nameHint}`,
+              `歡迎回來！今天想先聊聊天、吃點心，還是看我跳舞？${nameHint}`
             ]));
           }
         }
+
         setInterval(() => evaluateSchedule(false), 1000);
       }
 
-      // Expose clean test/debug hook for verifying time-based flows
       window.DollApp = {
         setMockTime,
         getNow,
