@@ -253,20 +253,35 @@
     body.is-night .svg-lamp-glow { opacity: 0.92; }
     .svg-lamp-glow { opacity: 0.28; transition: opacity 0.45s ease; }
 
+    /* Soft woven plush floor rug (no dashed border!) */
     .room-rug {
       position: absolute;
       left: 50%;
-      bottom: 8px;
+      bottom: 6px;
       transform: translateX(-50%);
-      width: 76%;
-      max-width: 292px;
-      height: 52px;
+      width: 78%;
+      max-width: 300px;
+      height: 54px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, var(--rug-b) 0%, var(--rug-a) 78%);
-      border: 3px dashed rgba(255, 255, 255, 0.65);
-      box-shadow: inset 0 2px 10px rgba(180, 90, 128, 0.12);
+      background:
+        radial-gradient(ellipse 68% 60% at 50% 42%, rgba(255, 255, 255, 0.45) 0%, transparent 72%),
+        radial-gradient(ellipse at 50% 52%, var(--rug-b) 0%, var(--rug-a) 74%, color-mix(in srgb, var(--rug-a) 84%, #a85e7e) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.52);
+      box-shadow:
+        0 6px 14px rgba(128, 62, 92, 0.18),
+        0 2px 4px rgba(128, 62, 92, 0.14),
+        inset 0 2px 8px rgba(255, 255, 255, 0.58),
+        inset 0 -4px 10px rgba(160, 82, 118, 0.18);
       transition: background 0.45s ease;
       z-index: 2;
+    }
+    .room-rug::after {
+      content: "";
+      position: absolute;
+      inset: 5px 10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      pointer-events: none;
     }
 
     /* Bedroom Layer (warm rosy blush night bedroom — NOT harsh dark purple!) */
@@ -368,7 +383,59 @@
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
     }
 
-    /* Doll Stage Container — shoe soles locked directly onto ground shadow & pink rug center */
+    /* Cold-Start Loading Overlay — prevents accessories/labels/speech from ever floating without the doll! */
+    .stage-loading-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .stage-loading-card {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #6b4156;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 22px rgba(173, 94, 128, 0.18);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+    }
+    body.is-night .stage-loading-card {
+      background: rgba(93, 62, 81, 0.92);
+      color: #fff5fa;
+    }
+    .loading-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      animation: twinkle 1.1s ease-in-out infinite;
+    }
+    .stage-column.is-ready .stage-loading-overlay {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Atomic Visibility Gate: doll, shadow, painted accessories, clip badge & speech appear TOGETHER on Frame-0! */
+    .doll-wrap,
+    .clip-badge,
+    .speech-bubble {
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    .stage-column.is-ready .doll-wrap,
+    .stage-column.is-ready .clip-badge,
+    .stage-column.is-ready .speech-bubble {
+      opacity: 1;
+    }
+
+    /* Doll Stage Container — shoe soles locked directly onto ground contact shadow & plush rug center */
     .doll-wrap {
       position: absolute;
       inset: 0;
@@ -391,21 +458,28 @@
       pointer-events: auto;
     }
 
+    /* Realistic Ground Contact Shadow (dynamically scales & softens with jump height!) */
     .doll-shadow {
       position: absolute;
-      bottom: -5px;
+      bottom: -4px;
       left: 50%;
-      transform: translateX(-50%);
-      width: 60%;
-      height: 14px;
+      width: 56%;
+      height: 15px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(112, 50, 82, 0.36) 0%, rgba(112, 50, 82, 0.14) 62%, transparent 100%);
-      filter: blur(2.5px);
+      transform: translateX(-50%) scale(1, 1);
+      transform-origin: center center;
+      background:
+        radial-gradient(ellipse 52% 48% at 50% 50%, rgba(92, 38, 66, 0.50) 0%, rgba(112, 50, 82, 0.26) 52%, transparent 100%);
+      filter: blur(2px);
       z-index: 1;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      will-change: transform, opacity;
+      transition: opacity 0.14s ease;
     }
-    .stage-frame.in-bedroom .doll-shadow { opacity: 0; }
+    body.is-night .doll-shadow {
+      background: radial-gradient(ellipse 54% 48% at 50% 50%, rgba(42, 16, 34, 0.62) 0%, rgba(56, 24, 46, 0.30) 55%, transparent 100%);
+    }
+    .stage-frame.in-bedroom .doll-shadow { opacity: 0 !important; }
 
     .stage-frame.in-bedroom .doll-wrap { padding-bottom: 1%; }
     .stage-frame.in-bedroom .doll-viewport { height: 95%; }
@@ -433,38 +507,45 @@
       pointer-events: none;
     }
 
-    /* Custom Drawn SVG Hair Accessories anchored accurately on her bear-ear headband */
+    /* Hand-Painted 3D-Shaded PNG Hair Accessories rigorously head-tracked per frame! */
     .head-accessories {
       position: absolute;
-      top: 31%;
       left: 50%;
-      transform: translateX(-50%);
-      width: 64%;
-      height: 20%;
+      top: 38%;
+      width: 58%;
+      height: 22%;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1);
+      transform-origin: 50% 50%;
       z-index: 9;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      will-change: left, top, transform, opacity;
     }
-    .stage-frame.in-bedroom .head-accessories { opacity: 0; }
+    .stage-frame.in-bedroom .head-accessories { opacity: 0 !important; }
 
-    .acc-svg {
+    .acc-img {
       position: absolute;
-      overflow: visible;
-      filter: drop-shadow(0 1.5px 2px rgba(72, 32, 48, 0.28));
+      display: block;
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 2.5px rgba(72, 32, 48, 0.34));
     }
-    /* Bow clipped cleanly onto base of left bear ear */
-    .acc-bow   { left: 10%; top: 28%; width: 26%; height: auto; transform: rotate(-18deg); }
-    /* Golden star clip pinned cleanly onto base of right bear ear */
-    .acc-star  { right: 10%; top: 26%; width: 22%; height: auto; transform: rotate(15deg); }
-    /* Strawberry-heart hairpin tucked cleanly into right bangs */
-    .acc-berry { right: 16%; top: 68%; width: 17%; height: auto; transform: rotate(10deg); }
-    /* Mini pearl crown nestled cleanly on upper-left bear ear (never collides with top cherry!) */
-    .acc-crown { left: 8%; top: -2%; width: 24%; height: auto; transform: rotate(-22deg); }
+    /* Non-overlapping painted placements relative to tracked bear-ear headband center (50%, 50%): */
+    /* Bow clipped cleanly onto outer-lower base of left bear ear */
+    .acc-bow   { left: 14%; top: 62%; width: 29%; transform: translate(-50%, -50%) rotate(-18deg); }
+    /* Golden star hairpin clipped cleanly onto outer-lower base of right bear ear */
+    .acc-star  { left: 86%; top: 62%; width: 23%; transform: translate(-50%, -50%) rotate(15deg); }
+    /* Plump strawberry-heart clip pinned neatly on right side-hair bangs below ear */
+    .acc-berry { left: 86%; top: 112%; width: 20%; transform: translate(-50%, -50%) rotate(12deg); }
+    /* Mini pearl tiara crown hugging the upper-left bear ear curve cleanly (zero air gap, zero cherry collision!) */
+    .acc-crown { left: 21%; top: 24%; width: 29%; transform: translate(-50%, -50%) rotate(-24deg); }
 
-    .acc-badge-svg {
-      display: inline-flex;
-      width: 16px;
-      height: 16px;
+    .acc-badge-img {
+      display: inline-block;
+      width: 17px;
+      height: 17px;
+      object-fit: contain;
       vertical-align: middle;
     }
 
@@ -831,10 +912,15 @@
     .milestone-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
     .milestone-item {
       padding: 7px 9px; border-radius: 10px; font-size: 12px;
-      background: var(--bg-soft); border: 1px solid var(--border);
-      display: flex; align-items: center; gap: 6px;
+      background: var(--bg-soft); border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      text-align: left; width: 100%;
     }
-    .milestone-item.unlocked { border-color: var(--accent); background: var(--bg-chip); font-weight: 700; }
+    .milestone-item.unlocked { border-color: var(--accent); background: var(--bg-chip); font-weight: 700; cursor: pointer; }
+    .milestone-item.unlocked.unequipped { opacity: 0.72; border-style: dashed; background: var(--bg-soft); }
+    .milestone-item .m-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .milestone-item .m-state { font-size: 10.5px; color: var(--accent-strong); white-space: nowrap; }
+    body.is-night .milestone-item .m-state { color: #ffd4e7; }
 
     /* Desktop Layout */
     @media (min-width: 820px) {
@@ -878,8 +964,15 @@
 <body class="room-cream">
   <div class="app-shell">
     <!-- STAGE COLUMN -->
-    <section class="stage-column" aria-label="玩偶舞台">
+    <section class="stage-column" id="stageColumn" aria-label="玩偶舞台">
       <div class="stage-frame" id="stageFrame">
+        <!-- Cold-Start Cozy Loading Overlay (visible only until Frame-0 renders!) -->
+        <div class="stage-loading-overlay" id="stageLoading" aria-live="polite">
+          <div class="stage-loading-card">
+            <span class="loading-dot"></span>
+            <span>小偶正在整理髮箍與穿搭…</span>
+          </div>
+        </div>
         <!-- Room Background Layer (4 Distinct Hand-Illustrated Rooms + Warm Night Ambiance) -->
         <div class="room-layer" aria-hidden="true">
           <div class="room-wallpaper"></div>
@@ -1165,10 +1258,10 @@
           <div class="float-layer" id="floatLayer"></div>
         </div>
 
-        <!-- Doll Viewport with Rug-Locked Ground Shadow Inside -->
+        <!-- Doll Viewport with Rug-Locked Dynamic Ground Shadow Inside -->
         <div class="doll-wrap">
           <div class="doll-viewport" id="dollViewport">
-            <div class="doll-shadow" aria-hidden="true"></div>
+            <div class="doll-shadow" id="dollShadow" aria-hidden="true"></div>
             <canvas id="dollCanvas" width="360" height="640"></canvas>
             <img id="dollFallback" src="./assets/ref-pet.png" alt="互動玩偶" />
             <div class="head-accessories" id="headAccessories" aria-hidden="true"></div>
@@ -1285,6 +1378,14 @@
                 <span class="title">👋 打招呼</span>
                 <span class="sub">揮揮長袖子回應你</span>
               </button>
+              <button type="button" class="action-btn" data-interact="laugh">
+                <span class="title">😄 逗她大笑</span>
+                <span class="sub">開心到瞇眼蹦蹦跳</span>
+              </button>
+              <button type="button" class="action-btn" data-interact="stretch">
+                <span class="title">🥱 伸個懶腰</span>
+                <span class="sub">高舉雙袖鬆鬆筋骨</span>
+              </button>
             </div>
           </div>
 
@@ -1368,7 +1469,7 @@
             <p class="section-hint">換上之後，摸頭、吃點心、跳舞全部都會穿著這套喔。</p>
             <div class="btn-grid" id="outfitGrid"></div>
             <div style="margin-top:12px;">
-              <div class="section-title" style="font-size:13px;">親密度髮飾獎勵</div>
+              <div class="section-title" style="font-size:13px;">親密度手繪髮飾（點已解鎖可開關配戴）</div>
               <div class="milestone-list" id="milestoneList"></div>
             </div>
           </div>
@@ -1560,43 +1661,23 @@
         }
       ];
 
-      const ACCESSORY_SVGS = {
-        bow: `<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg">
-          <path d="M32 20 C22 6 6 6 5 18 C4 29 18 33 32 22 Z" fill="#ff9cc2" stroke="#5a3234" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M32 20 C42 6 58 6 59 18 C60 29 46 33 32 22 Z" fill="#ff9cc2" stroke="#5a3234" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M28 24 L18 37 L25 35 L31 24 Z" fill="#ff7faf" stroke="#5a3234" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M36 24 L46 37 L39 35 L33 24 Z" fill="#ff7faf" stroke="#5a3234" stroke-width="2.2" stroke-linejoin="round"/>
-          <ellipse cx="16" cy="15" rx="4.5" ry="2.2" fill="#ffd9e8" opacity="0.85" transform="rotate(-18 16 15)"/>
-          <ellipse cx="48" cy="15" rx="4.5" ry="2.2" fill="#ffd9e8" opacity="0.85" transform="rotate(18 48 15)"/>
-          <circle cx="32" cy="20" r="6" fill="#ff76a8" stroke="#5a3234" stroke-width="2.5"/>
-          <circle cx="30.5" cy="18.5" r="1.8" fill="#ffe6f0"/>
-        </svg>`,
-        star: `<svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
-          <path d="M28 5 L34.5 19 L50 21 L38.5 31.5 L41.5 47 L28 39.5 L14.5 47 L17.5 31.5 L6 21 L21.5 19 Z" fill="#ffe07a" stroke="#5a3234" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M28 11 L32 20 L41 21.5 L34.5 27.5" fill="none" stroke="#fff9d6" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="24" cy="24" r="2.5" fill="#fff9d6"/>
-        </svg>`,
-        berry: `<svg viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg">
-          <path d="M24 14 C11 14 7 25 11 35 C15 44 21 48 24 48 C27 48 33 44 37 35 C41 25 37 14 24 14 Z" fill="#ff5d85" stroke="#5a3234" stroke-width="2.6"/>
-          <path d="M13 15 Q24 8 35 15 Q28 21 24 16 Q20 21 13 15 Z" fill="#74c98e" stroke="#5a3234" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M24 12 L24 5" stroke="#5a3234" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="18" cy="24" r="1.5" fill="#fff1b8"/><circle cx="28" cy="23" r="1.5" fill="#fff1b8"/>
-          <circle cx="23" cy="30" r="1.5" fill="#fff1b8"/><circle cx="18" cy="35" r="1.4" fill="#fff1b8"/>
-          <circle cx="29" cy="35" r="1.4" fill="#fff1b8"/>
-          <ellipse cx="16" cy="21" rx="2.6" ry="4.5" fill="#ffb8cb" opacity="0.7" transform="rotate(-18 16 21)"/>
-        </svg>`,
-        crown: `<svg viewBox="0 0 64 46" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 38 L7 14 L21 24 L32 8 L43 24 L57 14 L54 38 Z" fill="#ffdf7d" stroke="#5a3234" stroke-width="2.8" stroke-linejoin="round"/>
-          <rect x="9" y="34" width="46" height="7" rx="3.5" fill="#ffc95c" stroke="#5a3234" stroke-width="2.5"/>
-          <circle cx="7" cy="12" r="3.4" fill="#fff5d1" stroke="#5a3234" stroke-width="2"/>
-          <circle cx="32" cy="6.5" r="4" fill="#ff8fb8" stroke="#5a3234" stroke-width="2"/>
-          <circle cx="57" cy="12" r="3.4" fill="#fff5d1" stroke="#5a3234" stroke-width="2"/>
-          <circle cx="32" cy="28" r="3.2" fill="#ff76a8" stroke="#5a3234" stroke-width="1.6"/>
-          <circle cx="20" cy="37.5" r="1.8" fill="#fff6d6"/>
-          <circle cx="32" cy="37.5" r="1.8" fill="#fff6d6"/>
-          <circle cx="44" cy="37.5" r="1.8" fill="#fff6d6"/>
-        </svg>`
+      const ACCESSORY_IMGS = {
+        bow:   "./assets/acc-bow.png",
+        star:  "./assets/acc-star.png",
+        berry: "./assets/acc-berry.png",
+        crown: "./assets/acc-crown.png"
       };
+
+      const LOOPING_ACTIONS = new Set([
+        "idle", "drowsy", "sleep",
+        "dance", "danceCandy", "danceWaltz", "danceLullaby", "danceFestival"
+      ]);
+
+      let motionTracks = null;
+      const motionTracksPromise = fetch("./assets/motion-tracks.json")
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => { motionTracks = data; return data; })
+        .catch(() => null);
 
       const MILESTONES = [
         { at: 20, id: "bow",   icon: "🎀", name: "小粉蝴蝶結", line: "親密度到 20 啦！我戴上了你送的小粉蝴蝶結，以後要更常來陪我喔。" },
@@ -1670,6 +1751,7 @@
           name: "小玩偶",
           intimacy: 0,
           unlockedRewards: [],
+          equippedAccessories: [],
           fullness: 62,
           mood: 75,
           energy: 80,
@@ -1717,6 +1799,9 @@
             foodCounts: { ...(parsed.foodCounts || {}) },
             discoveredLikes: Array.isArray(parsed.discoveredLikes) ? parsed.discoveredLikes : [],
             unlockedRewards: Array.isArray(parsed.unlockedRewards) ? parsed.unlockedRewards : [],
+            equippedAccessories: Array.isArray(parsed.equippedAccessories)
+              ? parsed.equippedAccessories
+              : (Array.isArray(parsed.unlockedRewards) ? [...parsed.unlockedRewards] : []),
             chatMemory: { ...base.chatMemory, ...(parsed.chatMemory || {}) },
             chatLog: Array.isArray(parsed.chatLog) ? parsed.chatLog.slice(-40) : [],
             nyeRemindSlots: (parsed.nyeRemindSlots && typeof parsed.nyeRemindSlots === "object") ? parsed.nyeRemindSlots : {}
@@ -1772,6 +1857,8 @@
          ============================================================ */
       const rt = {
         activeTab: "interact",
+        stageReady: false,
+        actionToken: 0,
         isNight: false,
         inBedroom: false,
         isDrowsy: false,
@@ -2184,14 +2271,17 @@
         }
 
         preloadCore() {
-          // Immediately warm pajama-sleep + all 4 outfits' idle, wave, drowsy & sleep!
+          // Warm painted accessory PNGs, current outfit idle + core interactions, and pajama-sleep (avoid saturating 6 HTTP slots!)
+          Object.values(ACCESSORY_IMGS).forEach(src => { const im = new Image(); im.src = src; });
+          const curPrefix = OUTFITS[rt.displayOutfit]?.prefix || "pet";
+          this._getOrCreateVideo(rt.inBedroom ? "pajama-sleep" : `${curPrefix}-idle`);
           this._getOrCreateVideo("pajama-sleep");
+          ["nuzzle", "hug", "tapEars", "wave"].forEach((a, i) => {
+            setTimeout(() => this._getOrCreateVideo(`${curPrefix}-${a}`), (i + 1) * 180);
+          });
           Object.values(OUTFITS).forEach(o => {
             const img = new Image();
             img.src = o.refImg;
-            this._getOrCreateVideo(`${o.prefix}-idle`);
-            this._getOrCreateVideo(`${o.prefix}-wave`);
-            this._getOrCreateVideo(`${o.prefix}-drowsy`);
           });
         }
 
@@ -2199,18 +2289,13 @@
           const outfit = OUTFITS[outfitId];
           if (!outfit || this.preloadedOutfits.has(outfitId)) return;
           this.preloadedOutfits.add(outfitId);
-          // Priority order: interactions, dances, foods & RPS first so every click renders Frame 0 <100ms!
-          const priority = [
-            "idle", "wave", "nuzzle", "hug", "tapCherry", "tapEars", "tapCheek", "drowsy",
-            "danceCandy", "danceWaltz", "danceLullaby", "danceFestival",
-            "cake", "pudding", "cookie", "cherry", "milk", "cocoa",
-            "rpsRock", "rpsScissors", "rpsPaper", "laugh", "stretch", "dance"
-          ];
+          // Only pre-warm the top 5 high-frequency clips spaced out so user clicks NEVER queue behind 20 HTTP fetches!
+          const priority = ["idle", "wave", "nuzzle", "hug", "tapEars"];
           priority.forEach((act, idx) => {
             setTimeout(() => {
               const key = `${outfit.prefix}-${act}`;
               if (!this.missingClips.has(key)) this._getOrCreateVideo(key);
-            }, idx * 20);
+            }, idx * 220);
           });
         }
 
@@ -2218,12 +2303,60 @@
           this.reqId++;
         }
 
+        _getCalibratedAlign(clipKey) {
+          if (motionTracks && motionTracks.clips && motionTracks.clips[clipKey] && motionTracks.clips[clipKey].a) {
+            const a = motionTracks.clips[clipKey].a;
+            return { x: a[0], y: a[1], scale: a[2] };
+          }
+          return CLIP_ALIGN[clipKey] || CLIP_ALIGN.default;
+        }
+
+        _updateMotionOverlays(clipKey, align, currentTime) {
+          const track = motionTracks && motionTracks.clips && motionTracks.clips[clipKey];
+          if (!track || !track.f || !track.f.length) return;
+          const fps = motionTracks.fps || 10;
+          const idxF = Math.max(0, currentTime * fps);
+          const i0 = Math.min(track.f.length - 1, Math.floor(idxF));
+          const i1 = Math.min(track.f.length - 1, i0 + 1);
+          const frac = idxF - i0;
+          const f0 = track.f[i0], f1 = track.f[i1];
+          const lerp = (a, b) => a + (b - a) * frac;
+
+          const rawHx = lerp(f0[0], f1[0]) / 1000;
+          const rawHy = lerp(f0[1], f1[1]) / 1000;
+          const hx = clamp(rawHx, 0.46, 0.54);
+          const hy = clamp(rawHy, 0.14, 0.42);
+          const rot = clamp(lerp(f0[2], f1[2]) / 10, -24, 24);
+          const hs = clamp(lerp(f0[3], f1[3]) / 100, 0.85, 1.15);
+          const lift = lerp(f0[4], f1[4]) / 1000;
+          const vis = lerp(f0[5], f1[5]) / 100;
+
+          // Exact inverse of shader UV mapping: p = (uv - (0.5,1))/s + (0.5-ax, 1-ay)
+          const uvX = 0.5 + (hx - (0.5 - align.x)) * align.scale;
+          const uvY = 1.0 + (hy - (1.0 - align.y)) * align.scale;
+
+          if (dom.headAccessories) {
+            dom.headAccessories.style.left = `${(uvX * 100).toFixed(2)}%`;
+            dom.headAccessories.style.top = `${(uvY * 100).toFixed(2)}%`;
+            dom.headAccessories.style.transform = `translate(-50%, -50%) rotate(${rot.toFixed(2)}deg) scale(${(hs * (align.scale / 1.06)).toFixed(3)})`;
+            dom.headAccessories.style.opacity = rt.inBedroom ? "0" : String(Math.max(0, Math.min(1, vis)).toFixed(2));
+          }
+
+          if (dom.dollShadow && !rt.inBedroom) {
+            const sx = Math.max(0.56, 1.0 - lift * 3.2);
+            const sy = Math.max(0.62, 1.0 - lift * 2.6);
+            const op = Math.max(0.26, 0.94 - lift * 4.0);
+            dom.dollShadow.style.transform = `translateX(-50%) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+            dom.dollShadow.style.opacity = op.toFixed(2);
+          }
+        }
+
         /**
          * Single authoritative zero-ghost double-buffered playback switcher.
-         * Cancels stale loads via reqId, guarantees Frame-0 start without stale-frame flash,
-         * and logs exact click-to-Frame-0 render latency.
+         * Cancels stale loads via reqId, sets v.loop strictly per ActionFSM,
+         * syncs Frame-0 + head-tracking + dynamic contact shadow, and fires exact onEnded on one-shots.
          */
-        play(outfitId, action, { playbackRate = 1.0, instant = false, onReady = null } = {}) {
+        play(outfitId, action, { playbackRate = 1.0, instant = false, loop = null, onReady = null, onEnded = null } = {}) {
           const startMs = performance.now();
           const myReq = ++this.reqId;
 
@@ -2235,28 +2368,62 @@
             clipKey = fb;
           }
 
+          const shouldLoop = (loop !== null) ? Boolean(loop) : LOOPING_ACTIONS.has(action);
+
           if (!this.gl) {
             this.canvas.style.display = "none";
             this.fallbackImg.style.display = "block";
             this.fallbackImg.src = outfit.refImg;
-            if (onReady) onReady();
+            if (onReady) onReady(0);
+            markStageReady();
             return;
           }
 
           const v = this._getOrCreateVideo(clipKey);
           const keyMode = (clipKey === "pajama-sleep") ? 0 : outfit.keyMode;
-          const align = CLIP_ALIGN[clipKey] || CLIP_ALIGN.default;
 
           const commitSwap = () => {
             if (myReq !== this.reqId) return;
+            const align = this._getCalibratedAlign(clipKey);
+            v.loop = shouldLoop;
             v.playbackRate = playbackRate;
-            v.play().catch(() => {});
 
             const oldEntry = this.activeEntry;
             if (oldEntry && oldEntry.video !== v) {
+              if (oldEntry.cleanupEnded) oldEntry.cleanupEnded();
               this._parkAtZero(oldEntry.video);
+            } else if (oldEntry && oldEntry.cleanupEnded) {
+              oldEntry.cleanupEnded();
             }
-            this.activeEntry = { key: clipKey, video: v, keyMode, align };
+
+            let cleanupEnded = null;
+            const swapMs = performance.now();
+            if (!shouldLoop && onEnded) {
+              let fired = false;
+              const fireEnd = () => {
+                if (fired || myReq !== this.reqId) return;
+                if (performance.now() - swapMs < 400) return;
+                fired = true;
+                cleanup();
+                onEnded();
+              };
+              const onTimeUpdate = () => {
+                if (performance.now() - swapMs < 400) return;
+                if (v.duration && isFinite(v.duration) && v.currentTime >= v.duration - 0.05) {
+                  fireEnd();
+                }
+              };
+              const cleanup = () => {
+                v.removeEventListener("ended", fireEnd);
+                v.removeEventListener("timeupdate", onTimeUpdate);
+              };
+              v.addEventListener("ended", fireEnd);
+              v.addEventListener("timeupdate", onTimeUpdate);
+              cleanupEnded = cleanup;
+            }
+
+            v.play().catch(() => {});
+            this.activeEntry = { key: clipKey, video: v, keyMode, align, loop: shouldLoop, cleanupEnded };
 
             this.canvas.style.display = "block";
             this.fallbackImg.style.display = "none";
@@ -2266,18 +2433,20 @@
             this.latencyLog.push({ clipKey, latencyMs: latency, ts: Date.now() });
             if (this.latencyLog.length > 50) this.latencyLog.shift();
 
-            if (onReady) onReady();
+            const durMs = (v.duration && isFinite(v.duration)) ? Math.round((v.duration / playbackRate) * 1000) : 0;
+            if (onReady) onReady(durMs);
+            markStageReady();
             this._startLoop();
           };
 
           const prepareFrameZero = () => {
             if (myReq !== this.reqId) return;
-            if (this.activeEntry && this.activeEntry.key === clipKey) {
+            if (this.activeEntry && this.activeEntry.key === clipKey && shouldLoop) {
               commitSwap();
               return;
             }
             try {
-              if (v.currentTime > 0.08) {
+              if (v.currentTime > 0.04) {
                 let done = false;
                 const finish = () => {
                   if (done) return;
@@ -2287,7 +2456,7 @@
                 };
                 v.addEventListener("seeked", finish, { once: true });
                 v.currentTime = 0;
-                setTimeout(finish, 60); // hard cap so swap is never delayed
+                setTimeout(finish, 60);
                 return;
               }
             } catch (e) {}
@@ -2309,13 +2478,13 @@
               this.missingClips.add(clipKey);
               if (myReq !== this.reqId) return;
               if (action === "sleep" && clipKey !== "pajama-sleep") {
-                this.play("pajama", "sleep", { playbackRate, instant: true, onReady });
+                this.play("pajama", "sleep", { playbackRate, instant: true, loop: true, onReady, onEnded });
               } else {
                 const fbAct = ACTION_FALLBACK[action] || "idle";
                 if (fbAct !== action) {
-                  this.play(effectiveOutfitId, fbAct, { playbackRate, instant: true, onReady });
+                  this.play(effectiveOutfitId, fbAct, { playbackRate, instant: true, loop, onReady, onEnded });
                 } else if (action !== "idle") {
-                  this.play(effectiveOutfitId, "idle", { playbackRate, instant: true, onReady });
+                  this.play(effectiveOutfitId, "idle", { playbackRate, instant: true, loop: true, onReady });
                 }
               }
             };
@@ -2329,6 +2498,7 @@
           if (!this.gl || !this.activeEntry) return;
           const gl = this.gl;
           const cur = this.activeEntry;
+          cur.align = this._getCalibratedAlign(cur.key);
           gl.viewport(0, 0, this.canvas.width, this.canvas.height);
           gl.clearColor(0, 0, 0, 0);
           gl.clear(gl.COLOR_BUFFER_BIT);
@@ -2345,6 +2515,7 @@
           gl.uniform3f(this.uAlignA, cur.align.x, cur.align.y, cur.align.scale);
           gl.uniform3f(this.uAlignB, cur.align.x, cur.align.y, cur.align.scale);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          this._updateMotionOverlays(cur.key, cur.align, cur.video.currentTime || 0);
         }
 
         _startLoop() {
@@ -2427,11 +2598,14 @@
          ============================================================ */
       const dom = {
         metaThemeColor: document.getElementById("metaThemeColor"),
+        stageColumn: document.getElementById("stageColumn"),
         stageFrame: document.getElementById("stageFrame"),
+        stageLoading: document.getElementById("stageLoading"),
         stageSpotlight: document.getElementById("stageSpotlight"),
         fireworksCanvas: document.getElementById("fireworksCanvas"),
         floatLayer: document.getElementById("floatLayer"),
         dollViewport: document.getElementById("dollViewport"),
+        dollShadow: document.getElementById("dollShadow"),
         dollCanvas: document.getElementById("dollCanvas"),
         dollFallback: document.getElementById("dollFallback"),
         headAccessories: document.getElementById("headAccessories"),
@@ -2536,45 +2710,88 @@
         return "idle";
       }
 
+      function markStageReady() {
+        if (rt.stageReady) return;
+        rt.stageReady = true;
+        requestAnimationFrame(() => {
+          if (dom.stageColumn) dom.stageColumn.classList.add("is-ready");
+        });
+      }
+
+      function clearActionParticles() {
+        if (dom.floatLayer) dom.floatLayer.innerHTML = "";
+      }
+
+      function getRestingSpeech(prevAction) {
+        if (rt.inBedroom) return "呼呼…安靜地蓋著被子熟睡中…";
+        if (rt.isDrowsy) return "唔…有點想睡覺了，有事叫我就好喔。";
+        if (["cake", "pudding", "cookie", "cherry", "milk", "cocoa"].includes(prevAction)) {
+          return "吃飽喝足好滿足～現在乖乖待在房間陪你。";
+        }
+        if (["rpsRock", "rpsScissors", "rpsPaper"].includes(prevAction)) {
+          return "猜拳真好玩～準備好隨時可以再出下一拳喔！";
+        }
+        if (["nuzzle", "hug", "tapEars", "tapCherry", "tapCheek", "laugh", "stretch", "wave"].includes(prevAction)) {
+          return `剛才玩得好開心～現在穿著${OUTFITS[rt.displayOutfit].name}在${ROOMS[state.room].name}陪你喔。`;
+        }
+        return null;
+      }
+
       /**
-       * Unified synchronized action player.
-       * Visual frame, clip badge, speech, and sparkles all sync together when the video is ready!
+       * Unified Action State Machine (ActionFSM):
+       * Video Frame-0, clip badge, speech bubble, particles, and music start AND end in strict lockstep.
        */
       function playAction(action, durationMs = 0, opts = {}) {
+        const myToken = ++rt.actionToken;
         if (rt.actionTimer) { clearTimeout(rt.actionTimer); rt.actionTimer = null; }
         if (!opts.keepRpsGesture) hideRpsGesture();
+        if (!opts.keepParticles) clearActionParticles();
 
         const resolvedAction = (action === "idle" && rt.isDrowsy && !rt.inBedroom) ? "drowsy" : action;
         const targetOutfit = (resolvedAction === "sleep" && rt.inBedroom) ? "pajama" : rt.displayOutfit;
         const label = opts.badgeLabel || ACTION_LABELS[resolvedAction] || resolvedAction;
         const rate = (rt.isDrowsy && resolvedAction !== "sleep") ? 0.78 : 1.0;
+        const isLoop = (opts.loop !== undefined) ? Boolean(opts.loop) : LOOPING_ACTIONS.has(resolvedAction);
+
+        const returnToRest = () => {
+          if (myToken !== rt.actionToken) return;
+          if (rt.actionTimer) { clearTimeout(rt.actionTimer); rt.actionTimer = null; }
+          clearActionParticles();
+          if (rt.isDancing && rt.currentDanceId) {
+            playAction(rt.currentDanceId);
+          } else if (rt.inBedroom) {
+            playAction("sleep", 0, { instant: true });
+          } else {
+            const restSpeech = opts.postSpeech !== undefined ? opts.postSpeech : getRestingSpeech(resolvedAction);
+            playAction(getRestingAction(), 0, { instant: true, speech: restSpeech || undefined });
+          }
+        };
 
         rt.currentAction = resolvedAction;
         rt.currentBadgeLabel = label;
-        updateClipBadge(targetOutfit, label); // immediate sync so initial load never mismatches!
 
         player.play(targetOutfit, resolvedAction, {
           playbackRate: rate,
           instant: Boolean(opts.instant),
-          onReady: () => {
+          loop: isLoop,
+          onReady: (clipDurMs) => {
+            if (myToken !== rt.actionToken) return;
             updateClipBadge(targetOutfit, label);
             if (opts.speech) setSpeech(opts.speech);
             if (opts.fx) spawnFloat(opts.fx, opts.fxCount || 3);
             if (opts.onVisualReady) opts.onVisualReady();
 
-            if (durationMs > 0) {
-              if (rt.actionTimer) clearTimeout(rt.actionTimer);
-              rt.actionTimer = setTimeout(() => {
-                if (rt.isDancing && rt.currentDanceId) {
-                  playAction(rt.currentDanceId);
-                } else if (rt.inBedroom) {
-                  playAction("sleep", 0, { instant: true });
-                } else {
-                  playAction(getRestingAction());
-                }
-              }, durationMs);
+            if (!isLoop) {
+              // Strict sync: prefer exact video duration, capped by explicit durationMs if shorter
+              const effectiveMs = clipDurMs > 200
+                ? (durationMs > 0 ? Math.min(clipDurMs + 80, durationMs) : clipDurMs + 80)
+                : (durationMs > 0 ? durationMs : 4600);
+              rt.actionTimer = setTimeout(returnToRest, effectiveMs);
+            } else if (durationMs > 0) {
+              rt.actionTimer = setTimeout(returnToRest, durationMs);
             }
-          }
+          },
+          onEnded: !isLoop ? returnToRest : null
         });
       }
 
@@ -2600,6 +2817,7 @@
         for (const m of MILESTONES) {
           if (prev < m.at && state.intimacy >= m.at && !state.unlockedRewards.includes(m.id)) {
             state.unlockedRewards.push(m.id);
+            if (!state.equippedAccessories.includes(m.id)) state.equippedAccessories.push(m.id);
             synth.playChime("milestone");
             spawnFloat([m.icon, "✨", "💗"], 5);
             showMilestoneToast(`${m.icon} 解鎖「${m.name}」！${m.line}`);
@@ -2724,12 +2942,28 @@
               "揮揮長袖子～隨時想找我都沒問題喔。",
               "看到你跟我打招呼，心情馬上亮起來了！"
             ]
+          },
+          laugh: {
+            clip: "laugh", label: "開心大笑", fx: ["✨", "💗", "🌸"], mood: 6, fullness: -2, intimacy: 3,
+            lines: [
+              "哈哈哈哈～被你逗得眼睛都笑彎起來了！",
+              "嘻嘻～跟你在一起真的每天都好好笑喔！",
+              "開心到忍不住原地蹦蹦跳了啦～"
+            ]
+          },
+          stretch: {
+            clip: "stretch", label: "伸懶腰打哈欠", fx: ["✨", "☁️"], mood: 3, energy: 4, fullness: -1, intimacy: 2,
+            lines: [
+              "嗯──高舉雙袖伸一個大大的懶腰，整個人輕鬆多了！",
+              "哈欠～稍微舒展一下筋骨，你也記得活動一下肩膀喔。",
+              "伸完懶腰精神又回來一點點啦！"
+            ]
           }
         }[part] || { clip: "wave", label: "揮手打招呼", fx: ["✨"], mood: 3, fullness: -2, intimacy: 2, lines: ["嗨嗨～我在這裡喔！"] };
 
         adjustStats({ mood: cfg.mood || 0, energy: cfg.energy || 0, fullness: cfg.fullness || 0 });
         addIntimacy(part, cfg.intimacy || 2);
-        playAction(cfg.clip, 4800, {
+        playAction(cfg.clip, 0, {
           instant: true,
           badgeLabel: cfg.label,
           speech: drowsyNote + pickLine(part, cfg.lines),
@@ -2810,8 +3044,8 @@
         const baseLine = pickLine(`food-${food.id}`, food.lines);
         const finalMsg = `${prefix}${sipNote}${baseLine}${wishBonus ? " " + wishBonus : ""}`;
 
-        // Visual, badge, speech, and subtle hearts sync together when the eating video renders!
-        playAction(food.id, 5000, {
+        // Visual, badge, speech, and subtle hearts sync together on Frame-0 AND end cleanly when the video ends!
+        playAction(food.id, 0, {
           badgeLabel: ACTION_LABELS[food.id],
           speech: finalMsg,
           fx: food.favorite ? ["💗", "✨"] : ["✨"],
@@ -2890,13 +3124,14 @@
         synth.stop();
         if (rt.particleTimer) { clearInterval(rt.particleTimer); rt.particleTimer = null; }
         if (rt.danceDrainTimer) { clearInterval(rt.danceDrainTimer); rt.danceDrainTimer = null; }
+        clearActionParticles();
         dom.stageSpotlight.classList.remove("active");
         dom.stopDanceBtn.style.display = "none";
         renderDanceGrid();
 
         if (!opts.skipIdle) {
           if (!silent) {
-            playAction("wave", 3000, {
+            playAction("wave", 0, {
               instant: true,
               badgeLabel: "休息一下",
               speech: pickLine("stopDance", [
@@ -2905,7 +3140,7 @@
               ])
             });
           } else if (!rt.inBedroom) {
-            playAction(getRestingAction(), 0, { instant: true });
+            playAction(getRestingAction(), 0, { instant: true, speech: "休息一下～現在回到房間陪你囉。" });
           }
         }
       }
@@ -2938,7 +3173,7 @@
         paper:    { icon: "🖐️", name: "布",   beats: "rock",     clip: "rpsPaper" }
       };
 
-      function playRps(playerMove) {
+      function playRps(playerMove, forcedDollMove = null) {
         touchActivity();
         if (checkCountdownGuard()) return;
         if (rt.rpsMatch.locked) return;
@@ -2947,7 +3182,7 @@
         if (rt.isDancing) stopDance(true, { skipIdle: true });
 
         const moves = ["rock", "scissors", "paper"];
-        const dollMove = moves[Math.floor(Math.random() * 3)];
+        const dollMove = (forcedDollMove && RPS_META[forcedDollMove]) ? forcedDollMove : moves[Math.floor(Math.random() * 3)];
         const dMeta = RPS_META[dollMove];
 
         // Assisting UI icons + REAL character hand-gesture MP4 synced simultaneously!
@@ -2983,7 +3218,7 @@
             adjustStats({ mood: 4 });
             addIntimacy("rps", 3);
             dom.rpsRoundLabel.textContent = "你獲勝！";
-            playAction(dMeta.clip, 2400, {
+            playAction(dMeta.clip, 3400, {
               instant: true,
               keepRpsGesture: true,
               badgeLabel: `猜拳出${dMeta.name}・你贏了`,
@@ -2997,7 +3232,7 @@
             adjustStats({ mood: 8 });
             addIntimacy("rps", 3);
             dom.rpsRoundLabel.textContent = `${state.name}獲勝！`;
-            playAction(dMeta.clip, 2400, {
+            playAction(dMeta.clip, 3400, {
               instant: true,
               keepRpsGesture: true,
               badgeLabel: `猜拳出${dMeta.name}・她贏了`,
@@ -3022,7 +3257,7 @@
         } else {
           if (roundResult === "tie") { state.rps.ties++; saveState(); }
           dom.rpsRoundLabel.textContent = "進行中（先拿 2 勝）";
-          playAction(dMeta.clip, 2200, {
+          playAction(dMeta.clip, 3400, {
             instant: true,
             keepRpsGesture: true,
             badgeLabel: `猜拳出${dMeta.name}`,
@@ -3062,7 +3297,7 @@
 
         if (!options.silent) {
           synth.playChime("cute");
-          playAction("wave", 3600, {
+          playAction("wave", 0, {
             instant: true,
             badgeLabel: "換裝展示",
             speech: pickLine(`outfit-${outfitId}`, outfit.lines),
@@ -3244,7 +3479,7 @@
           return prefix + `沒問題！馬上為${uName}跳這首「${res.song.name}」～記得幫我拍拍手喔！`;
         }
 
-        const isUserWantingFood = /我想吃|我好想吃|我想喝|我好想喝|我喜歡吃/.test(t);
+        const isUserWantingFood = /我想吃|我好想吃|我想喝|我好想喝|我喜歡吃|我最喜歡吃|我最愛吃|我愛吃/.test(t);
         const isFeedingHer = /餵你|給你吃|給你喝|請你吃|請你喝|吃點|喝點|吃.*吧|喝.*吧/.test(t);
         const foodMap = [
           { re: /蛋糕/, id: "cake" }, { re: /布丁/, id: "pudding" },
@@ -3258,7 +3493,7 @@
           return res.ok ? res.msg : (prefix + res.msg);
         }
         if (isUserWantingFood) {
-          const wantMatch = text.match(/(?:我想吃|我好想吃|我想喝|我好想喝|我喜歡吃)\s*([^\s，。！？,!?]{1,10})/);
+          const wantMatch = text.match(/(?:我想吃|我好想吃|我想喝|我好想喝|我最喜歡吃|我喜歡吃|我最愛吃|我愛吃)\s*([^\s，。！？,!?]{1,10})/);
           if (wantMatch && wantMatch[1]) {
             const item = wantMatch[1];
             if (!mem.favFoods.includes(item)) mem.favFoods.push(item);
@@ -3856,16 +4091,34 @@
         dom.valEnergy.textContent = state.energy;
         dom.barEnergy.style.width = `${state.energy}%`;
 
-        dom.accessoryBadges.innerHTML = MILESTONES
-          .filter(m => state.unlockedRewards.includes(m.id))
-          .map(m => `<span class="acc-badge-svg" title="${m.name}">${ACCESSORY_SVGS[m.id] || ""}</span>`)
+        const equipped = MILESTONES.filter(m =>
+          state.unlockedRewards.includes(m.id) && state.equippedAccessories.includes(m.id)
+        );
+
+        dom.accessoryBadges.innerHTML = equipped
+          .map(m => `<img class="acc-badge-img" src="${ACCESSORY_IMGS[m.id]}" alt="${m.name}" title="${m.name}" />`)
           .join("");
 
         const classMap = { bow: "acc-bow", star: "acc-star", berry: "acc-berry", crown: "acc-crown" };
-        dom.headAccessories.innerHTML = MILESTONES
-          .filter(m => state.unlockedRewards.includes(m.id))
-          .map(m => `<div class="acc-svg ${classMap[m.id] || ""}" title="${m.name}">${ACCESSORY_SVGS[m.id] || ""}</div>`)
+        dom.headAccessories.innerHTML = equipped
+          .map(m => `<img class="acc-img ${classMap[m.id] || ""}" src="${ACCESSORY_IMGS[m.id]}" alt="" />`)
           .join("");
+      }
+
+      function toggleAccessory(id) {
+        if (!state.unlockedRewards.includes(id)) return;
+        touchActivity();
+        const idx = state.equippedAccessories.indexOf(id);
+        if (idx >= 0) state.equippedAccessories.splice(idx, 1);
+        else state.equippedAccessories.push(id);
+        saveState();
+        renderStatus();
+        renderMilestones();
+        const m = MILESTONES.find(x => x.id === id);
+        if (m) {
+          const on = state.equippedAccessories.includes(id);
+          setSpeech(on ? `戴上「${m.name}」啦！照鏡子覺得好可愛喔～` : `先把「${m.name}」收進飾品盒囉，隨時想戴再點一下就行！`);
+        }
       }
 
       function renderFoodGrid() {
@@ -3920,10 +4173,21 @@
       function renderMilestones() {
         dom.milestoneList.innerHTML = MILESTONES.map(m => {
           const unlocked = state.unlockedRewards.includes(m.id);
+          const worn = unlocked && state.equippedAccessories.includes(m.id);
+          const iconHtml = unlocked
+            ? `<img class="acc-badge-img" src="${ACCESSORY_IMGS[m.id]}" alt="${m.name}" />`
+            : `<span>🔒</span>`;
+          if (unlocked) {
+            return `
+              <button type="button" class="milestone-item unlocked ${worn ? "" : "unequipped"}" data-acc-toggle="${m.id}">
+                <span class="m-left">${iconHtml}<span>${m.name}</span></span>
+                <span class="m-state">${worn ? "✓ 配戴中" : "已取下"}</span>
+              </button>
+            `;
+          }
           return `
-            <div class="milestone-item ${unlocked ? "unlocked" : ""}">
-              <span>${unlocked ? m.icon : "🔒"}</span>
-              <span>${m.name}（親密 ${m.at}）</span>
+            <div class="milestone-item">
+              <span class="m-left">${iconHtml}<span>${m.name}（親密 ${m.at}）</span></span>
             </div>
           `;
         }).join("");
@@ -3968,6 +4232,9 @@
         // Switching away from dance to ANY other tab IMMEDIATELY stops dance + music + dance animation!
         if (tabId !== "dance" && rt.isDancing) {
           stopDance(true);
+        } else if (tabId !== rt.activeTab && !rt.inBedroom && !rt.isDancing && !LOOPING_ACTIONS.has(rt.currentAction)) {
+          // Immediately flush any finished/in-flight one-shot action badge & particles when switching tabs!
+          playAction(getRestingAction(), 0, { instant: true });
         }
         if (tabId !== "rps") hideRpsGesture();
 
@@ -4026,6 +4293,11 @@
       dom.outfitGrid.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-outfit]");
         if (btn) selectOutfit(btn.dataset.outfit);
+      });
+
+      dom.milestoneList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-acc-toggle]");
+        if (btn) toggleAccessory(btn.dataset.accToggle);
       });
 
       dom.roomGrid.addEventListener("click", (e) => {
@@ -4186,8 +4458,22 @@
         getNow,
         getState: () => state,
         getRuntime: () => rt,
+        isStageReady: () => rt.stageReady,
+        getMotionTracksLoaded: () => Boolean(motionTracks && motionTracks.clips),
+        getActiveClipInfo: () => player.activeEntry ? {
+          key: player.activeEntry.key,
+          loop: player.activeEntry.loop,
+          currentTime: player.activeEntry.video.currentTime,
+          duration: player.activeEntry.video.duration,
+          align: player.activeEntry.align,
+          badge: dom.clipBadge.textContent,
+          speech: dom.speechText.textContent
+        } : null,
         getLatencyLog: () => player.latencyLog,
         getLastLatencyMs: () => player.lastSwitchLatencyMs,
+        toggleAccessory,
+        triggerBodyInteract,
+        playRpsForced: (playerMove, dollMove) => playRps(playerMove, dollMove),
         triggerIdleMs: (ms) => { rt.lastActivityMs = Date.now() - ms; evaluateSchedule(false); }
       };
 
