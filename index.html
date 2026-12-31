@@ -508,6 +508,17 @@
       pointer-events: none;
     }
 
+    #videoPoolHost {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 2px;
+      height: 2px;
+      opacity: 0.001;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
     /* Assisting RPS Badge on stage (video itself performs the real hand gesture!) */
     .rps-stage-gesture {
       position: absolute;
@@ -1190,7 +1201,7 @@
           <div class="doll-viewport" id="dollViewport">
             <div class="doll-shadow" id="dollShadow" aria-hidden="true"></div>
             <canvas id="dollCanvas" width="360" height="640"></canvas>
-            <img id="dollFallback" src="./assets/ref-pet.png" alt="互動玩偶" />
+            <img id="dollFallback" alt="互動玩偶" />
             <div class="hotspots" id="dollHotspots">
               <button type="button" class="hotspot-btn hs-cherry" data-body="cherry" aria-label="點頭頂櫻桃"></button>
               <button type="button" class="hotspot-btn hs-ear-l" data-body="ears" aria-label="點左熊耳"></button>
@@ -1424,6 +1435,8 @@
       </div>
     </section>
   </div>
+
+  <div id="videoPoolHost" aria-hidden="true"></div>
 
   <script>
     (() => {
@@ -1709,6 +1722,10 @@
           // Gracefully strip legacy hair-accessory keys from older saves without losing any user progress
           delete merged.unlockedRewards;
           delete merged.equippedAccessories;
+          delete merged.accessories;
+          delete merged.hairAccessories;
+          delete merged.equippedAccessory;
+          delete merged.ownedAccessories;
           if (!OUTFITS[merged.outfit]) merged.outfit = "pet";
           if (!ROOMS[merged.room]) merged.room = "cream";
           if (!DANCES.some(d => d.id === merged.selectedSong)) merged.selectedSong = "danceCandy";
@@ -2022,10 +2039,12 @@
           this.fallbackImg = fallbackImg;
           this.gl = null;
           this.videoPool = new Map();
+          this.maxPoolSize = 7;
+          this.videoHost = document.getElementById("videoPoolHost");
           this.missingClips = new Set();
-          this.preloadedOutfits = new Set();
           this.reqId = 0;
-          this.activeEntry = null; // { key, video, keyMode, align, loop, cleanupEnded }
+          this.pendingClipKey = null;
+          this.activeEntry = null; // { key, video, keyMode, align, loop, cleanupEnded, presentedFrameId, lastUploadedFrameId, lastUploadedTime, rvfcHandle }
           this.prevMeta = null;    // { keyMode, align } stored in texB for seamless crossfade
           this.hasValidTex = false;
           this.fadeDurationMs = 70; // Silky 70ms blend between last valid GPU frame and decoded new Frame 0
@@ -2033,9 +2052,18 @@
           this.rafId = null;
           this.texA = null;
           this.texB = null;
+          this.texScratch = null;
+          this.preloadTimers = [];
+          this.coldFallbackTimer = null;
+          this.retryTimer = null;
+          this.usingColdFallback = false;
+          this.initialPreloadScheduled = false;
+          this.texUploadCount = 0;
+          this.drawCount = 0;
+          this.getImageDataCount = 0;
           this.lastSwitchLatencyMs = 0;
           this.latencyLog = [];
-          // 4x4 corner probe canvas to guarantee undecoded all-black hardware frames NEVER reach WebGL!
+          // 4x4 corner probe canvas used ONLY when verifying a newly switched clip's Frame 0
           this.probeCanvas = document.createElement("canvas");
           this.probeCanvas.width = 4;
           this.probeCanvas.height = 4;
@@ -2045,7 +2073,7 @@
 
         _initWebGL() {
           try {
-            const gl = this.canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true });
+            const gl = this.canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: false });
             if (!gl) return;
             const vsSrc = `
               attribute vec2 aPos;
@@ -2143,6 +2171,7 @@
 
             this.texA = makeTex();
             this.texB = makeTex();
+            this.texScratch = makeTex();
             this.gl = gl;
             this.uTexA = gl.getUniformLocation(prog, "uTexA");
             this.uTexB = gl.getUniformLocation(prog, "uTexB");
@@ -2160,6 +2189,7 @@
           if (!video || video.readyState < 2 || video.seeking || video.videoWidth <= 0) return false;
           if (!this.probeCtx) return true;
           try {
+            this.getImageDataCount++;
             this.probeCtx.clearRect(0, 0, 4, 4);
             this.probeCtx.drawImage(video, 0, 0, 4, 4);
             const d = this.probeCtx.getImageData(0, 0, 4, 4).data;
@@ -2184,19 +2214,89 @@
 
         _getOrCreateVideo(clipKey) {
           let v = this.videoPool.get(clipKey);
-          if (!v) {
-            v = document.createElement("video");
-            v.muted = true;
-            v.loop = true;
-            v.playsInline = true;
-            v.setAttribute("playsinline", "");
-            v.crossOrigin = "anonymous";
-            v.preload = "auto";
-            v.src = `./assets/${clipKey}.mp4`;
-            v.load();
+          if (v) {
+            // Refresh LRU order (move to most-recently-used end)
+            this.videoPool.delete(clipKey);
             this.videoPool.set(clipKey, v);
+            return v;
           }
+          v = document.createElement("video");
+          v.muted = true;
+          v.defaultMuted = true;
+          v.setAttribute("muted", "");
+          v.loop = true;
+          v.playsInline = true;
+          v.setAttribute("playsinline", "");
+          v.setAttribute("webkit-playsinline", "");
+          v.crossOrigin = "anonymous";
+          v.preload = "auto";
+          v.src = `./assets/${clipKey}.mp4`;
+          if (this.videoHost) this.videoHost.appendChild(v);
+          v.load();
+          this.videoPool.set(clipKey, v);
+          this._evictLruIfNeeded(clipKey);
           return v;
+        }
+
+        _evictLruIfNeeded(protectKey) {
+          while (this.videoPool.size > this.maxPoolSize) {
+            let evicted = false;
+            for (const [k, evictV] of this.videoPool.entries()) {
+              if (
+                k === protectKey ||
+                k === "pajama-sleep" ||
+                k === this.pendingClipKey ||
+                (this.activeEntry && this.activeEntry.key === k)
+              ) {
+                continue;
+              }
+              try {
+                if (evictV._rvfcHandle && typeof evictV.cancelVideoFrameCallback === "function") {
+                  evictV.cancelVideoFrameCallback(evictV._rvfcHandle);
+                  evictV._rvfcHandle = 0;
+                }
+                evictV.pause();
+                evictV.removeAttribute("src");
+                evictV.load();
+                if (evictV.parentNode) evictV.parentNode.removeChild(evictV);
+              } catch (e) {}
+              this.videoPool.delete(k);
+              evicted = true;
+              break;
+            }
+            if (!evicted) break;
+          }
+        }
+
+        _bindActiveFrameCounter(entry) {
+          if (!entry || !entry.video || typeof entry.video.requestVideoFrameCallback !== "function") return;
+          const v = entry.video;
+          const onFrame = () => {
+            if (this.activeEntry !== entry) return;
+            entry.presentedFrameId++;
+            entry.rvfcHandle = v.requestVideoFrameCallback(onFrame);
+            v._rvfcHandle = entry.rvfcHandle;
+          };
+          entry.rvfcHandle = v.requestVideoFrameCallback(onFrame);
+          v._rvfcHandle = entry.rvfcHandle;
+        }
+
+        _unbindActiveFrameCounter(entry) {
+          if (!entry || !entry.video) return;
+          if (entry.rvfcHandle && typeof entry.video.cancelVideoFrameCallback === "function") {
+            try { entry.video.cancelVideoFrameCallback(entry.rvfcHandle); } catch (e) {}
+          }
+          entry.rvfcHandle = 0;
+          entry.video._rvfcHandle = 0;
+        }
+
+        resumeIfPaused() {
+          const entry = this.activeEntry;
+          if (!entry || !entry.video) return;
+          const v = entry.video;
+          if (!v.paused) return;
+          const atEnd = !entry.loop && v.duration && isFinite(v.duration) && v.currentTime >= v.duration - 0.05;
+          if (!atEnd) v.play().catch(() => {});
         }
 
         _parkAtZero(video) {
@@ -2209,34 +2309,42 @@
           } catch (e) {}
         }
 
+        _clearPreloadTimers() {
+          for (const t of this.preloadTimers) clearTimeout(t);
+          this.preloadTimers = [];
+        }
+
         preloadCore() {
-          const curPrefix = OUTFITS[rt.displayOutfit]?.prefix || "pet";
-          this._getOrCreateVideo(rt.inBedroom ? "pajama-sleep" : `${curPrefix}-idle`);
-          this._getOrCreateVideo("pajama-sleep");
-          ["nuzzle", "hug", "tapEars", "wave"].forEach((a, i) => {
-            setTimeout(() => this._getOrCreateVideo(`${curPrefix}-${a}`), (i + 1) * 180);
-          });
-          Object.values(OUTFITS).forEach(o => {
-            const img = new Image();
-            img.src = o.refImg;
-          });
+          // Intentionally no-op: cold start prioritizes ONLY the active first clip (no 4x ref-*.png preloads!)
         }
 
         preloadOutfit(outfitId) {
+          if (!rt.stageReady || this.usingColdFallback) return;
           const outfit = OUTFITS[outfitId];
-          if (!outfit || this.preloadedOutfits.has(outfitId)) return;
-          this.preloadedOutfits.add(outfitId);
-          const priority = ["idle", "wave", "nuzzle", "hug", "tapEars"];
-          priority.forEach((act, idx) => {
-            setTimeout(() => {
-              const key = `${outfit.prefix}-${act}`;
-              if (!this.missingClips.has(key)) this._getOrCreateVideo(key);
-            }, idx * 220);
-          });
+          if (!outfit) return;
+          this._clearPreloadTimers();
+          const targets = [
+            { key: `${outfit.prefix}-nuzzle`, delay: 1200 },
+            { key: `${outfit.prefix}-hug`, delay: 2600 }
+          ];
+          if (rt.isNight && outfitId !== "pajama") {
+            targets.push({ key: "pajama-sleep", delay: 3800 });
+          }
+          for (const t of targets) {
+            const tid = setTimeout(() => {
+              if (!rt.stageReady || this.usingColdFallback) return;
+              if (t.key !== "pajama-sleep" && rt.displayOutfit !== outfitId) return;
+              if (this.missingClips.has(t.key) || this.videoPool.has(t.key)) return;
+              this._getOrCreateVideo(t.key);
+            }, t.delay);
+            this.preloadTimers.push(tid);
+          }
         }
 
         cancelPending() {
           this.reqId++;
+          this.pendingClipKey = null;
+          if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
         }
 
         _getCalibratedAlign(clipKey) {
@@ -2269,13 +2377,14 @@
 
         /**
          * Single authoritative ZERO-BLACK-FLASH double-buffered playback switcher.
-         * Keeps the previous valid GPU texture on screen until the incoming video is
-         * truly decoded (requestVideoFrameCallback + 4x4 chromakey corner probe),
-         * then smoothly crossfades (70ms) with zero black frames and zero disappearance.
+         * Uploads validated Frame 0 to texScratch before swapping texA/texB,
+         * never calls getImageData() inside the 60 FPS loop, throttles texImage2D
+         * to real decoded video frames, and recycles <video> decoders via LRU.
          */
         play(outfitId, action, { playbackRate = 1.0, instant = false, loop = null, onReady = null, onEnded = null } = {}) {
           const startMs = performance.now();
           const myReq = ++this.reqId;
+          if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
 
           const effectiveOutfitId = (action === "sleep" && rt.inBedroom) ? "pajama" : (OUTFITS[outfitId] ? outfitId : "pet");
           const outfit = OUTFITS[effectiveOutfitId];
@@ -2286,6 +2395,7 @@
           }
 
           const shouldLoop = (loop !== null) ? Boolean(loop) : LOOPING_ACTIONS.has(action);
+          this.pendingClipKey = clipKey;
 
           if (!this.gl) {
             this.canvas.style.display = "none";
@@ -2296,33 +2406,77 @@
             return;
           }
 
+          // Cold-start 8.5s fallback: display only current outfit's refImg while keeping background video load alive
+          if (!rt.stageReady && !this.coldFallbackTimer) {
+            this.coldFallbackTimer = setTimeout(() => {
+              this.coldFallbackTimer = null;
+              if (rt.stageReady || this.hasValidTex) return;
+              this.usingColdFallback = true;
+              const fbOutfit = OUTFITS[rt.displayOutfit] || outfit;
+              this.fallbackImg.src = fbOutfit.refImg;
+              this.fallbackImg.style.display = "block";
+              this.canvas.style.display = "none";
+              markStageReady();
+            }, 8500);
+          }
+
           const v = this._getOrCreateVideo(clipKey);
           const keyMode = (clipKey === "pajama-sleep") ? 0 : outfit.keyMode;
+          let committed = false;
+
+          const clearTimers = () => {
+            if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
+            if (this.coldFallbackTimer) { clearTimeout(this.coldFallbackTimer); this.coldFallbackTimer = null; }
+          };
 
           const commitSwap = () => {
-            if (myReq !== this.reqId) return;
+            if (committed || myReq !== this.reqId) return;
+            committed = true;
+            clearTimers();
+            this.pendingClipKey = null;
+
+            const gl = this.gl;
             const align = this._getCalibratedAlign(clipKey);
             v.loop = shouldLoop;
             v.playbackRate = playbackRate;
 
+            // Upload-Before-Swap: upload validated Frame 0 into scratch texture before rotating texA/texB!
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, this.texScratch);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v);
+            this.texUploadCount++;
+
             const oldEntry = this.activeEntry;
             if (oldEntry && oldEntry.video !== v) {
               if (oldEntry.cleanupEnded) oldEntry.cleanupEnded();
-              // Preserve the old valid GPU texture inside texB for a seamless 70ms blend!
+              this._unbindActiveFrameCounter(oldEntry);
               if (this.hasValidTex) {
-                const tmp = this.texB;
+                const recycled = this.texB;
                 this.texB = this.texA;
-                this.texA = tmp;
+                this.texA = this.texScratch;
+                this.texScratch = recycled;
                 this.prevMeta = { keyMode: oldEntry.keyMode, align: { ...oldEntry.align } };
                 this.fadeStartMs = performance.now();
               } else {
+                const oldA = this.texA;
+                this.texA = this.texScratch;
+                this.texScratch = oldA;
                 this.prevMeta = null;
               }
               this._parkAtZero(oldEntry.video);
-            } else if (oldEntry) {
-              if (oldEntry.cleanupEnded) oldEntry.cleanupEnded();
+            } else {
+              if (oldEntry) {
+                if (oldEntry.cleanupEnded) oldEntry.cleanupEnded();
+                this._unbindActiveFrameCounter(oldEntry);
+              }
+              const oldA = this.texA;
+              this.texA = this.texScratch;
+              this.texScratch = oldA;
               this.prevMeta = null;
             }
+
+            this.hasValidTex = true;
+            this.usingColdFallback = false;
 
             let cleanupEnded = null;
             const swapMs = performance.now();
@@ -2350,11 +2504,24 @@
               cleanupEnded = cleanup;
             }
 
-            this.activeEntry = { key: clipKey, video: v, keyMode, align, loop: shouldLoop, cleanupEnded };
+            const newEntry = {
+              key: clipKey,
+              video: v,
+              keyMode,
+              align,
+              loop: shouldLoop,
+              cleanupEnded,
+              presentedFrameId: 0,
+              lastUploadedFrameId: 0,
+              lastUploadedTime: v.currentTime || 0,
+              rvfcHandle: 0
+            };
+            this.activeEntry = newEntry;
+            this._bindActiveFrameCounter(newEntry);
 
             this.canvas.style.display = "block";
             this.fallbackImg.style.display = "none";
-            this._drawNow();
+            this._drawNow(true);
             const latency = Math.round(performance.now() - startMs);
             this.lastSwitchLatencyMs = latency;
             this.latencyLog.push({ clipKey, latencyMs: latency, ts: Date.now() });
@@ -2364,11 +2531,38 @@
             if (onReady) onReady(durMs);
             markStageReady();
             this._startLoop();
+            this._evictLruIfNeeded(clipKey);
+
+            if (!this.initialPreloadScheduled) {
+              this.initialPreloadScheduled = true;
+              setTimeout(() => {
+                if (rt.stageReady && !this.usingColdFallback) {
+                  this.preloadOutfit(rt.inBedroom ? "pajama" : rt.displayOutfit);
+                }
+              }, 900);
+            }
+          };
+
+          const scheduleRetry = (retryCount) => {
+            if (committed || myReq !== this.reqId || retryCount >= 2) return;
+            this.retryTimer = setTimeout(() => {
+              this.retryTimer = null;
+              if (committed || myReq !== this.reqId) return;
+              if (this._isVideoFrameValid(v, keyMode)) {
+                commitSwap();
+                return;
+              }
+              if (v.readyState < 2) {
+                try { v.load(); } catch (e) {}
+              }
+              v.play().catch(() => {});
+              scheduleRetry(retryCount + 1);
+            }, 2800);
           };
 
           // Wait until the browser's hardware decoder has ACTUALLY presented a non-black Frame 0!
           const waitForDecodedFrame = () => {
-            if (myReq !== this.reqId) return;
+            if (committed || myReq !== this.reqId) return;
             v.loop = shouldLoop;
             v.playbackRate = playbackRate;
             v.play().catch(() => {});
@@ -2378,34 +2572,34 @@
               return;
             }
 
-            let finished = false;
-            const tryCommit = (attemptsLeft) => {
-              if (finished || myReq !== this.reqId) return;
+            let checkScheduled = false;
+            const tryCommit = () => {
+              checkScheduled = false;
+              if (committed || myReq !== this.reqId) return;
               if (this._isVideoFrameValid(v, keyMode)) {
-                finished = true;
                 commitSwap();
                 return;
               }
-              if (attemptsLeft <= 0) {
-                // Hard safety ceiling (~600ms) — never stall forever even on unusual codecs
-                finished = true;
-                commitSwap();
-                return;
-              }
-              requestAnimationFrame(() => tryCommit(attemptsLeft - 1));
+              scheduleNext();
             };
 
-            if (typeof v.requestVideoFrameCallback === "function") {
-              v.requestVideoFrameCallback(() => tryCommit(12));
-              // Backup poll in case rVFC doesn't fire while paused/backgrounded
-              setTimeout(() => tryCommit(18), 40);
-            } else {
-              requestAnimationFrame(() => tryCommit(24));
-            }
+            const scheduleNext = () => {
+              if (checkScheduled || committed || myReq !== this.reqId) return;
+              checkScheduled = true;
+              if (typeof v.requestVideoFrameCallback === "function") {
+                v.requestVideoFrameCallback(() => tryCommit());
+                setTimeout(() => { if (checkScheduled) tryCommit(); }, 100);
+              } else {
+                setTimeout(() => tryCommit(), 60);
+              }
+            };
+
+            scheduleNext();
+            scheduleRetry(0);
           };
 
           const prepareFrameZero = () => {
-            if (myReq !== this.reqId) return;
+            if (committed || myReq !== this.reqId) return;
             if (this.activeEntry && this.activeEntry.key === clipKey && shouldLoop) {
               waitForDecodedFrame();
               return;
@@ -2432,6 +2626,8 @@
           if (v.readyState >= 2) {
             prepareFrameZero();
           } else {
+            // Proactively wake mobile decoder while waiting for network/decode
+            v.play().catch(() => {});
             const onCanPlay = () => {
               v.removeEventListener("loadeddata", onCanPlay);
               v.removeEventListener("canplay", onCanPlay);
@@ -2443,6 +2639,7 @@
               v.removeEventListener("canplay", onCanPlay);
               this.missingClips.add(clipKey);
               if (myReq !== this.reqId) return;
+              if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
               if (action === "sleep" && clipKey !== "pajama-sleep") {
                 this.play("pajama", "sleep", { playbackRate, instant: true, loop: true, onReady, onEnded });
               } else {
@@ -2457,23 +2654,41 @@
             v.addEventListener("loadeddata", onCanPlay, { once: true });
             v.addEventListener("canplay", onCanPlay, { once: true });
             v.addEventListener("error", onErr, { once: true });
+            scheduleRetry(0);
           }
         }
 
-        _drawNow() {
+        _drawNow(forceRedraw = false) {
           if (!this.gl || !this.activeEntry) return;
           const gl = this.gl;
           const cur = this.activeEntry;
+          const v = cur.video;
+          const curTime = v.currentTime || 0;
+          const canUpload = v.readyState >= 2 && !v.seeking && v.videoWidth > 0;
+          const hasRvfc = typeof v.requestVideoFrameCallback === "function";
+          // On browsers with rVFC, upload strictly when the decoder presents a real new 24fps frame
+          // (v.currentTime interpolates at ~60Hz in Chrome and would otherwise defeat throttling!)
+          const hasNewFrame = canUpload && (
+            hasRvfc
+              ? (cur.presentedFrameId !== cur.lastUploadedFrameId)
+              : (Math.abs(curTime - cur.lastUploadedTime) > 0.035)
+          );
+          const isFading = Boolean(this.prevMeta && this.fadeDurationMs > 0);
+
+          // Skip redundant uploads & draws on unchanged 24fps frames (NO getImageData in rAF loop!)
+          if (!forceRedraw && !hasNewFrame && !isFading) return;
+
           cur.align = this._getCalibratedAlign(cur.key);
 
-          const frameValid = this._isVideoFrameValid(cur.video, cur.keyMode);
-          if (frameValid) {
+          if (hasNewFrame) {
             gl.activeTexture(gl.TEXTURE0);
             gl.bindTexture(gl.TEXTURE_2D, this.texA);
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cur.video);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v);
+            cur.lastUploadedTime = curTime;
+            cur.lastUploadedFrameId = cur.presentedFrameId;
             this.hasValidTex = true;
+            this.texUploadCount++;
           } else if (!this.hasValidTex) {
-            // Never clear/draw an undecoded black surface on cold start
             return;
           }
 
@@ -2506,7 +2721,8 @@
           const bAlign = this.prevMeta ? this.prevMeta.align : cur.align;
           gl.uniform3f(this.uAlignB, bAlign.x, bAlign.y, bAlign.scale);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-          this._updateMotionOverlays(cur.key, cur.align, cur.video.currentTime || 0);
+          this.drawCount++;
+          this._updateMotionOverlays(cur.key, cur.align, curTime);
         }
 
         _startLoop() {
@@ -4288,7 +4504,7 @@
       });
 
       dom.panelScroll.addEventListener("scroll", touchActivity, { passive: true });
-      window.addEventListener("pointerdown", () => { touchActivity(); synth.unlock(); }, { passive: true });
+      window.addEventListener("pointerdown", () => { touchActivity(); synth.unlock(); player.resumeIfPaused(); }, { passive: true });
 
       if (window.visualViewport) {
         const onVvResize = () => {
@@ -4333,17 +4549,13 @@
 
         selectRoom(state.room, true);
         rt.displayOutfit = state.outfit;
-        player.preloadCore();
 
-        // Evaluate schedule FIRST before playing any idle clip!
+        // Evaluate schedule FIRST before playing any idle clip! (No preloads before first frame!)
         evaluateSchedule(true);
 
         // Only play daytime idle if NOT sleeping in bedroom and NOT in NYE celebration
         if (!rt.inBedroom && rt.nyePhase === "none" && !player.activeEntry) {
           playAction("idle", 0, { instant: true });
-          player.preloadOutfit(rt.displayOutfit);
-        } else if (rt.inBedroom) {
-          player.preloadOutfit("pajama");
         }
 
         renderAll();
@@ -4380,6 +4592,14 @@
         } : null,
         getLatencyLog: () => player.latencyLog,
         getLastLatencyMs: () => player.lastSwitchLatencyMs,
+        getPerfStats: () => ({
+          poolSize: player.videoPool.size,
+          domVideoCount: document.querySelectorAll("video").length,
+          texUploadCount: player.texUploadCount,
+          drawCount: player.drawCount,
+          getImageDataCount: player.getImageDataCount,
+          usingColdFallback: player.usingColdFallback
+        }),
         triggerBodyInteract,
         playRpsForced: (playerMove, dollMove) => playRps(playerMove, dollMove),
         triggerIdleMs: (ms) => { rt.lastActivityMs = Date.now() - ms; evaluateSchedule(false); }
