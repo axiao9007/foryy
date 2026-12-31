@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#ffb7cf" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="互動玩偶" />
@@ -64,55 +65,55 @@
       --rug-b: #f3e8ff;
     }
 
-    /* Cozy warm rosy twilight night palette (stays pink/warm, never harsh dark purple!) */
+    /* Cozy warm pastel-pink night ambiance (moonlight + warm nightlight, NEVER harsh dark purple!) */
     body.is-night {
-      --bg-page: #4a3040;
-      --bg-card: #5d3e51;
-      --bg-soft: #6c495e;
-      --bg-chip: #7d546d;
-      --text-main: #fff5fa;
-      --text-sub: #f0d3e2;
-      --accent: #ff8fb8;
-      --accent-strong: #ff6fa3;
-      --accent-soft: #875573;
-      --border: #825b73;
-      --shadow: 0 12px 32px rgba(42, 18, 34, 0.42);
-      --window-sky-top: #1b224b;
-      --window-sky-bot: #3a3d72;
-      --bulb-glow: rgba(255, 218, 128, 0.95);
-      --bulb-color: #ffe89e;
+      --bg-page: #5d3d4e;
+      --bg-card: #704b5f;
+      --bg-soft: #7e566c;
+      --bg-chip: #91637c;
+      --text-main: #fff6fa;
+      --text-sub: #f4d9e7;
+      --accent: #ff94bc;
+      --accent-strong: #ff73a7;
+      --accent-soft: #96647f;
+      --border: #9a6e86;
+      --shadow: 0 12px 32px rgba(56, 26, 44, 0.38);
+      --window-sky-top: #373e6e;
+      --window-sky-bot: #6c5985;
+      --bulb-glow: rgba(255, 224, 140, 0.98);
+      --bulb-color: #ffeca8;
     }
 
     body.is-night.room-cream {
-      --wall-top: #6b4159;
-      --wall-mid: #7d4e68;
-      --wall-floor: #593549;
-      --rug-a: #9e6583;
-      --rug-b: #85516d;
+      --wall-top: #8f5c76;
+      --wall-mid: #a36c88;
+      --wall-floor: #7a4b64;
+      --rug-a: #c282a2;
+      --rug-b: #a86c8b;
     }
 
     body.is-night.room-peach {
-      --wall-top: #754b42;
-      --wall-mid: #8a5b50;
-      --wall-floor: #5e3c35;
-      --rug-a: #ad7768;
-      --rug-b: #916154;
+      --wall-top: #96685e;
+      --wall-mid: #ab796d;
+      --wall-floor: #7d544c;
+      --rug-a: #c79081;
+      --rug-b: #ad796b;
     }
 
     body.is-night.room-mint {
-      --wall-top: #385e61;
-      --wall-mid: #477578;
-      --wall-floor: #2c4c4f;
-      --rug-a: #5e9496;
-      --rug-b: #4b7a7d;
+      --wall-top: #567d80;
+      --wall-mid: #689496;
+      --wall-floor: #47686b;
+      --rug-a: #7eadb0;
+      --rug-b: #689496;
     }
 
     body.is-night.room-starry {
-      --wall-top: #4b3d6e;
-      --wall-mid: #5d4d85;
-      --wall-floor: #3e325c;
-      --rug-a: #7e68ad;
-      --rug-b: #685594;
+      --wall-top: #745b87;
+      --wall-mid: #886c9c;
+      --wall-floor: #614a73;
+      --rug-a: #a486bd;
+      --rug-b: #8c70a3;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -177,7 +178,7 @@
       user-select: none;
     }
 
-    /* Room Layer + Distinct Per-Room Furniture & Decor */
+    /* Room Layer + Distinct Illustrated Per-Room Architecture, Windows & Furniture */
     .room-layer {
       position: absolute;
       inset: 0;
@@ -185,10 +186,49 @@
       z-index: 1;
     }
 
+    .room-wallpaper {
+      position: absolute;
+      inset: 0 0 32% 0;
+      opacity: 0.45;
+      transition: opacity 0.4s ease;
+    }
+    body.room-cream .room-wallpaper {
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 18px, transparent 18px 36px);
+    }
+    body.room-peach .room-wallpaper {
+      background: linear-gradient(180deg, transparent 0 74%, rgba(235, 195, 168, 0.38) 74% 76%, rgba(255, 245, 236, 0.45) 76% 100%);
+    }
+    body.room-mint .room-wallpaper {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0 14px, transparent 14px 28px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.22) 0 14px, transparent 14px 28px);
+    }
+    body.room-starry .room-wallpaper {
+      background: radial-gradient(circle at 20% 28%, rgba(255, 242, 196, 0.35) 0 2px, transparent 3px),
+                  radial-gradient(circle at 75% 22%, rgba(255, 242, 196, 0.35) 0 2px, transparent 3px),
+                  radial-gradient(circle at 46% 42%, rgba(255, 224, 244, 0.35) 0 2.5px, transparent 3.5px);
+      background-size: 90px 80px;
+    }
+    body.is-night .room-wallpaper { opacity: 0.25; }
+
+    /* Soft Moonlight Beam + Warm Nightlight Glow Overlay (keeps rooms rosy & cozy at night!) */
+    .night-ambiance {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      background:
+        radial-gradient(ellipse 56% 52% at 80% 26%, rgba(255, 242, 206, 0.24) 0%, rgba(235, 220, 255, 0.08) 52%, transparent 78%),
+        radial-gradient(circle 140px at 14% 72%, rgba(255, 214, 148, 0.34) 0%, rgba(255, 182, 178, 0.14) 52%, transparent 80%);
+    }
+    body.is-night .night-ambiance { opacity: 1; }
+
     .string-lights {
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 42px;
+      height: 40px;
       z-index: 3;
     }
 
@@ -198,156 +238,38 @@
       filter: drop-shadow(0 0 6px var(--bulb-glow));
     }
 
-    .room-window {
-      position: absolute;
-      top: 32px;
-      right: 16px;
-      width: 94px;
-      height: 90px;
-      border-radius: 16px;
-      border: 4px solid #fff8fb;
-      background: linear-gradient(180deg, var(--window-sky-top), var(--window-sky-bot));
-      box-shadow: inset 0 0 12px rgba(255,255,255,0.45), 0 4px 10px rgba(0,0,0,0.08);
-      overflow: hidden;
-      transition: border-radius 0.35s ease, background 0.45s ease;
-    }
-
-    body.room-peach .room-window { border-radius: 48px 48px 10px 10px; border-color: #fff3e6; }
-    body.room-mint  .room-window { border-radius: 12px; border-color: #f0fff9; }
-    body.room-starry .room-window { border-radius: 50%; width: 92px; height: 92px; border-color: #f7eeff; }
-    body.is-night .room-window { border-color: #9e758f; }
-
-    .window-cross-v, .window-cross-h {
-      position: absolute;
-      background: rgba(255, 248, 251, 0.85);
-    }
-    body.is-night .window-cross-v, body.is-night .window-cross-h {
-      background: rgba(158, 117, 143, 0.75);
-    }
-    .window-cross-v { top: 0; bottom: 0; left: 50%; width: 3px; transform: translateX(-50%); }
-    .window-cross-h { left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%); }
-
-    .window-sun {
-      position: absolute;
-      width: 22px; height: 22px; border-radius: 50%;
-      top: 12px; right: 14px;
-      background: radial-gradient(circle, #fff7b8 0%, #ffd36b 75%);
-      box-shadow: 0 0 12px rgba(255, 214, 102, 0.85);
-      transition: opacity 0.45s ease;
-    }
-    body.is-night .window-sun { opacity: 0; }
-
-    .window-cloud {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 999px;
-      height: 13px; width: 32px;
-      top: 22px; left: 12px;
-      animation: cloudDrift 18s linear infinite;
-    }
-    .window-cloud::after {
-      content: "";
-      position: absolute;
-      width: 16px; height: 16px;
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 50%;
-      top: -6px; left: 8px;
-    }
-    body.is-night .window-cloud { opacity: 0; }
-
-    .window-moon {
-      position: absolute;
-      width: 22px; height: 22px; border-radius: 50%;
-      top: 14px; right: 16px;
-      box-shadow: -6px 3px 0 0 #ffe999;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-    }
-    body.is-night .window-moon { opacity: 1; }
-
-    .window-star {
-      position: absolute;
-      width: 4px; height: 4px; border-radius: 50%;
-      background: #fff4b8;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-    }
-    body.is-night .window-star { opacity: 0.95; animation: twinkle 2.8s ease-in-out infinite; }
-
-    /* Room-specific decor visibility */
+    /* Per-room SVG Scene Containers */
     .room-decor { position: absolute; inset: 0; display: none; }
+    .room-decor svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     body.room-cream  .decor-cream  { display: block; }
     body.room-peach  .decor-peach  { display: block; }
     body.room-mint   .decor-mint   { display: block; }
     body.room-starry .decor-starry { display: block; }
 
-    .room-bookshelf {
-      position: absolute;
-      left: 14px; bottom: 28%;
-      width: 72px; height: 90px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.68);
-      border: 2px solid rgba(226, 178, 198, 0.6);
-      padding: 6px;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    body.is-night .room-bookshelf {
-      background: rgba(124, 80, 106, 0.62);
-      border-color: rgba(206, 152, 182, 0.45);
-    }
-    .shelf-row {
-      display: flex; align-items: flex-end; gap: 3px;
-      border-bottom: 3px solid rgba(214, 159, 181, 0.65);
-      padding-bottom: 2px; height: 23px;
-    }
-    .book { width: 9px; border-radius: 2px; }
-
-    .decor-prop-left {
-      position: absolute;
-      left: 16px; bottom: 26%;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      background: rgba(255,255,255,0.52);
-      border: 2px solid rgba(255,255,255,0.6);
-      border-radius: 14px;
-      padding: 8px 10px;
-      font-size: 26px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-    }
-    body.is-night .decor-prop-left {
-      background: rgba(255, 232, 245, 0.16);
-      border-color: rgba(255, 224, 240, 0.25);
-    }
-
-    .decor-prop-right {
-      position: absolute;
-      right: 16px; bottom: 18%;
-      font-size: 32px;
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
-    }
-
-    .decor-banner-top {
-      position: absolute;
-      top: 44px; left: 18px;
-      font-size: 16px;
-      letter-spacing: 6px;
-      opacity: 0.78;
-    }
+    .svg-day-el { transition: opacity 0.45s ease; }
+    .svg-night-el { opacity: 0; transition: opacity 0.45s ease; }
+    body.is-night .svg-day-el { opacity: 0; }
+    body.is-night .svg-night-el { opacity: 1; }
+    body.is-night .svg-lamp-glow { opacity: 0.92; }
+    .svg-lamp-glow { opacity: 0.28; transition: opacity 0.45s ease; }
 
     .room-rug {
       position: absolute;
       left: 50%;
-      bottom: 5%;
+      bottom: 8px;
       transform: translateX(-50%);
-      width: 74%;
-      max-width: 286px;
-      height: 46px;
+      width: 76%;
+      max-width: 292px;
+      height: 52px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, var(--rug-b) 0%, var(--rug-a) 75%);
-      border: 3px dashed rgba(255, 255, 255, 0.6);
+      background: radial-gradient(ellipse at center, var(--rug-b) 0%, var(--rug-a) 78%);
+      border: 3px dashed rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 2px 10px rgba(180, 90, 128, 0.12);
       transition: background 0.45s ease;
+      z-index: 2;
     }
 
-    /* Bedroom Layer (when sleeping at night) */
+    /* Bedroom Layer (warm rosy blush night bedroom — NOT harsh dark purple!) */
     .bedroom-layer {
       position: absolute;
       inset: 0;
@@ -355,7 +277,9 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.3s ease;
-      background: linear-gradient(180deg, #4b3148 0%, #5e3d59 64%, #452d42 64%, #3c2639 100%);
+      background:
+        radial-gradient(circle 160px at 14% 64%, rgba(255, 220, 150, 0.35), transparent 72%),
+        linear-gradient(180deg, #6b4358 0%, #80526a 64%, #5e3a4d 64%, #523244 100%);
     }
 
     .stage-frame.in-bedroom .bedroom-layer { opacity: 1; }
@@ -370,12 +294,12 @@
     }
     .nightlight-bulb {
       width: 26px; height: 26px; border-radius: 50%;
-      background: #ffe9a8;
-      box-shadow: 0 0 30px 12px rgba(255, 220, 132, 0.55);
+      background: #fff0b8;
+      box-shadow: 0 0 32px 14px rgba(255, 224, 145, 0.62);
     }
     .nightlight-base {
       width: 20px; height: 12px;
-      background: #8a6250;
+      background: #9c7260;
       border-radius: 4px;
       margin-top: -2px;
     }
@@ -391,17 +315,17 @@
       position: absolute;
       left: 6%; right: 6%; top: 0;
       height: 66px;
-      background: linear-gradient(180deg, #9c6e58, #7a5241);
+      background: linear-gradient(180deg, #b5846e, #8f6350);
       border-radius: 20px 20px 4px 4px;
-      border: 3px solid #b5856c;
+      border: 3px solid #cfa08a;
     }
     .bed-mattress {
       position: absolute;
       left: 2%; right: 2%; bottom: 0;
       height: 74px;
-      background: #8c5c79;
+      background: #ad7294;
       border-radius: 16px;
-      border: 3px solid #b882a2;
+      border: 3px solid #d49abb;
     }
 
     /* Behind-Doll Effects Layer */
@@ -444,7 +368,7 @@
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
     }
 
-    /* Doll Stage Container — feet planted solidly ON the rug & shadow */
+    /* Doll Stage Container — shoe soles locked directly onto ground shadow & pink rug center */
     .doll-wrap {
       position: absolute;
       inset: 0;
@@ -452,28 +376,13 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 1%;
+      padding-bottom: 24px;
       pointer-events: none;
     }
 
-    .doll-shadow {
-      position: absolute;
-      bottom: 8.5%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 108px;
-      height: 16px;
-      border-radius: 50%;
-      background: rgba(110, 52, 82, 0.24);
-      filter: blur(4px);
-      z-index: 4;
-      transition: opacity 0.25s ease;
-    }
-    .stage-frame.in-bedroom .doll-shadow { opacity: 0; }
-
     .doll-viewport {
       position: relative;
-      height: 92%;
+      height: 89%;
       aspect-ratio: 9 / 16;
       max-width: 92%;
       display: flex;
@@ -482,8 +391,24 @@
       pointer-events: auto;
     }
 
-    .stage-frame.in-bedroom .doll-wrap { padding-bottom: 0%; }
-    .stage-frame.in-bedroom .doll-viewport { height: 96%; }
+    .doll-shadow {
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(112, 50, 82, 0.36) 0%, rgba(112, 50, 82, 0.14) 62%, transparent 100%);
+      filter: blur(2.5px);
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .stage-frame.in-bedroom .doll-shadow { opacity: 0; }
+
+    .stage-frame.in-bedroom .doll-wrap { padding-bottom: 1%; }
+    .stage-frame.in-bedroom .doll-viewport { height: 95%; }
 
     #dollCanvas {
       position: absolute;
@@ -492,6 +417,7 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      z-index: 2;
       pointer-events: none;
     }
 
@@ -503,57 +429,67 @@
       height: 92%;
       object-fit: contain;
       display: none;
+      z-index: 2;
       pointer-events: none;
-      margin-bottom: 7%;
     }
 
-    /* Hair Accessories anchored directly on her bear-ear headband (no sky floating!) */
+    /* Custom Drawn SVG Hair Accessories anchored accurately on her bear-ear headband */
     .head-accessories {
       position: absolute;
-      top: 30%;
+      top: 31%;
       left: 50%;
       transform: translateX(-50%);
-      width: 52%;
-      height: 15%;
+      width: 64%;
+      height: 20%;
       z-index: 9;
       pointer-events: none;
       transition: opacity 0.2s ease;
     }
     .stage-frame.in-bedroom .head-accessories { opacity: 0; }
 
-    .acc-item {
+    .acc-svg {
       position: absolute;
-      font-size: 15px;
-      line-height: 1;
-      filter: drop-shadow(0 1px 2px rgba(80, 30, 55, 0.35));
+      overflow: visible;
+      filter: drop-shadow(0 1.5px 2px rgba(72, 32, 48, 0.28));
     }
-    .acc-bow   { left: 10%; top: 18%; transform: rotate(-18deg); }
-    .acc-star  { right: 10%; top: 18%; transform: rotate(16deg); }
-    .acc-berry { left: 18%; top: 68%; font-size: 13px; }
-    .acc-crown { left: 50%; top: -18%; transform: translateX(-50%); font-size: 16px; }
+    /* Bow clipped cleanly onto base of left bear ear */
+    .acc-bow   { left: 10%; top: 28%; width: 26%; height: auto; transform: rotate(-18deg); }
+    /* Golden star clip pinned cleanly onto base of right bear ear */
+    .acc-star  { right: 10%; top: 26%; width: 22%; height: auto; transform: rotate(15deg); }
+    /* Strawberry-heart hairpin tucked cleanly into right bangs */
+    .acc-berry { right: 16%; top: 68%; width: 17%; height: auto; transform: rotate(10deg); }
+    /* Mini pearl crown nestled cleanly on upper-left bear ear (never collides with top cherry!) */
+    .acc-crown { left: 8%; top: -2%; width: 24%; height: auto; transform: rotate(-22deg); }
 
-    /* Instant synchronized RPS Hand Gesture Bubble on stage */
+    .acc-badge-svg {
+      display: inline-flex;
+      width: 16px;
+      height: 16px;
+      vertical-align: middle;
+    }
+
+    /* Assisting RPS Badge on stage (video itself performs the real hand gesture!) */
     .rps-stage-gesture {
       position: absolute;
-      right: 12%;
-      top: 46%;
+      right: 10%;
+      top: 44%;
       z-index: 11;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.94);
       color: #4f3140;
       border: 2px solid #ff7ba9;
-      border-radius: 18px;
-      padding: 6px 12px;
-      font-size: 20px;
+      border-radius: 16px;
+      padding: 5px 11px;
+      font-size: 16px;
       font-weight: 800;
-      box-shadow: 0 6px 18px rgba(173, 94, 128, 0.28);
+      box-shadow: 0 6px 16px rgba(173, 94, 128, 0.24);
       display: none;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       pointer-events: none;
     }
-    .rps-stage-gesture.visible { display: inline-flex; animation: popCount 0.25s ease; }
+    .rps-stage-gesture.visible { display: inline-flex; animation: popCount 0.22s ease; }
 
-    /* Direct Body Hotspots */
+    /* Direct Body Hotspots calibrated to exact aligned doll geometry */
     .hotspots { position: absolute; inset: 0; z-index: 8; }
     .hotspot-btn {
       position: absolute;
@@ -564,12 +500,12 @@
       border-radius: 50%;
     }
     .hotspot-btn:focus-visible { background: rgba(255, 123, 169, 0.18); }
-    .hs-cherry { top: 18%; left: 37%; width: 26%; height: 11%; }
-    .hs-ear-l  { top: 23%; left: 14%; width: 22%; height: 12%; }
-    .hs-ear-r  { top: 23%; right: 14%; width: 22%; height: 12%; }
-    .hs-head   { top: 28%; left: 26%; width: 48%; height: 14%; }
-    .hs-cheek  { top: 43%; left: 25%; width: 50%; height: 12%; }
-    .hs-hug    { top: 56%; left: 22%; width: 56%; height: 32%; border-radius: 28px; }
+    .hs-cherry { top: 25%; left: 37%; width: 26%; height: 11%; }
+    .hs-ear-l  { top: 31%; left: 13%; width: 23%; height: 13%; }
+    .hs-ear-r  { top: 31%; right: 13%; width: 23%; height: 13%; }
+    .hs-head   { top: 36%; left: 26%; width: 48%; height: 14%; }
+    .hs-cheek  { top: 51%; left: 24%; width: 52%; height: 12%; }
+    .hs-hug    { top: 64%; left: 20%; width: 60%; height: 34%; border-radius: 28px; }
 
     /* Sleep Zzz overlay */
     .sleep-zzz {
@@ -903,7 +839,8 @@
     /* Desktop Layout */
     @media (min-width: 820px) {
       .app-shell { flex-direction: row; padding: 18px; gap: 18px; align-items: stretch; }
-      .stage-column { flex: 0 0 430px; max-height: none; padding: 0; }
+      .stage-column { flex: 0 0 460px; max-height: none; padding: 0; justify-content: center; }
+      .stage-frame { flex: 0 0 440px; }
       .panel-column { flex: 1; padding: 0; }
     }
 
@@ -943,8 +880,9 @@
     <!-- STAGE COLUMN -->
     <section class="stage-column" aria-label="玩偶舞台">
       <div class="stage-frame" id="stageFrame">
-        <!-- Room Background Layer -->
+        <!-- Room Background Layer (4 Distinct Hand-Illustrated Rooms + Warm Night Ambiance) -->
         <div class="room-layer" aria-hidden="true">
+          <div class="room-wallpaper"></div>
           <div class="string-lights">
             <svg viewBox="0 0 360 44" preserveAspectRatio="none">
               <path d="M0,10 Q90,34 180,14 Q270,34 360,10" fill="none" stroke="rgba(165,120,140,0.45)" stroke-width="2" />
@@ -958,62 +896,254 @@
             </svg>
           </div>
 
-          <div class="room-window">
-            <div class="window-sun"></div>
-            <div class="window-cloud"></div>
-            <div class="window-moon"></div>
-            <div class="window-star" style="top:18px;left:18px;"></div>
-            <div class="window-star" style="top:34px;left:38px;animation-delay:0.8s;"></div>
-            <div class="window-star" style="top:16px;left:52px;animation-delay:1.5s;"></div>
-            <div class="window-star" style="top:54px;left:22px;animation-delay:1.1s;"></div>
-            <div class="window-cross-v"></div>
-            <div class="window-cross-h"></div>
-          </div>
-
-          <!-- Room 1: 奶油粉房 -->
+          <!-- Room 1: 奶油粉房 (Lace Curtained Bay Window, Cream Wooden Bookshelf, Teddy & Pink Table Lamp) -->
           <div class="room-decor decor-cream">
-            <div class="room-bookshelf">
-              <div class="shelf-row">
-                <div class="book" style="height:18px;background:#ffb6cc;"></div>
-                <div class="book" style="height:21px;background:#ffe09c;"></div>
-                <div class="book" style="height:16px;background:#b9e8d8;"></div>
-                <div class="book" style="height:19px;background:#cbb8ff;"></div>
-              </div>
-              <div class="shelf-row">
-                <div class="book" style="height:19px;background:#ffd0b0;"></div>
-                <div class="book" style="height:15px;background:#ffb6cc;"></div>
-                <div class="book" style="height:20px;background:#a8daf5;"></div>
-              </div>
-              <div class="shelf-row">
-                <div class="book" style="height:17px;background:#d2f0c5;"></div>
-                <div class="book" style="height:20px;background:#f7b9d6;"></div>
-              </div>
-            </div>
-            <div class="decor-prop-right">🧸</div>
+            <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+              <!-- Baseboard -->
+              <rect x="0" y="212" width="400" height="8" fill="#f7e3ec" stroke="#e4c2d2" stroke-width="1.5" />
+              <!-- Lace Bay Window (Right) -->
+              <g transform="translate(268, 38)">
+                <rect x="0" y="0" width="108" height="106" rx="14" fill="#fff9fc" stroke="#f0cade" stroke-width="3.5" />
+                <clipPath id="clipWinCream"><rect x="6" y="6" width="96" height="94" rx="10" /></clipPath>
+                <g clip-path="url(#clipWinCream)">
+                  <!-- Day Sky -->
+                  <rect class="svg-day-el" x="6" y="6" width="96" height="94" fill="#b9e5ff" />
+                  <circle class="svg-day-el" cx="76" cy="28" r="13" fill="#ffe487" />
+                  <path class="svg-day-el" d="M18 46 Q24 36 36 39 Q44 33 54 41 Q62 41 62 49 Q62 56 54 56 L22 56 Q14 56 18 46Z" fill="#ffffff" opacity="0.92" />
+                  <path class="svg-day-el" d="M6 88 Q36 72 68 84 Q88 76 104 86 L104 102 L6 102Z" fill="#ffc8de" opacity="0.7" />
+                  <!-- Night Sky -->
+                  <rect class="svg-night-el" x="6" y="6" width="96" height="94" fill="#463e70" />
+                  <path class="svg-night-el" d="M78 20 A13 13 0 1 0 78 44 A10 10 0 1 1 78 20Z" fill="#ffeca0" />
+                  <circle class="svg-night-el" cx="28" cy="26" r="2.2" fill="#fff4c4" />
+                  <circle class="svg-night-el" cx="46" cy="40" r="1.8" fill="#fff4c4" />
+                  <circle class="svg-night-el" cx="34" cy="62" r="1.6" fill="#ffd9ec" />
+                  <circle class="svg-night-el" cx="62" cy="54" r="2" fill="#fff4c4" />
+                </g>
+                <!-- Window Panes -->
+                <line x1="54" y1="6" x2="54" y2="100" stroke="#fff9fc" stroke-width="3.5" />
+                <line x1="6" y1="53" x2="102" y2="53" stroke="#fff9fc" stroke-width="3.5" />
+                <!-- Soft Pink Curtains -->
+                <path d="M2 6 Q24 44 10 102 L0 102 L0 6Z" fill="#ffb8d4" opacity="0.88" />
+                <path d="M106 6 Q84 44 98 102 L108 102 L108 6Z" fill="#ffb8d4" opacity="0.88" />
+                <!-- Curtain Tiebacks -->
+                <rect x="-4" y="102" width="116" height="8" rx="4" fill="#ffe7f2" stroke="#e8bfd3" stroke-width="1.5" />
+              </g>
+              <!-- Cream Wooden Bookshelf (Left) -->
+              <g transform="translate(18, 108)">
+                <rect x="0" y="0" width="84" height="114" rx="10" fill="#fff5f9" stroke="#dfbacb" stroke-width="2.5" />
+                <!-- Shelf 1: Pastel Books -->
+                <rect x="7" y="12" width="70" height="26" rx="3" fill="#f9e3ed" />
+                <rect x="11" y="16" width="9" height="20" rx="2" fill="#ffa8c8" />
+                <rect x="22" y="14" width="10" height="22" rx="2" fill="#ffe09c" />
+                <rect x="34" y="18" width="9" height="18" rx="2" fill="#a8e6cf" />
+                <rect x="45" y="15" width="10" height="21" rx="2" fill="#cbb8ff" />
+                <rect x="57" y="19" width="14" height="17" rx="2" fill="#ffc4ab" transform="rotate(-8 64 28)" />
+                <!-- Shelf 2: Mini Bear Plush & Ribbon Box -->
+                <rect x="7" y="45" width="70" height="26" rx="3" fill="#f9e3ed" />
+                <circle cx="24" cy="56" r="7" fill="#c98c63" />
+                <circle cx="19" cy="50" r="3" fill="#c98c63" />
+                <circle cx="29" cy="50" r="3" fill="#c98c63" />
+                <ellipse cx="24" cy="65" rx="7" ry="6" fill="#d99f77" />
+                <rect x="44" y="54" width="24" height="15" rx="3" fill="#ff9ec2" />
+                <line x1="56" y1="54" x2="56" y2="69" stroke="#fff3c4" stroke-width="2.5" />
+                <!-- Shelf 3: Storybook & Jar -->
+                <rect x="7" y="78" width="70" height="26" rx="3" fill="#f9e3ed" />
+                <rect x="12" y="88" width="28" height="14" rx="2" fill="#a8d8f5" />
+                <rect x="15" y="82" width="24" height="7" rx="2" fill="#ffb8d1" />
+                <rect x="50" y="86" width="16" height="16" rx="4" fill="#ffe9ad" stroke="#e5bd72" stroke-width="1.5" />
+              </g>
+              <!-- Cozy Bedside Pink Table & Glowing Lamp (Right Floor) -->
+              <g transform="translate(306, 174)">
+                <ellipse class="svg-lamp-glow" cx="34" cy="14" rx="42" ry="34" fill="#ffe49e" opacity="0.45" />
+                <rect x="14" y="34" width="42" height="32" rx="6" fill="#fff3f8" stroke="#dfbacb" stroke-width="2" />
+                <line x1="20" y1="66" x2="20" y2="78" stroke="#d9acc2" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="50" y1="66" x2="50" y2="78" stroke="#d9acc2" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="35" cy="50" r="2.5" fill="#ff94bc" />
+                <!-- Lamp -->
+                <rect x="31" y="20" width="8" height="14" rx="3" fill="#f5c6d8" />
+                <path d="M18 22 L24 4 L46 4 L52 22 Z" fill="#ffd9e8" stroke="#eb9ebe" stroke-width="2" />
+              </g>
+            </svg>
           </div>
 
-          <!-- Room 2: 蜜桃書房 -->
+          <!-- Room 2: 蜜桃書房 (Arched Shuttered Window + Peach Blossoms, Warm Study Desk, Brass Lamp & Monstera) -->
           <div class="room-decor decor-peach">
-            <div class="decor-banner-top">🍑 ✨ 🍑</div>
-            <div class="decor-prop-left"><span>📚</span><span>🕯️</span></div>
-            <div class="decor-prop-right">🪴</div>
+            <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+              <!-- Wood Wainscoting -->
+              <rect x="0" y="168" width="400" height="52" fill="#f5dfd0" opacity="0.65" />
+              <line x1="0" y1="168" x2="400" y2="168" stroke="#e2bda6" stroke-width="3" />
+              <!-- Arched Peach Window (Right) -->
+              <g transform="translate(274, 34)">
+                <path d="M0 54 A50 50 0 0 1 100 54 L100 116 L0 116 Z" fill="#fff6ee" stroke="#e6baa0" stroke-width="3.5" />
+                <clipPath id="clipWinPeach"><path d="M6 54 A44 44 0 0 1 94 54 L94 110 L6 110 Z" /></clipPath>
+                <g clip-path="url(#clipWinPeach)">
+                  <rect class="svg-day-el" x="6" y="6" width="88" height="106" fill="#ffd9c4" />
+                  <circle class="svg-day-el" cx="68" cy="36" r="14" fill="#fff1a8" />
+                  <!-- Peach Blossom Branch -->
+                  <path class="svg-day-el" d="M6 74 Q34 58 64 66" fill="none" stroke="#996452" stroke-width="3" />
+                  <circle class="svg-day-el" cx="28" cy="62" r="6" fill="#ff9fb8" />
+                  <circle class="svg-day-el" cx="46" cy="56" r="5.5" fill="#ffb8cb" />
+                  <circle class="svg-day-el" cx="62" cy="65" r="5" fill="#ff9fb8" />
+                  <!-- Night Sky -->
+                  <rect class="svg-night-el" x="6" y="6" width="88" height="106" fill="#523f6b" />
+                  <circle class="svg-night-el" cx="68" cy="36" r="12" fill="#ffe6a8" />
+                  <circle class="svg-night-el" cx="28" cy="34" r="2" fill="#fff3c4" />
+                  <circle class="svg-night-el" cx="44" cy="56" r="1.8" fill="#fff3c4" />
+                </g>
+                <line x1="50" y1="10" x2="50" y2="110" stroke="#fff6ee" stroke-width="3" />
+                <line x1="6" y1="62" x2="94" y2="62" stroke="#fff6ee" stroke-width="3" />
+                <rect x="-5" y="114" width="110" height="8" rx="4" fill="#f7decb" stroke="#dba98d" stroke-width="1.5" />
+              </g>
+              <!-- Warm Wooden Study Desk + Books + Brass Lamp (Left) -->
+              <g transform="translate(14, 128)">
+                <ellipse class="svg-lamp-glow" cx="68" cy="24" rx="40" ry="30" fill="#ffe09e" opacity="0.5" />
+                <!-- Desk -->
+                <rect x="0" y="48" width="96" height="12" rx="4" fill="#e6b695" stroke="#c78e6b" stroke-width="2" />
+                <rect x="8" y="60" width="10" height="44" rx="3" fill="#d9a27e" />
+                <rect x="78" y="60" width="10" height="44" rx="3" fill="#d9a27e" />
+                <rect x="20" y="60" width="56" height="18" rx="3" fill="#f3d2bc" stroke="#c78e6b" stroke-width="1.5" />
+                <circle cx="48" cy="69" r="2.5" fill="#b87c5a" />
+                <!-- Stacked Hardcover Books -->
+                <rect x="10" y="38" width="34" height="10" rx="2" fill="#ff9e8a" stroke="#d9725d" stroke-width="1.2" />
+                <rect x="13" y="29" width="28" height="9" rx="2" fill="#ffe09e" stroke="#d6ad5a" stroke-width="1.2" />
+                <rect x="16" y="22" width="22" height="7" rx="2" fill="#b5e3c8" />
+                <!-- Brass Study Lamp -->
+                <rect x="64" y="44" width="18" height="4" rx="2" fill="#d9a252" />
+                <path d="M73 44 Q78 24 64 18" fill="none" stroke="#d9a252" stroke-width="3" />
+                <path d="M52 22 Q64 8 74 22 Z" fill="#ffd27d" stroke="#c7913c" stroke-width="1.5" />
+              </g>
+              <!-- Ceramic Monstera Planter (Right) -->
+              <g transform="translate(316, 172)">
+                <path d="M26 42 Q12 18 18 8 Q32 16 32 38" fill="#6ab586" stroke="#478760" stroke-width="1.5" />
+                <path d="M32 42 Q48 16 44 6 Q28 14 28 38" fill="#7ec999" stroke="#478760" stroke-width="1.5" />
+                <path d="M28 42 Q56 32 54 22 Q38 24 30 42" fill="#5da678" stroke="#478760" stroke-width="1.5" />
+                <path d="M14 42 L48 42 L43 72 L19 72 Z" fill="#f7c8b0" stroke="#cf9578" stroke-width="2" />
+                <rect x="11" y="38" width="40" height="7" rx="3" fill="#ffdfd0" stroke="#cf9578" stroke-width="1.5" />
+              </g>
+            </svg>
           </div>
 
-          <!-- Room 3: 薄荷午茶室 -->
+          <!-- Room 3: 薄荷午茶室 (French Garden Window + Ivy, White Tea Cart with Teapot & Cupcake Tier, Herb Pot) -->
           <div class="room-decor decor-mint">
-            <div class="decor-banner-top">🍃 🧁 🍃</div>
-            <div class="decor-prop-left"><span>🫖</span><span>🧁</span></div>
-            <div class="decor-prop-right">🌿</div>
+            <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+              <!-- Café Wainscoting -->
+              <rect x="0" y="176" width="400" height="44" fill="#d9f2e7" opacity="0.7" />
+              <line x1="0" y1="176" x2="400" y2="176" stroke="#aad9c6" stroke-width="3" />
+              <!-- French Garden Window + Hanging Ivy (Right) -->
+              <g transform="translate(264, 34)">
+                <rect x="0" y="0" width="114" height="106" rx="8" fill="#f5fffb" stroke="#9fd4bf" stroke-width="3.5" />
+                <clipPath id="clipWinMint"><rect x="6" y="6" width="102" height="94" rx="5" /></clipPath>
+                <g clip-path="url(#clipWinMint)">
+                  <rect class="svg-day-el" x="6" y="6" width="102" height="94" fill="#c7f0ff" />
+                  <path class="svg-day-el" d="M6 76 Q38 58 72 72 Q94 64 110 74 L110 102 L6 102Z" fill="#9ee0be" />
+                  <circle class="svg-day-el" cx="84" cy="26" r="11" fill="#fff3b0" />
+                  <!-- Night Sky -->
+                  <rect class="svg-night-el" x="6" y="6" width="102" height="94" fill="#3a526e" />
+                  <path class="svg-night-el" d="M84 18 A11 11 0 1 0 84 40 A8 8 0 1 1 84 18Z" fill="#fff0b3" />
+                  <circle class="svg-night-el" cx="30" cy="28" r="2" fill="#e0fff4" />
+                  <circle class="svg-night-el" cx="56" cy="40" r="1.8" fill="#fff4c4" />
+                </g>
+                <!-- 6-Pane French Grid -->
+                <line x1="40" y1="6" x2="40" y2="100" stroke="#f5fffb" stroke-width="2.5" />
+                <line x1="74" y1="6" x2="74" y2="100" stroke="#f5fffb" stroke-width="2.5" />
+                <line x1="6" y1="53" x2="108" y2="53" stroke="#f5fffb" stroke-width="2.5" />
+                <!-- Hanging Ivy Vines -->
+                <path d="M4 4 Q16 20 8 36" fill="none" stroke="#66b88e" stroke-width="2" />
+                <ellipse cx="14" cy="14" rx="5" ry="3" fill="#7ad1a4" transform="rotate(25 14 14)" />
+                <ellipse cx="8" cy="26" rx="5" ry="3" fill="#63bd8f" transform="rotate(-20 8 26)" />
+                <ellipse cx="102" cy="18" rx="5" ry="3" fill="#7ad1a4" transform="rotate(-25 102 18)" />
+              </g>
+              <!-- Pastel White Afternoon Tea Trolley (Left) -->
+              <g transform="translate(14, 134)">
+                <!-- Trolley Frame -->
+                <rect x="6" y="42" width="84" height="8" rx="4" fill="#ffffff" stroke="#9fd4bf" stroke-width="2" />
+                <rect x="10" y="76" width="76" height="7" rx="3" fill="#ffffff" stroke="#9fd4bf" stroke-width="2" />
+                <line x1="14" y1="44" x2="14" y2="92" stroke="#9fd4bf" stroke-width="3" />
+                <line x1="82" y1="44" x2="82" y2="92" stroke="#9fd4bf" stroke-width="3" />
+                <circle cx="14" cy="94" r="6" fill="#d9f2e7" stroke="#7cb89f" stroke-width="2" />
+                <circle cx="82" cy="94" r="6" fill="#d9f2e7" stroke="#7cb89f" stroke-width="2" />
+                <!-- Mint Porcelain Teapot -->
+                <ellipse cx="32" cy="30" rx="14" ry="11" fill="#b4ebd6" stroke="#68ad93" stroke-width="1.8" />
+                <path d="M18 30 Q10 26 14 20" fill="none" stroke="#68ad93" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M46 25 Q53 28 46 35" fill="none" stroke="#68ad93" stroke-width="2.2" />
+                <circle cx="32" cy="17" r="3.5" fill="#fff0b3" stroke="#68ad93" stroke-width="1.2" />
+                <!-- Two-Tier Cupcake Stand -->
+                <line x1="68" y1="14" x2="68" y2="42" stroke="#e6c387" stroke-width="2.5" />
+                <rect x="54" y="34" width="28" height="4" rx="2" fill="#fff3fa" stroke="#e3a6be" stroke-width="1.2" />
+                <rect x="58" y="20" width="20" height="3.5" rx="2" fill="#fff3fa" stroke="#e3a6be" stroke-width="1.2" />
+                <path d="M62 20 Q68 10 74 20 Z" fill="#ffb8d4" />
+                <circle cx="68" cy="13" r="2.2" fill="#e84f6e" />
+                <path d="M58 34 Q63 26 68 34 Z" fill="#ffe09e" />
+                <path d="M69 34 Q74 26 79 34 Z" fill="#ffb8d4" />
+              </g>
+              <!-- Potted Herb Plant (Right Floor) -->
+              <g transform="translate(314, 182)">
+                <ellipse cx="30" cy="24" rx="22" ry="16" fill="#7fd1a8" opacity="0.88" />
+                <circle cx="20" cy="20" r="9" fill="#99e0bc" />
+                <circle cx="38" cy="18" r="10" fill="#6cc497" />
+                <rect x="14" y="34" width="32" height="30" rx="6" fill="#ffffff" stroke="#99ccb7" stroke-width="2" />
+                <line x1="14" y1="45" x2="46" y2="45" stroke="#c5ebdc" stroke-width="3" />
+              </g>
+            </svg>
           </div>
 
-          <!-- Room 4: 星空閣樓 -->
+          <!-- Room 4: 星空閣樓 (Sloped Attic Beams, Round Observatory Porthole, Velvet Moon Chair & Fairy Lantern) -->
           <div class="room-decor decor-starry">
-            <div class="decor-banner-top">✦ 🌙 ✦ ⭐</div>
-            <div class="decor-prop-left"><span>🔮</span><span>🌙</span></div>
-            <div class="decor-prop-right">⭐</div>
+            <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+              <!-- Sloped Attic Roof Beams -->
+              <path d="M0 0 L130 0 L0 86 Z" fill="#dec8f5" opacity="0.45" />
+              <path d="M400 0 L270 0 L400 86 Z" fill="#dec8f5" opacity="0.45" />
+              <!-- Round Observatory Porthole Window (Right) -->
+              <g transform="translate(274, 34)">
+                <circle cx="52" cy="52" r="50" fill="#fbf2ff" stroke="#d8bcf0" stroke-width="4" />
+                <clipPath id="clipWinStarry"><circle cx="52" cy="52" r="44" /></clipPath>
+                <g clip-path="url(#clipWinStarry)">
+                  <!-- Day Dreamy Pastel Sky -->
+                  <rect class="svg-day-el" x="6" y="6" width="92" height="92" fill="#d9cfff" />
+                  <circle class="svg-day-el" cx="68" cy="34" r="12" fill="#fff2b8" />
+                  <path class="svg-day-el" d="M18 68 Q34 54 54 64 Q72 56 88 68 L88 96 L18 96Z" fill="#ffd9ec" opacity="0.85" />
+                  <!-- Night Constellation Sky -->
+                  <rect class="svg-night-el" x="6" y="6" width="92" height="92" fill="#473c73" />
+                  <path class="svg-night-el" d="M68 22 A14 14 0 1 0 68 50 A10 10 0 1 1 68 22Z" fill="#ffeca0" />
+                  <polyline class="svg-night-el" points="24,36 38,28 50,42 36,56" fill="none" stroke="#fff3c4" stroke-width="1" opacity="0.65" />
+                  <circle class="svg-night-el" cx="24" cy="36" r="2.2" fill="#fff5c4" />
+                  <circle class="svg-night-el" cx="38" cy="28" r="2" fill="#fff5c4" />
+                  <circle class="svg-night-el" cx="50" cy="42" r="2.2" fill="#ffd6ec" />
+                  <circle class="svg-night-el" cx="36" cy="56" r="1.8" fill="#fff5c4" />
+                </g>
+                <!-- Hanging Star Mobile -->
+                <line x1="52" y1="6" x2="52" y2="30" stroke="#f0d9ff" stroke-width="1.5" />
+                <polygon points="52,24 54,30 60,30 55,34 57,40 52,36 47,40 49,34 44,30 50,30" fill="#ffe694" />
+              </g>
+              <!-- Crescent Velvet Armchair & Glowing Fairy Crystal Lantern (Left) -->
+              <g transform="translate(14, 134)">
+                <ellipse class="svg-lamp-glow" cx="76" cy="30" rx="34" ry="30" fill="#ffe4a8" opacity="0.52" />
+                <!-- Plush Lilac Armchair -->
+                <path d="M12 44 Q12 18 40 18 Q64 18 64 44 L64 78 L12 78 Z" fill="#dfc4f7" stroke="#b995db" stroke-width="2" />
+                <rect x="8" y="48" width="60" height="24" rx="10" fill="#ebd8fc" stroke="#b995db" stroke-width="2" />
+                <circle cx="38" cy="42" r="9" fill="#ffeaa8" stroke="#e0bd6c" stroke-width="1.5" />
+                <line x1="18" y1="78" x2="16" y2="90" stroke="#9e7cba" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="58" y1="78" x2="60" y2="90" stroke="#9e7cba" stroke-width="3.5" stroke-linecap="round" />
+                <!-- Crystal Lantern on Stand -->
+                <line x1="76" y1="44" x2="76" y2="88" stroke="#c9a8e6" stroke-width="2.5" />
+                <rect x="68" y="86" width="16" height="4" rx="2" fill="#c9a8e6" />
+                <polygon points="76,14 86,28 76,42 66,28" fill="#fff4bd" stroke="#e3bc68" stroke-width="1.5" />
+              </g>
+              <!-- Brass Stargazing Telescope (Right Floor) -->
+              <g transform="translate(310, 174)">
+                <line x1="32" y1="36" x2="18" y2="76" stroke="#b89ad4" stroke-width="3" stroke-linecap="round" />
+                <line x1="32" y1="36" x2="46" y2="76" stroke="#b89ad4" stroke-width="3" stroke-linecap="round" />
+                <line x1="32" y1="36" x2="32" y2="78" stroke="#b89ad4" stroke-width="2.5" stroke-linecap="round" />
+                <g transform="rotate(-24 32 32)">
+                  <rect x="8" y="24" width="46" height="12" rx="4" fill="#ffe5a3" stroke="#cfa553" stroke-width="1.8" />
+                  <rect x="52" y="22" width="10" height="16" rx="3" fill="#ffd175" stroke="#cfa553" stroke-width="1.8" />
+                </g>
+              </g>
+            </svg>
           </div>
 
           <div class="room-rug"></div>
+          <div class="night-ambiance"></div>
         </div>
 
         <!-- Bedroom Layer -->
@@ -1035,10 +1165,10 @@
           <div class="float-layer" id="floatLayer"></div>
         </div>
 
-        <!-- Doll Shadow & Viewport -->
-        <div class="doll-shadow" aria-hidden="true"></div>
+        <!-- Doll Viewport with Rug-Locked Ground Shadow Inside -->
         <div class="doll-wrap">
           <div class="doll-viewport" id="dollViewport">
+            <div class="doll-shadow" aria-hidden="true"></div>
             <canvas id="dollCanvas" width="360" height="640"></canvas>
             <img id="dollFallback" src="./assets/ref-pet.png" alt="互動玩偶" />
             <div class="head-accessories" id="headAccessories" aria-hidden="true"></div>
@@ -1069,7 +1199,7 @@
         <div class="milestone-toast" id="milestoneToast" role="status" aria-live="polite"></div>
         <button type="button" class="audio-unlock-pill" id="audioUnlockPill">♪ 點一下補播新年音樂</button>
 
-        <div class="clip-badge" id="clipBadge">奶油日常服｜待機中</div>
+        <div class="clip-badge" id="clipBadge"></div>
         <button type="button" class="back-sleep-btn" id="backSleepBtn">☾ 回去睡覺</button>
       </div>
 
@@ -1430,6 +1560,44 @@
         }
       ];
 
+      const ACCESSORY_SVGS = {
+        bow: `<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 20 C22 6 6 6 5 18 C4 29 18 33 32 22 Z" fill="#ff9cc2" stroke="#5a3234" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M32 20 C42 6 58 6 59 18 C60 29 46 33 32 22 Z" fill="#ff9cc2" stroke="#5a3234" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M28 24 L18 37 L25 35 L31 24 Z" fill="#ff7faf" stroke="#5a3234" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M36 24 L46 37 L39 35 L33 24 Z" fill="#ff7faf" stroke="#5a3234" stroke-width="2.2" stroke-linejoin="round"/>
+          <ellipse cx="16" cy="15" rx="4.5" ry="2.2" fill="#ffd9e8" opacity="0.85" transform="rotate(-18 16 15)"/>
+          <ellipse cx="48" cy="15" rx="4.5" ry="2.2" fill="#ffd9e8" opacity="0.85" transform="rotate(18 48 15)"/>
+          <circle cx="32" cy="20" r="6" fill="#ff76a8" stroke="#5a3234" stroke-width="2.5"/>
+          <circle cx="30.5" cy="18.5" r="1.8" fill="#ffe6f0"/>
+        </svg>`,
+        star: `<svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <path d="M28 5 L34.5 19 L50 21 L38.5 31.5 L41.5 47 L28 39.5 L14.5 47 L17.5 31.5 L6 21 L21.5 19 Z" fill="#ffe07a" stroke="#5a3234" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M28 11 L32 20 L41 21.5 L34.5 27.5" fill="none" stroke="#fff9d6" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="2.5" fill="#fff9d6"/>
+        </svg>`,
+        berry: `<svg viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 14 C11 14 7 25 11 35 C15 44 21 48 24 48 C27 48 33 44 37 35 C41 25 37 14 24 14 Z" fill="#ff5d85" stroke="#5a3234" stroke-width="2.6"/>
+          <path d="M13 15 Q24 8 35 15 Q28 21 24 16 Q20 21 13 15 Z" fill="#74c98e" stroke="#5a3234" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M24 12 L24 5" stroke="#5a3234" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="18" cy="24" r="1.5" fill="#fff1b8"/><circle cx="28" cy="23" r="1.5" fill="#fff1b8"/>
+          <circle cx="23" cy="30" r="1.5" fill="#fff1b8"/><circle cx="18" cy="35" r="1.4" fill="#fff1b8"/>
+          <circle cx="29" cy="35" r="1.4" fill="#fff1b8"/>
+          <ellipse cx="16" cy="21" rx="2.6" ry="4.5" fill="#ffb8cb" opacity="0.7" transform="rotate(-18 16 21)"/>
+        </svg>`,
+        crown: `<svg viewBox="0 0 64 46" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 38 L7 14 L21 24 L32 8 L43 24 L57 14 L54 38 Z" fill="#ffdf7d" stroke="#5a3234" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="9" y="34" width="46" height="7" rx="3.5" fill="#ffc95c" stroke="#5a3234" stroke-width="2.5"/>
+          <circle cx="7" cy="12" r="3.4" fill="#fff5d1" stroke="#5a3234" stroke-width="2"/>
+          <circle cx="32" cy="6.5" r="4" fill="#ff8fb8" stroke="#5a3234" stroke-width="2"/>
+          <circle cx="57" cy="12" r="3.4" fill="#fff5d1" stroke="#5a3234" stroke-width="2"/>
+          <circle cx="32" cy="28" r="3.2" fill="#ff76a8" stroke="#5a3234" stroke-width="1.6"/>
+          <circle cx="20" cy="37.5" r="1.8" fill="#fff6d6"/>
+          <circle cx="32" cy="37.5" r="1.8" fill="#fff6d6"/>
+          <circle cx="44" cy="37.5" r="1.8" fill="#fff6d6"/>
+        </svg>`
+      };
+
       const MILESTONES = [
         { at: 20, id: "bow",   icon: "🎀", name: "小粉蝴蝶結", line: "親密度到 20 啦！我戴上了你送的小粉蝴蝶結，以後要更常來陪我喔。" },
         { at: 40, id: "star",  icon: "⭐", name: "閃亮星星夾", line: "親密度到 40 了！這顆星星髮夾是我珍藏的，代表你對我很重要。" },
@@ -1439,11 +1607,18 @@
 
       const ACTION_LABELS = {
         idle: "待機中",
+        drowsy: "睡眼惺忪",
         wave: "揮手打招呼",
         nuzzle: "摸頭蹭蹭",
         hug: "暖暖抱抱",
+        tapCherry: "點頭頂櫻桃",
+        tapEars: "碰熊耳朵",
+        tapCheek: "戳戳臉頰",
         laugh: "開心大笑",
         stretch: "伸懶腰打哈欠",
+        rpsRock: "猜拳出石頭",
+        rpsScissors: "猜拳出剪刀",
+        rpsPaper: "猜拳出布",
         dance: "開心跳舞",
         danceCandy: "草莓糖果舞",
         danceWaltz: "奶油圓舞曲",
@@ -1459,15 +1634,31 @@
       };
 
       const ALL_STANDING_ACTIONS = [
-        "idle", "wave", "nuzzle", "laugh", "stretch",
+        "idle", "wave", "nuzzle", "hug", "tapCherry", "tapEars", "tapCheek", "drowsy",
+        "laugh", "stretch", "rpsRock", "rpsScissors", "rpsPaper",
         "dance", "danceCandy", "danceWaltz", "danceLullaby", "danceFestival",
         "cake", "pudding", "cookie", "cherry", "milk", "cocoa"
       ];
 
-      // Align feet directly onto the pink rug & ground shadow (positive y shifts doll DOWN toward rug!)
+      const ACTION_FALLBACK = {
+        hug: "nuzzle",
+        tapCherry: "laugh",
+        tapEars: "laugh",
+        tapCheek: "nuzzle",
+        drowsy: "stretch",
+        rpsRock: "wave",
+        rpsScissors: "wave",
+        rpsPaper: "wave"
+      };
+
+      // Mathematically calibrated to measured shoe soles (maxY = 0.8516 -> bottomPad = 0.1484):
+      // Positive y = 0.146 plants shoe soles directly onto uv.y = 1.0 (touching .doll-shadow & pink rug!)
       const CLIP_ALIGN = {
-        default: { x: 0, y: 0.065, scale: 1.04 },
-        "pajama-sleep": { x: 0, y: 0.04, scale: 1.06 }
+        default: { x: 0, y: 0.146, scale: 1.06 },
+        "pet-sleep": { x: 0, y: 0.04, scale: 1.08 },
+        "pajama-sleep": { x: 0, y: 0.04, scale: 1.08 },
+        "mint-sleep": { x: 0, y: 0.04, scale: 1.08 },
+        "festival-sleep": { x: 0, y: 0.04, scale: 1.08 }
       };
 
       /* ============================================================
@@ -1479,7 +1670,7 @@
           name: "小玩偶",
           intimacy: 0,
           unlockedRewards: [],
-          fullness: 65,
+          fullness: 62,
           mood: 75,
           energy: 80,
           room: "cream",
@@ -1600,6 +1791,9 @@
         currentWish: null,
         justDancedAt: 0,
         pendingChatQuestion: null,
+        lastChatTurn: { userText: "", topic: "", mood: "" },
+        danceDrainTimer: null,
+        lastSleepTickMs: Date.now(),
         rpsMatch: { player: 0, doll: 0, locked: false },
         resetConfirming: false,
         nyePhase: "none",
@@ -1837,17 +2031,17 @@
           this.canvas = canvas;
           this.fallbackImg = fallbackImg;
           this.gl = null;
-          this.videoPool = new Map(); // clipKey -> HTMLVideoElement (pre-decoded!)
+          this.videoPool = new Map(); // clipKey -> HTMLVideoElement (pre-decoded & parked at Frame 0!)
+          this.missingClips = new Set();
           this.preloadedOutfits = new Set();
           this.reqId = 0; // monotonic generation token to cancel ALL stale loads!
           this.activeEntry = null; // { key, video, keyMode, align }
-          this.prevEntry = null;
-          this.fadeStartMs = 0;
-          this.fadeDurationMs = 150;
-          this.fadeTimer = null;
+          this.fadeDurationMs = 0; // Crisp decoded swap -> ZERO semi-transparent old sleeve ghosting!
           this.rafId = null;
           this.texA = null;
           this.texB = null;
+          this.lastSwitchLatencyMs = 0;
+          this.latencyLog = [];
           this._initWebGL();
         }
 
@@ -1979,14 +2173,25 @@
           return v;
         }
 
+        _parkAtZero(video) {
+          if (!video) return;
+          try {
+            video.pause();
+            if (video.readyState >= 1 && video.currentTime > 0.04) {
+              video.currentTime = 0;
+            }
+          } catch (e) {}
+        }
+
         preloadCore() {
-          // Immediately warm pajama-sleep + all 4 outfits' idle & wave for instant wardrobe & sleep switching!
+          // Immediately warm pajama-sleep + all 4 outfits' idle, wave, drowsy & sleep!
           this._getOrCreateVideo("pajama-sleep");
           Object.values(OUTFITS).forEach(o => {
             const img = new Image();
             img.src = o.refImg;
             this._getOrCreateVideo(`${o.prefix}-idle`);
             this._getOrCreateVideo(`${o.prefix}-wave`);
+            this._getOrCreateVideo(`${o.prefix}-drowsy`);
           });
         }
 
@@ -1994,33 +2199,41 @@
           const outfit = OUTFITS[outfitId];
           if (!outfit || this.preloadedOutfits.has(outfitId)) return;
           this.preloadedOutfits.add(outfitId);
-          // Stagger lightly so current active clip gets priority bandwidth
-          ALL_STANDING_ACTIONS.forEach((act, idx) => {
+          // Priority order: interactions, dances, foods & RPS first so every click renders Frame 0 <100ms!
+          const priority = [
+            "idle", "wave", "nuzzle", "hug", "tapCherry", "tapEars", "tapCheek", "drowsy",
+            "danceCandy", "danceWaltz", "danceLullaby", "danceFestival",
+            "cake", "pudding", "cookie", "cherry", "milk", "cocoa",
+            "rpsRock", "rpsScissors", "rpsPaper", "laugh", "stretch", "dance"
+          ];
+          priority.forEach((act, idx) => {
             setTimeout(() => {
-              this._getOrCreateVideo(`${outfit.prefix}-${act}`);
-            }, idx * 70);
+              const key = `${outfit.prefix}-${act}`;
+              if (!this.missingClips.has(key)) this._getOrCreateVideo(key);
+            }, idx * 20);
           });
         }
 
         cancelPending() {
           this.reqId++;
-          if (this.fadeTimer) { clearTimeout(this.fadeTimer); this.fadeTimer = null; }
         }
 
         /**
-         * Single authoritative playback switcher.
-         * Cancels any older in-flight load via generation token (reqId).
-         * Invokes onReady() ONLY when the new clip's pixels are actually ready to draw!
+         * Single authoritative zero-ghost double-buffered playback switcher.
+         * Cancels stale loads via reqId, guarantees Frame-0 start without stale-frame flash,
+         * and logs exact click-to-Frame-0 render latency.
          */
         play(outfitId, action, { playbackRate = 1.0, instant = false, onReady = null } = {}) {
+          const startMs = performance.now();
           const myReq = ++this.reqId;
-          if (this.fadeTimer) { clearTimeout(this.fadeTimer); this.fadeTimer = null; }
 
-          // Sleep ALWAYS uses pajama-sleep.mp4 (verified 48-frame 24fps closed-eye bed animation)
-          const effectiveOutfitId = (action === "sleep") ? "pajama" : (OUTFITS[outfitId] ? outfitId : "pet");
+          const effectiveOutfitId = (action === "sleep" && rt.inBedroom) ? "pajama" : (OUTFITS[outfitId] ? outfitId : "pet");
           const outfit = OUTFITS[effectiveOutfitId];
-          const mappedAction = (action === "hug") ? "nuzzle" : action;
-          const clipKey = (action === "sleep") ? "pajama-sleep" : `${outfit.prefix}-${mappedAction}`;
+          let clipKey = `${outfit.prefix}-${action}`;
+          if (this.missingClips.has(clipKey)) {
+            const fb = (action === "sleep") ? "pajama-sleep" : `${outfit.prefix}-${ACTION_FALLBACK[action] || "idle"}`;
+            clipKey = fb;
+          }
 
           if (!this.gl) {
             this.canvas.style.display = "none";
@@ -2031,71 +2244,79 @@
           }
 
           const v = this._getOrCreateVideo(clipKey);
-          const keyMode = (action === "sleep") ? 0 : outfit.keyMode;
+          const keyMode = (clipKey === "pajama-sleep") ? 0 : outfit.keyMode;
           const align = CLIP_ALIGN[clipKey] || CLIP_ALIGN.default;
 
-          const activate = () => {
-            if (myReq !== this.reqId) return; // STALE REQUEST CANCELLED!
-            try {
-              if (this.activeEntry && this.activeEntry.key !== clipKey) {
-                v.currentTime = 0;
-              }
-            } catch (e) {}
+          const commitSwap = () => {
+            if (myReq !== this.reqId) return;
             v.playbackRate = playbackRate;
             v.play().catch(() => {});
 
-            if (this.activeEntry && this.activeEntry.key === clipKey) {
-              this.canvas.style.display = "block";
-              this.fallbackImg.style.display = "none";
-              if (onReady) onReady();
-              this._startLoop();
-              return;
-            }
-
             const oldEntry = this.activeEntry;
-            const newEntry = { key: clipKey, video: v, keyMode, align };
-
-            if (instant || !oldEntry || (oldEntry.key === "pajama-sleep") !== (clipKey === "pajama-sleep")) {
-              // Instant crisp cut when transitioning to/from bedroom sleep (never blends bed with standing!)
-              if (oldEntry && oldEntry.video !== v) oldEntry.video.pause();
-              this.prevEntry = null;
-              this.activeEntry = newEntry;
-              this.fadeStartMs = 0;
-            } else {
-              this.prevEntry = oldEntry;
-              this.activeEntry = newEntry;
-              this.fadeStartMs = performance.now();
-              this.fadeTimer = setTimeout(() => {
-                if (myReq !== this.reqId) return;
-                if (this.prevEntry && this.prevEntry.video !== v) {
-                  this.prevEntry.video.pause();
-                }
-                this.prevEntry = null;
-                this.fadeStartMs = 0;
-              }, this.fadeDurationMs + 20);
+            if (oldEntry && oldEntry.video !== v) {
+              this._parkAtZero(oldEntry.video);
             }
+            this.activeEntry = { key: clipKey, video: v, keyMode, align };
 
             this.canvas.style.display = "block";
             this.fallbackImg.style.display = "none";
+            this._drawNow();
+            const latency = Math.round(performance.now() - startMs);
+            this.lastSwitchLatencyMs = latency;
+            this.latencyLog.push({ clipKey, latencyMs: latency, ts: Date.now() });
+            if (this.latencyLog.length > 50) this.latencyLog.shift();
+
             if (onReady) onReady();
             this._startLoop();
           };
 
+          const prepareFrameZero = () => {
+            if (myReq !== this.reqId) return;
+            if (this.activeEntry && this.activeEntry.key === clipKey) {
+              commitSwap();
+              return;
+            }
+            try {
+              if (v.currentTime > 0.08) {
+                let done = false;
+                const finish = () => {
+                  if (done) return;
+                  done = true;
+                  v.removeEventListener("seeked", finish);
+                  commitSwap();
+                };
+                v.addEventListener("seeked", finish, { once: true });
+                v.currentTime = 0;
+                setTimeout(finish, 60); // hard cap so swap is never delayed
+                return;
+              }
+            } catch (e) {}
+            commitSwap();
+          };
+
           if (v.readyState >= 2) {
-            activate();
+            prepareFrameZero();
           } else {
             const onCanPlay = () => {
               v.removeEventListener("loadeddata", onCanPlay);
               v.removeEventListener("canplay", onCanPlay);
-              activate();
+              v.removeEventListener("error", onErr);
+              prepareFrameZero();
             };
             const onErr = () => {
               v.removeEventListener("loadeddata", onCanPlay);
               v.removeEventListener("canplay", onCanPlay);
+              this.missingClips.add(clipKey);
               if (myReq !== this.reqId) return;
-              // Fallback to outfit's idle video if a clip fails
-              if (mappedAction !== "idle" && action !== "sleep") {
-                this.play(effectiveOutfitId, "idle", { playbackRate, instant: true, onReady });
+              if (action === "sleep" && clipKey !== "pajama-sleep") {
+                this.play("pajama", "sleep", { playbackRate, instant: true, onReady });
+              } else {
+                const fbAct = ACTION_FALLBACK[action] || "idle";
+                if (fbAct !== action) {
+                  this.play(effectiveOutfitId, fbAct, { playbackRate, instant: true, onReady });
+                } else if (action !== "idle") {
+                  this.play(effectiveOutfitId, "idle", { playbackRate, instant: true, onReady });
+                }
               }
             };
             v.addEventListener("loadeddata", onCanPlay, { once: true });
@@ -2104,46 +2325,36 @@
           }
         }
 
+        _drawNow() {
+          if (!this.gl || !this.activeEntry) return;
+          const gl = this.gl;
+          const cur = this.activeEntry;
+          gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          if (cur.video.readyState >= 2) {
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, this.texA);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cur.video);
+          }
+          gl.uniform1i(this.uTexA, 0);
+          gl.uniform1i(this.uTexB, 1);
+          gl.uniform1f(this.uMix, 0.0);
+          gl.uniform1f(this.uKeyModeA, cur.keyMode);
+          gl.uniform1f(this.uKeyModeB, cur.keyMode);
+          gl.uniform3f(this.uAlignA, cur.align.x, cur.align.y, cur.align.scale);
+          gl.uniform3f(this.uAlignB, cur.align.x, cur.align.y, cur.align.scale);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+
         _startLoop() {
           if (this.rafId) return;
-          const render = (now) => {
+          const render = () => {
             if (!this.gl || !this.activeEntry) {
               this.rafId = null;
               return;
             }
-            const gl = this.gl;
-            const cur = this.activeEntry;
-            const prev = this.prevEntry;
-
-            let mixVal = 0;
-            if (prev && this.fadeStartMs > 0) {
-              mixVal = 1.0 - clamp((now - this.fadeStartMs) / this.fadeDurationMs, 0, 1);
-            }
-
-            gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-            gl.clearColor(0, 0, 0, 0);
-            gl.clear(gl.COLOR_BUFFER_BIT);
-
-            if (cur.video.readyState >= 2) {
-              gl.activeTexture(gl.TEXTURE0);
-              gl.bindTexture(gl.TEXTURE_2D, this.texA);
-              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cur.video);
-            }
-            if (prev && mixVal > 0.001 && prev.video.readyState >= 2) {
-              gl.activeTexture(gl.TEXTURE1);
-              gl.bindTexture(gl.TEXTURE_2D, this.texB);
-              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, prev.video);
-            }
-
-            gl.uniform1i(this.uTexA, 0);
-            gl.uniform1i(this.uTexB, 1);
-            gl.uniform1f(this.uMix, prev ? mixVal : 0);
-            gl.uniform1f(this.uKeyModeA, cur.keyMode);
-            gl.uniform1f(this.uKeyModeB, prev ? prev.keyMode : cur.keyMode);
-            gl.uniform3f(this.uAlignA, cur.align.x, cur.align.y, cur.align.scale);
-            gl.uniform3f(this.uAlignB, prev ? prev.align.x : cur.align.x, prev ? prev.align.y : cur.align.y, prev ? prev.align.scale : cur.align.scale);
-            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
+            this._drawNow();
             this.rafId = requestAnimationFrame(render);
           };
           this.rafId = requestAnimationFrame(render);
@@ -2319,6 +2530,12 @@
         dom.clipBadge.textContent = `${outfitName}｜${drowsyPrefix}${label}`;
       }
 
+      function getRestingAction() {
+        if (rt.inBedroom) return "sleep";
+        if (rt.isDrowsy) return "drowsy";
+        return "idle";
+      }
+
       /**
        * Unified synchronized action player.
        * Visual frame, clip badge, speech, and sparkles all sync together when the video is ready!
@@ -2327,14 +2544,16 @@
         if (rt.actionTimer) { clearTimeout(rt.actionTimer); rt.actionTimer = null; }
         if (!opts.keepRpsGesture) hideRpsGesture();
 
-        const targetOutfit = (action === "sleep") ? "pajama" : rt.displayOutfit;
-        const label = opts.badgeLabel || ACTION_LABELS[action] || action;
-        const rate = (rt.isDrowsy && action !== "sleep") ? 0.72 : 1.0;
+        const resolvedAction = (action === "idle" && rt.isDrowsy && !rt.inBedroom) ? "drowsy" : action;
+        const targetOutfit = (resolvedAction === "sleep" && rt.inBedroom) ? "pajama" : rt.displayOutfit;
+        const label = opts.badgeLabel || ACTION_LABELS[resolvedAction] || resolvedAction;
+        const rate = (rt.isDrowsy && resolvedAction !== "sleep") ? 0.78 : 1.0;
 
-        rt.currentAction = action;
+        rt.currentAction = resolvedAction;
         rt.currentBadgeLabel = label;
+        updateClipBadge(targetOutfit, label); // immediate sync so initial load never mismatches!
 
-        player.play(targetOutfit, action, {
+        player.play(targetOutfit, resolvedAction, {
           playbackRate: rate,
           instant: Boolean(opts.instant),
           onReady: () => {
@@ -2351,7 +2570,7 @@
                 } else if (rt.inBedroom) {
                   playAction("sleep", 0, { instant: true });
                 } else {
-                  playAction("idle");
+                  playAction(getRestingAction());
                 }
               }, durationMs);
             }
@@ -2459,7 +2678,7 @@
 
         const cfg = {
           head: {
-            clip: "nuzzle", label: "摸摸頭", fx: ["💗", "✨"], mood: 4, intimacy: 3,
+            clip: "nuzzle", label: "摸摸頭", fx: ["💗", "✨"], mood: 4, fullness: -2, intimacy: 3,
             lines: [
               "唔嗯…你的手暖暖的，再多摸一下嘛。",
               "被你摸頭就好安心，忍不住想蹭蹭你。",
@@ -2467,50 +2686,51 @@
             ]
           },
           hug: {
-            clip: "hug", label: "暖暖抱抱", fx: ["🤍", "💗", "✨"], mood: 6, energy: 2, intimacy: 4,
+            clip: "hug", label: "暖暖抱抱", fx: ["🤍", "💗", "✨"], mood: 6, energy: 2, fullness: -2, intimacy: 4,
             lines: [
-              "抱緊緊～不管今天發生什麼事，我都在這裡陪你。",
+              "張開袖子抱緊緊～不管今天發生什麼事，我都在這裡陪你。",
               "暖呼呼的擁抱最棒了，多靠一下也沒關係喔。",
               "嗯～被你抱著感覺整個人都充飽電了。"
             ]
           },
           ears: {
-            clip: "laugh", label: "碰熊耳朵", fx: ["✨", "💗"], mood: 3, intimacy: 2,
+            clip: "tapEars", label: "碰熊耳朵", fx: ["✨", "💗"], mood: 3, fullness: -2, intimacy: 2,
             lines: [
-              "呀！熊耳朵毛茸茸的，被你捏到好癢喔～",
+              "呀！熊耳朵毛茸茸的，被你捏到抖了一下、好癢喔～",
               "這對熊耳髮箍是不是很軟？輕輕捏可以喔。",
               "嘿嘿，你每次都喜歡戳我的熊耳朵耶。"
             ]
           },
           cheek: {
-            clip: "nuzzle", label: "戳戳臉頰", fx: ["🌸", "💗"], mood: 4, intimacy: 2,
+            clip: "tapCheek", label: "戳戳臉頰", fx: ["🌸", "💗"], mood: 4, fullness: -2, intimacy: 2,
             lines: [
-              "欸～不要一直戳臉頰啦，臉會紅起來的。",
+              "唔～鼓起臉抗議！不要一直戳臉頰啦，臉會紅起來的。",
               "軟軟的對吧？可是再捏下去我會害羞喔。",
-              "唔…你這樣戳我，我也要偷偷笑出來了。"
+              "唔…再戳我的話，我也要鼓起臉頰抗議囉！"
             ]
           },
           cherry: {
-            clip: "laugh", label: "點頭頂櫻桃", fx: ["✨", "💗"], mood: 4, intimacy: 3,
+            clip: "tapCherry", label: "點頭頂櫻桃", fx: ["✨", "💗"], mood: 4, fullness: -2, intimacy: 3,
             lines: [
-              "哇！小心不要把頭頂的櫻桃和鮮奶油碰歪啦～",
+              "哇！我趕快護住頭頂～小心不要把櫻桃和鮮奶油碰歪啦！",
               "這顆櫻桃是我最得意的裝飾喔，不可以偷偷吃掉！",
               "點頭頂的櫻桃會帶來好運喔，今天也要順順利利。"
             ]
           },
           wave: {
-            clip: "wave", label: "揮手打招呼", fx: ["✨"], mood: 3, intimacy: 2,
+            clip: "wave", label: "揮手打招呼", fx: ["✨"], mood: 3, fullness: -2, intimacy: 2,
             lines: [
               "嗨嗨～我在這裡喔！今天過得還好嗎？",
               "揮揮長袖子～隨時想找我都沒問題喔。",
               "看到你跟我打招呼，心情馬上亮起來了！"
             ]
           }
-        }[part] || { clip: "wave", label: "揮手打招呼", fx: ["✨"], mood: 3, intimacy: 2, lines: ["嗨嗨～我在這裡喔！"] };
+        }[part] || { clip: "wave", label: "揮手打招呼", fx: ["✨"], mood: 3, fullness: -2, intimacy: 2, lines: ["嗨嗨～我在這裡喔！"] };
 
-        adjustStats({ mood: cfg.mood || 0, energy: cfg.energy || 0 });
+        adjustStats({ mood: cfg.mood || 0, energy: cfg.energy || 0, fullness: cfg.fullness || 0 });
         addIntimacy(part, cfg.intimacy || 2);
-        playAction(cfg.clip, 5000, {
+        playAction(cfg.clip, 4800, {
+          instant: true,
           badgeLabel: cfg.label,
           speech: drowsyNote + pickLine(part, cfg.lines),
           fx: cfg.fx,
@@ -2553,7 +2773,7 @@
         const woke = wakeUpToLivingRoomIfSleeping();
         if (rt.isDancing) stopDance(true, { skipIdle: true });
 
-        const isTooFull = state.fullness >= 90;
+        const isTooFull = state.fullness >= 92;
         if (isTooFull && !food.isDrink) {
           const msg = pickLine("tooFull", [
             `我現在肚子圓滾滾的好飽喔，${food.name}先留著等一下吃好嗎？喝點草莓牛奶或熱可可倒是可以喔。`,
@@ -2620,7 +2840,7 @@
         const woke = !options.force && wakeUpToLivingRoomIfSleeping();
         if (!options.dontSaveSong) state.selectedSong = song.id;
         if (!options.force) {
-          adjustStats({ energy: -14, mood: 8, fullness: -4 });
+          adjustStats({ energy: -12, mood: 8, fullness: -10 });
           addIntimacy(`dance-${song.id}`, 4);
         }
 
@@ -2632,8 +2852,17 @@
         const prefix = woke ? "揉揉眼睛…雖然有點想睡，但你想看的話我就慢慢跳給你看喔。" : "";
         const speech = options.silentSpeech ? null : (prefix + pickLine(`dance-${song.id}`, song.lines));
 
+        if (rt.danceDrainTimer) { clearInterval(rt.danceDrainTimer); rt.danceDrainTimer = null; }
+        if (!options.force) {
+          rt.danceDrainTimer = setInterval(() => {
+            if (!rt.isDancing) { clearInterval(rt.danceDrainTimer); rt.danceDrainTimer = null; return; }
+            adjustStats({ fullness: -2, energy: -2 });
+          }, 8000);
+        }
+
         // Sync video, spotlight, particles, badge, speech, and music together when dance frame is ready!
         playAction(song.id, 0, {
+          instant: true,
           badgeLabel: song.name,
           speech,
           onVisualReady: () => {
@@ -2660,6 +2889,7 @@
         rt.currentDanceId = null;
         synth.stop();
         if (rt.particleTimer) { clearInterval(rt.particleTimer); rt.particleTimer = null; }
+        if (rt.danceDrainTimer) { clearInterval(rt.danceDrainTimer); rt.danceDrainTimer = null; }
         dom.stageSpotlight.classList.remove("active");
         dom.stopDanceBtn.style.display = "none";
         renderDanceGrid();
@@ -2667,6 +2897,7 @@
         if (!opts.skipIdle) {
           if (!silent) {
             playAction("wave", 3000, {
+              instant: true,
               badgeLabel: "休息一下",
               speech: pickLine("stopDance", [
                 "呼～跳得超開心的！謝謝你當我的觀眾。",
@@ -2674,7 +2905,7 @@
               ])
             });
           } else if (!rt.inBedroom) {
-            playAction("idle", 0, { instant: true });
+            playAction(getRestingAction(), 0, { instant: true });
           }
         }
       }
@@ -2699,12 +2930,12 @@
       }
 
       /* ============================================================
-         13. ROCK-PAPER-SCISSORS (Instant synced gesture!)
+         13. ROCK-PAPER-SCISSORS (Real dedicated fist/scissors/palm clips!)
          ============================================================ */
       const RPS_META = {
-        rock:     { icon: "✊", name: "石頭", beats: "scissors" },
-        scissors: { icon: "✌️", name: "剪刀", beats: "paper" },
-        paper:    { icon: "🖐️", name: "布",   beats: "rock" }
+        rock:     { icon: "✊", name: "石頭", beats: "scissors", clip: "rpsRock" },
+        scissors: { icon: "✌️", name: "剪刀", beats: "paper",    clip: "rpsScissors" },
+        paper:    { icon: "🖐️", name: "布",   beats: "rock",     clip: "rpsPaper" }
       };
 
       function playRps(playerMove) {
@@ -2719,11 +2950,12 @@
         const dollMove = moves[Math.floor(Math.random() * 3)];
         const dMeta = RPS_META[dollMove];
 
-        // Show exact thrown gesture INSTANTLY on both arena & stage!
+        // Assisting UI icons + REAL character hand-gesture MP4 synced simultaneously!
         dom.rpsPlayerHand.textContent = RPS_META[playerMove].icon;
         dom.rpsDollHand.textContent = dMeta.icon;
         showRpsGesture(dMeta.icon, dMeta.name);
         synth.playChime("cute");
+        adjustStats({ fullness: -2, energy: -2 });
 
         let roundResult = "tie";
         if (playerMove !== dollMove) {
@@ -2751,7 +2983,8 @@
             adjustStats({ mood: 4 });
             addIntimacy("rps", 3);
             dom.rpsRoundLabel.textContent = "你獲勝！";
-            playAction("nuzzle", 2400, {
+            playAction(dMeta.clip, 2400, {
+              instant: true,
               keepRpsGesture: true,
               badgeLabel: `猜拳出${dMeta.name}・你贏了`,
               speech: prefix + pickLine("rpsPlayerWin", [
@@ -2764,7 +2997,8 @@
             adjustStats({ mood: 8 });
             addIntimacy("rps", 3);
             dom.rpsRoundLabel.textContent = `${state.name}獲勝！`;
-            playAction("laugh", 2400, {
+            playAction(dMeta.clip, 2400, {
+              instant: true,
               keepRpsGesture: true,
               badgeLabel: `猜拳出${dMeta.name}・她贏了`,
               fx: ["🎉", "✨", "💗"],
@@ -2784,12 +3018,12 @@
             dom.rpsRoundLabel.textContent = "新的一局開始";
             dom.rpsVsText.textContent = "VS";
             renderRps();
-          }, 2200);
+          }, 2400);
         } else {
           if (roundResult === "tie") { state.rps.ties++; saveState(); }
           dom.rpsRoundLabel.textContent = "進行中（先拿 2 勝）";
-          const clip = (roundResult === "lose") ? "laugh" : (roundResult === "win" ? "nuzzle" : "idle");
-          playAction(clip, 1800, {
+          playAction(dMeta.clip, 2200, {
+            instant: true,
             keepRpsGesture: true,
             badgeLabel: `猜拳出${dMeta.name}`,
             speech: prefix + (
@@ -2919,11 +3153,28 @@
         const prefix = woke ? "唔…揉揉眼睛，你半夜想聊天呀，我陪你。" : "";
         const close = state.intimacy >= 50;
         const uName = mem.userName ? `${mem.userName}` : "你";
+        const prevTurn = rt.lastChatTurn || { userText: "", topic: "", mood: "" };
 
+        const rememberTurn = (topic, mood = "") => {
+          rt.lastChatTurn = { userText: text, topic, mood };
+        };
+
+        const buildMemoryFacts = () => {
+          const facts = [];
+          if (mem.userName) facts.push(`你叫${mem.userName}`);
+          if (mem.favFoods.length) facts.push(`喜歡吃${mem.favFoods.join("、")}`);
+          if (mem.dislikedFoods.length) facts.push(`不太喜歡${mem.dislikedFoods.join("、")}`);
+          if (mem.examTopic) facts.push(`最近在準備${mem.examTopic}`);
+          if (mem.busyReason) facts.push(`最近因為${mem.busyReason}有點忙`);
+          return facts;
+        };
+
+        // 1. Forget memory
         if (/忘記我剛剛說的|忘掉剛剛|忘記剛剛|忘掉我說的|清除記憶/.test(t)) {
           if (/全部|所有/.test(t)) {
             state.chatMemory = defaultState().chatMemory;
             saveState();
+            rememberTurn("forget");
             return prefix + "好喔，我已經把之前記下的事情都清掉了，重新認識也沒關係。";
           }
           const k = mem.lastSavedKey;
@@ -2931,52 +3182,44 @@
             mem[k] = Array.isArray(mem[k]) ? [] : "";
             mem.lastSavedKey = "";
             saveState();
+            rememberTurn("forget");
             return prefix + "好，我已經把剛剛記下來的那件事忘掉了喔，放心吧。";
           }
+          rememberTurn("forget");
           return prefix + "好喔，剛剛那段我都忘得乾乾淨淨了。";
         }
 
-        if (/記得我|還記得|我叫什麼|我喜歡吃什麼|我最近在忙/.test(t)) {
-          const facts = [];
-          if (mem.userName) facts.push(`你叫${mem.userName}`);
-          if (mem.favFoods.length) facts.push(`喜歡吃${mem.favFoods.join("、")}`);
-          if (mem.dislikedFoods.length) facts.push(`不太喜歡${mem.dislikedFoods.join("、")}`);
-          if (mem.examTopic) facts.push(`最近在準備${mem.examTopic}`);
-          if (mem.busyReason) facts.push(`最近因為${mem.busyReason}有點忙`);
-          if (!facts.length) return prefix + "你還沒告訴我名字或喜歡吃什麼耶，現在跟我說的話我會好好記在心裡喔。";
-          playAction("wave", 3000, { badgeLabel: "聊天中" });
-          return prefix + `我當然記得呀！${facts.join("，")}，我有認真聽你說話的。`;
-        }
-
+        // 2. Capture side-effect facts (name, dislikes, exam, favorite food) even inside multi-clause sentences!
+        let savedNotes = [];
         const nameMatch = text.match(/(?:我叫|叫我|我的名字是)\s*([^\s，。！？,!?]{1,8})/);
         if (nameMatch && nameMatch[1]) {
           mem.userName = nameMatch[1];
           mem.lastSavedKey = "userName";
           saveState();
-          playAction("laugh", 3000, { badgeLabel: "記住名字" });
-          return prefix + `${mem.userName}～這個名字真好聽，我記下來囉！以後就這樣叫你。`;
+          savedNotes.push(`${mem.userName}～這個名字真好聽，我記下來囉！`);
         }
-
         const dislikeMatch = text.match(/(?:我不喜歡吃|討厭吃|不敢吃)\s*([^\s，。！？,!?]{1,10})/);
         if (dislikeMatch && dislikeMatch[1]) {
           const item = dislikeMatch[1];
           if (!mem.dislikedFoods.includes(item)) mem.dislikedFoods.push(item);
           mem.lastSavedKey = "dislikedFoods";
           saveState();
-          return prefix + `原來${uName}不喜歡吃${item}呀，我記起來了，以後絕對不會亂推薦給你。`;
+          savedNotes.push(`原來${mem.userName || "你"}不喜歡吃${item}呀，我記起來了，以後絕對不會亂推薦給你。`);
         }
 
+        // 3. Direct Action Commands
         if (rt.isNight && /(回去睡覺|去睡覺|快去睡|睡覺吧)/.test(t)) {
           goBackToBedroom(true);
+          rememberTurn("sleep");
           return "好呀，那我乖乖回床上蓋好被子囉，晚安～";
         }
-
-        if (/(換|穿).*(奶油|日常|白毛衣)/.test(t)) { selectOutfit("pet"); return prefix + "好喔，已經換上奶油日常服了！軟綿綿的很舒服吧？"; }
-        if (/(換|穿).*(草莓|睡衣|粉)/.test(t))     { selectOutfit("pajama"); return prefix + "換好草莓睡衣囉～你看袖子上的小熊也在跟你打招呼。"; }
-        if (/(換|穿).*(薄荷|綠)/.test(t))         { selectOutfit("mint"); return prefix + "薄荷毛衣換好啦！這個顏色是不是很清爽？"; }
-        if (/(換|穿).*(櫻桃|慶典|洋裝|紅)/.test(t)){ selectOutfit("festival"); return prefix + "換上櫻桃慶典洋裝了！轉一圈給你看～"; }
+        if (/(換|穿).*(奶油|日常|白毛衣)/.test(t)) { selectOutfit("pet"); rememberTurn("outfit"); return prefix + "好喔，已經換上奶油日常服了！軟綿綿的很舒服吧？"; }
+        if (/(換|穿).*(草莓|睡衣|粉)/.test(t))     { selectOutfit("pajama"); rememberTurn("outfit"); return prefix + "換好草莓睡衣囉～你看袖子上的小熊也在跟你打招呼。"; }
+        if (/(換|穿).*(薄荷|綠)/.test(t))         { selectOutfit("mint"); rememberTurn("outfit"); return prefix + "薄荷毛衣換好啦！這個顏色是不是很清爽？"; }
+        if (/(換|穿).*(櫻桃|慶典|洋裝|紅)/.test(t)){ selectOutfit("festival"); rememberTurn("outfit"); return prefix + "換上櫻桃慶典洋裝了！轉一圈給你看～"; }
 
         if (/換.*房|切.*房/.test(t)) {
+          rememberTurn("room");
           if (/蜜桃|書房/.test(t)) { selectRoom("peach"); return prefix + "換到蜜桃書房囉，暖暖的燈光很適合一起發呆。"; }
           if (/薄荷|午茶/.test(t)) { selectRoom("mint"); return prefix + "換到薄荷午茶室了，好像聞得到下午茶的香氣。"; }
           if (/星空|閣樓/.test(t)) { selectRoom("starry"); return prefix + "換到星空閣樓囉，這裡的氣氛很溫柔吧？"; }
@@ -2987,13 +3230,16 @@
           return prefix + `幫你換到「${ROOMS[nextRoom].name}」囉，喜不喜歡這個風格？`;
         }
 
-        if (/跳.*舞|跳舞|放音樂|來首/.test(t)) {
+        // Distinguish "asking her to dance NOW" vs "mentioning she just danced earlier"
+        const isDanceCommand = (/^(?:跳|來首|放音樂|再跳|幫我跳|給我看跳)/.test(t) || /(?:跳草莓|跳奶油|跳月光|跳櫻桃|再跳一次|跳給我|跳舞給我|放首音樂)/.test(t)) && !/剛剛看你跳|剛剛你跳|看你跳舞有/.test(t);
+        if (isDanceCommand) {
           let targetSong = state.selectedSong;
           if (/草莓|糖果/.test(t)) targetSong = "danceCandy";
           else if (/奶油|圓舞/.test(t)) targetSong = "danceWaltz";
           else if (/月光|搖籃/.test(t)) targetSong = "danceLullaby";
           else if (/櫻桃|慶典/.test(t)) targetSong = "danceFestival";
           const res = startDance(targetSong);
+          rememberTurn("dance");
           if (!res.ok) return prefix + res.msg;
           return prefix + `沒問題！馬上為${uName}跳這首「${res.song.name}」～記得幫我拍拍手喔！`;
         }
@@ -3006,12 +3252,11 @@
           { re: /草莓牛奶|牛奶/, id: "milk" }, { re: /可可/, id: "cocoa" }
         ];
         const mentionedFood = foodMap.find(f => f.re.test(t));
-
         if (isFeedingHer && mentionedFood && !isUserWantingFood) {
           const res = feedFood(mentionedFood.id);
+          rememberTurn("feed");
           return res.ok ? res.msg : (prefix + res.msg);
         }
-
         if (isUserWantingFood) {
           const wantMatch = text.match(/(?:我想吃|我好想吃|我想喝|我好想喝|我喜歡吃)\s*([^\s，。！？,!?]{1,10})/);
           if (wantMatch && wantMatch[1]) {
@@ -3019,14 +3264,117 @@
             if (!mem.favFoods.includes(item)) mem.favFoods.push(item);
             mem.lastSavedKey = "favFoods";
             saveState();
-            return prefix + `聽起來好好吃喔！原來${uName}喜歡${item}，我記下來了。等一下有空就去買一份犒賞自己吧！`;
+            savedNotes.push(`聽起來好好吃喔！原來${mem.userName || "你"}喜歡${item}，我記下來了。`);
           }
         }
 
-        if (/抱抱|抱我|給我抱/.test(t)) { triggerBodyInteract("hug"); return prefix + `來，張開雙手抱緊${uName}～今天辛苦了，靠著我休息一下吧。`; }
-        if (/摸頭|摸摸頭/.test(t))       { triggerBodyInteract("head"); return prefix + "蹭蹭你的手心～被你摸頭心情一下就變好了。"; }
-        if (/猜拳/.test(t))              { switchTab("rps"); return prefix + "好呀，我們來三戰兩勝猜拳！我已經切到猜拳畫面囉，出拳吧～"; }
+        if (/^(?:抱抱|抱我|給我抱|抱抱我)$/.test(t)) { triggerBodyInteract("hug"); rememberTurn("hug"); return prefix + `來，張開袖子抱緊${uName}～今天辛苦了，靠著我休息一下吧。`; }
+        if (/^(?:摸頭|摸摸頭|摸摸你)$/.test(t))       { triggerBodyInteract("head"); rememberTurn("head"); return prefix + "蹭蹭你的手心～被你摸頭心情一下就變好了。"; }
+        if (/猜拳/.test(t))                           { switchTab("rps"); rememberTurn("rps"); return prefix + "好呀，我們來三戰兩勝猜拳！我已經切到猜拳畫面囉，出拳吧～"; }
 
+        // 4. Multi-Clause Compositional Understanding (Emotion + Context/Dance + Memory Query!)
+        const hasSad        = /難過|傷心|委屈|想哭|心情不好|低落|壓力大|煩|孤單|沮喪/.test(t);
+        const hasTired      = /好累|累死了|累|疲憊|精疲力盡|好疲勞/.test(t);
+        const hasSick       = /生病|感冒|發燒|頭痛|不舒服|胃痛/.test(t);
+        const hasHappy      = /開心|高興|好棒|順利|超爽|幸福/.test(t);
+        const hasBetter     = /有好一點|好一點|好多了|好一些|放鬆一點|開心一點/.test(t);
+        const mentionsDance = /跳舞|看你跳|那支舞|剛跳/.test(t);
+        const asksMemory    = /記得我|還記得|我叫什麼|我喜歡吃什麼|我最近在忙|記得我說過/.test(t);
+        const hasExam       = /考試|要考|準備考|明天考|期中|期末|面試|報告|測驗/.test(t);
+        const hasWork       = /工作|上班|加班|好忙|專案|老闆/.test(t);
+
+        if (hasExam) {
+          const ex = text.match(/(?:要考|準備考|明天考|考|準備)\s*([^\s，。！？,!?]{1,10})/);
+          mem.examTopic = ex ? ex[1] : "考試";
+          mem.lastSavedKey = "examTopic";
+          saveState();
+        }
+        if (hasWork) {
+          mem.busyReason = "工作";
+          mem.lastSavedKey = "busyReason";
+          saveState();
+        }
+
+        const signalCount = [hasSad || hasTired || hasSick, mentionsDance || hasBetter, asksMemory, hasExam || hasWork].filter(Boolean).length;
+        if (signalCount >= 2 || (asksMemory && (hasSad || hasTired || mentionsDance || hasBetter))) {
+          const parts = [];
+          const freshName = mem.userName ? `${mem.userName}` : "你";
+          let chosenClip = "wave";
+          let chosenLabel = "溫柔陪伴";
+
+          if (hasSad) {
+            mem.recentMood = "難過";
+            mem.lastSavedKey = "recentMood";
+            saveState();
+            chosenClip = "hug";
+            chosenLabel = "暖暖抱抱";
+            parts.push(pickLine("compSad", [
+              `先抱抱${freshName}…心裡還是有點難過的話不要硬撐喔，我會一直在這裡靜靜陪著你。`,
+              `來，靠過來一點抱緊緊…${freshName}難過的時候不用假裝沒事，我陪你慢慢把情緒放下來。`
+            ]));
+          } else if (hasSick) {
+            mem.recentMood = "不舒服";
+            saveState();
+            chosenClip = "nuzzle";
+            parts.push(`${freshName}身體不舒服要多喝溫水好好休息喔，別硬撐了。`);
+          } else if (hasTired) {
+            mem.recentMood = "累";
+            saveState();
+            chosenClip = "hug";
+            chosenLabel = "安慰抱抱";
+            parts.push(`辛苦${freshName}了，累的時候就靠著我喘口氣吧。`);
+          }
+
+          if (mentionsDance && hasBetter) {
+            parts.push(pickLine("compDanceBetter", [
+              "聽到剛剛看我跳舞有讓你心情好一點，我真的超開心的！只要你想看，我隨時都可以再跳給你看喔。",
+              "剛剛跳的那段舞能幫你稍微沖淡一點壞心情太好了，如果還想看的話我隨時再跳給你加油！"
+            ]));
+          } else if (mentionsDance) {
+            parts.push("剛剛看我跳舞喜歡嗎？隨時想聽音樂盒再點給我就好喔！");
+          } else if (hasBetter) {
+            parts.push("聽到你有好一點，我心裡也跟著放下一顆大石頭了。");
+          }
+
+          if (hasExam) {
+            parts.push(`準備${mem.examTopic}一定很有壓力，${freshName}一步一步來就好，我幫你加油！`);
+          } else if (hasWork) {
+            parts.push("忙工作已經很棒了，現在先讓大腦放空一下下吧。");
+          }
+
+          if (asksMemory) {
+            const facts = buildMemoryFacts();
+            if (facts.length) {
+              parts.push(`而且我當然記得你呀！${facts.join("，")}，你說過的話我都乖乖記在心裡呢。`);
+            } else {
+              parts.push("我當然記得你呀～雖然你還沒告訴我名字或最愛的點心，但現在跟我說的話我會牢牢記住喔！");
+            }
+          }
+
+          if (savedNotes.length) parts.unshift(...savedNotes);
+          addIntimacy("chatDeep", 3);
+          playAction(chosenClip, 4200, { instant: true, badgeLabel: chosenLabel, fx: ["💗", "✨"], fxCount: 3 });
+          rememberTurn(mentionsDance ? "dance" : "emotion", hasSad ? "sad" : (hasTired ? "tired" : ""));
+          return prefix + parts.join("");
+        }
+
+        // If we already saved a new fact and no other deep emotion was present
+        if (savedNotes.length) {
+          playAction("laugh", 3200, { instant: true, badgeLabel: "記住囉", fx: ["✨", "💗"] });
+          rememberTurn("memorySave");
+          return prefix + savedNotes.join(" ");
+        }
+
+        // 5. Pure Memory Recall
+        if (asksMemory) {
+          const facts = buildMemoryFacts();
+          rememberTurn("memoryRecall");
+          if (!facts.length) return prefix + "你還沒告訴我名字或喜歡吃什麼耶，現在跟我說的話我會好好記在心裡喔。";
+          playAction("wave", 3000, { instant: true, badgeLabel: "記得你喔" });
+          return prefix + `我當然記得呀！${facts.join("，")}，我有認真聽你說話的。`;
+        }
+
+        // 6. Contextual Follow-ups to previous turn
         if (rt.pendingChatQuestion) {
           const q = rt.pendingChatQuestion;
           const isYes = /^(嗯|嗯嗯|對|是啊|有點|有一點|超|好|非常|還滿|會|想)$|有點|有一點|是啊|還蠻/.test(t);
@@ -3035,7 +3383,7 @@
           if (isYes || isMid || isNo) {
             rt.pendingChatQuestion = null;
             if (q === "tired") {
-              if (isYes) { playAction("hug", 3600, { badgeLabel: "安慰抱抱" }); return prefix + `辛苦${uName}了…先把手邊的事放一下下，喝口水深呼吸，我在這裡安靜陪你。`; }
+              if (isYes) { playAction("hug", 3800, { instant: true, badgeLabel: "安慰抱抱" }); return prefix + `辛苦${uName}了…先把手邊的事放一下下，喝口水深呼吸，我在這裡安靜陪你。`; }
               if (isMid) return prefix + "那就好～就算只是有一點累，也別忘記讓眼睛和肩膀放鬆一下喔。";
               return prefix + "精神還不錯太好了！那今天可以一起開心地玩～";
             }
@@ -3047,48 +3395,53 @@
           rt.pendingChatQuestion = null;
         }
 
-        if (/考試|要考|準備考|明天考|期中|期末|面試|報告|測驗/.test(t)) {
-          const ex = text.match(/(?:要考|準備考|明天考|考|準備)\s*([^\s，。！？,!?]{1,10})/);
-          mem.examTopic = ex ? ex[1] : "考試";
-          mem.lastSavedKey = "examTopic";
-          saveState();
-          playAction("wave", 3000, { badgeLabel: "幫你加油" });
+        if (/^(?:謝謝|謝謝你|真好|你真好|好溫柔)/.test(t)) {
+          playAction("nuzzle", 3200, { instant: true, badgeLabel: "害羞蹭蹭", fx: ["💗"] });
+          if (prevTurn.mood === "sad" || prevTurn.mood === "tired") {
+            return prefix + `不用客氣啦，只要${uName}能覺得輕鬆一點，我就很開心了～還想靠著我多久都可以喔。`;
+          }
+          return prefix + pickLine("chatThanks", [
+            `嘿嘿，不用謝啦～能幫上${uName}的忙我比誰都開心。`,
+            "你這樣說我會害羞的…可是心裡甜甜的喔！"
+          ]);
+        }
+
+        if (hasExam) {
+          playAction("wave", 3200, { instant: true, badgeLabel: "幫你加油" });
+          rememberTurn("exam");
           return prefix + `準備${mem.examTopic}一定很有壓力吧，${uName}已經很努力了！一步一步來就好，考完記得回來跟我分享，我幫你加油。`;
         }
-
-        if (/工作|上班|加班|好忙|專案|老闆/.test(t)) {
-          mem.busyReason = "工作";
-          mem.lastSavedKey = "busyReason";
-          saveState();
-          playAction("nuzzle", 3200, { badgeLabel: "溫柔陪伴" });
+        if (hasWork) {
+          playAction("nuzzle", 3200, { instant: true, badgeLabel: "溫柔陪伴" });
+          rememberTurn("work");
           return prefix + `工作忙起來真的好耗神喔…${uName}今天已經做得很棒了，下班後就讓大腦關機一下，來這裡讓我陪你吧。`;
         }
-
-        if (/生病|感冒|發燒|頭痛|不舒服|胃痛/.test(t)) {
+        if (hasSick) {
           mem.recentMood = "不舒服";
           mem.lastSavedKey = "recentMood";
           saveState();
-          playAction("nuzzle", 3200, { badgeLabel: "關心你" });
+          playAction("nuzzle", 3200, { instant: true, badgeLabel: "關心你" });
+          rememberTurn("sick", "sick");
           return prefix + "怎麼不舒服了？有沒有多喝溫開水、好好休息？現在別硬撐喔，我會乖乖在這裡等你康復。";
         }
-
-        if (/難過|傷心|委屈|想哭|心情不好|低落|壓力大|煩/.test(t)) {
+        if (hasSad) {
           mem.recentMood = "難過";
           mem.lastSavedKey = "recentMood";
           saveState();
-          playAction("hug", 3600, { badgeLabel: "暖暖抱抱" });
+          playAction("hug", 4000, { instant: true, badgeLabel: "暖暖抱抱", fx: ["🤍", "💗"] });
+          rememberTurn("sad", "sad");
           return prefix + pickLine("chatSad", [
             `抱抱${uName}…不用勉強自己馬上振作，想說出來或只是靜靜待著，我都陪著你。`,
             `聽到你難過我也跟著心疼了。不管發生什麼，你都不是一個人喔，我在這裡聽你說。`
           ]);
         }
-
-        if (/好累|累死了|累|疲憊|精疲力盡/.test(t)) {
+        if (hasTired) {
           mem.recentMood = "累";
           mem.lastSavedKey = "recentMood";
           saveState();
           rt.pendingChatQuestion = "tired";
-          playAction("nuzzle", 3200, { badgeLabel: "溫柔安慰" });
+          playAction("nuzzle", 3400, { instant: true, badgeLabel: "溫柔安慰" });
+          rememberTurn("tired", "tired");
           return prefix + pickLine("chatTired", [
             `辛苦${uName}了，今天是不是忙了很久？肩頸有沒有很緊、累到不想動了？`,
             `先深呼吸一口氣吧～累的時候就靠過來一點，我可以安靜陪你發呆。`
@@ -3096,19 +3449,21 @@
         }
 
         if (/想睡|好睏|熬夜|失眠|晚安/.test(t)) {
+          rememberTurn("sleepy");
           if (/晚安/.test(t)) {
-            playAction("wave", 3000, { badgeLabel: "說晚安" });
+            playAction("wave", 3000, { instant: true, badgeLabel: "說晚安" });
             return prefix + pickLine("chatGoodnight", [
               `晚安，${uName}～把煩惱都先放一邊，今晚做個甜甜的夢喔。`,
               `晚安啦，被子蓋好不要著涼，明天醒來我還會在這裡等你。`
             ]);
           }
-          playAction("stretch", 3400, { badgeLabel: "打哈欠" });
+          playAction("stretch", 3400, { instant: true, badgeLabel: "打哈欠" });
           return prefix + "眼皮已經在打架了對吧？如果事情忙完了就早點去躺著吧，身體最重要喔。";
         }
 
         if (/早安|剛起床|起床了/.test(t)) {
-          playAction("stretch", 3200, { badgeLabel: "說早安" });
+          playAction("stretch", 3200, { instant: true, badgeLabel: "說早安" });
+          rememberTurn("morning");
           return prefix + pickLine("chatMorning", [
             `早安呀${uName}！昨晚睡得好嗎？新的一天也要慢慢來，不用太趕喔。`,
             `早安～看到你一早就來看我，今天一定會是很棒的一天！`
@@ -3117,38 +3472,43 @@
 
         if (/肚子餓|好餓|餓了|吃什麼/.test(t)) {
           rt.pendingChatQuestion = "hungry";
+          rememberTurn("hungry");
           return prefix + (mem.favFoods.length
             ? `肚子餓了呀？要不要吃點你之前說喜歡的${mem.favFoods[0]}，或者喝點熱呼呼的湯？`
             : "肚子餓了嗎？別忍著喔，先去吃點喜歡的東西填飽肚子吧！");
         }
 
         if (/無聊|沒事做|發呆/.test(t)) {
+          rememberTurn("bored");
           return prefix + pickLine("chatBored", [
             "無聊的話要不要跟我猜拳，還是點一首歌看我跳舞？我隨時奉陪喔。",
             "一起發呆也很棒呀，或者幫我換一套衣服、換個房間佈置玩玩看？"
           ]);
         }
 
-        if (/開心|高興|好棒|順利|超爽|幸福/.test(t)) {
+        if (hasHappy || hasBetter) {
           mem.recentMood = "開心";
           saveState();
-          playAction("laugh", 3200, { badgeLabel: "一起開心", fx: ["✨", "💗"] });
+          playAction("laugh", 3200, { instant: true, badgeLabel: "一起開心", fx: ["✨", "💗"] });
+          rememberTurn("happy", "happy");
           return prefix + pickLine("chatHappy", [
-            `看到${uName}這麼開心，我也跟著笑出來了！快多跟我分享一點好事吧～`,
+            `看到${uName}心情變好，我也跟著笑出來了！快多跟我分享一點開心的小事吧～`,
             "太好了！把這份開心的感覺好好存起來，今天值得吃個小點心慶祝喔。"
           ]);
         }
 
         if (/想你|好想你|喜歡你|愛你/.test(t)) {
           addIntimacy("chatLove", 3);
-          playAction("nuzzle", 3400, { badgeLabel: "臉紅害羞", fx: ["💗", "💕"] });
+          playAction("nuzzle", 3400, { instant: true, badgeLabel: "臉紅害羞", fx: ["💗", "💕"] });
+          rememberTurn("affection");
           return prefix + (close
             ? `我也是，剛剛還一直在想${uName}什麼時候會來呢。能這樣一直陪著你真的很幸福。`
             : `欸…突然這樣說我會臉紅啦！不過我也一直很期待你來找我喔。`);
         }
 
         if (/可愛|漂亮|好看|厲害|聰明|棒/.test(t)) {
-          playAction("laugh", 3000, { badgeLabel: "開心害羞", fx: ["🌸", "✨"] });
+          playAction("laugh", 3000, { instant: true, badgeLabel: "開心害羞", fx: ["🌸", "✨"] });
+          rememberTurn("praise");
           return prefix + pickLine("chatPraise", [
             "嘿嘿，被你稱讚得尾巴都要翹起來了～今天穿這套你真的喜歡對吧？",
             "謝謝你這麼溫柔地誇我，跟你聊天每次都覺得心裡亮晶晶的。"
@@ -3156,12 +3516,14 @@
         }
 
         if (/對不起|抱歉|不好意思/.test(t)) {
-          playAction("wave", 2800, { badgeLabel: "沒關係喔" });
+          playAction("wave", 2800, { instant: true, badgeLabel: "沒關係喔" });
+          rememberTurn("apology");
           return prefix + "沒關係啦，不用跟我道歉喔！你願意回來跟我說話我就很開心了。";
         }
 
         if (/笑話|好笑|逗我/.test(t)) {
-          playAction("laugh", 3200, { badgeLabel: "講笑話" });
+          playAction("laugh", 3200, { instant: true, badgeLabel: "講笑話" });
+          rememberTurn("joke");
           return prefix + pickLine("chatJoke", [
             "好呀～你知道為什麼草莓去上學都會遲到嗎？因為它在路上一直「莓」完「莓」了！嘿嘿，有一點點好笑吧？",
             "那我講一個：有一天布丁跟蛋糕賽跑，結果布丁贏了，因為它一直在「抖」腿加速！哈哈～",
@@ -3172,19 +3534,20 @@
         if (/在做什麼|在幹嘛|在幹嗎/.test(t)) {
           const outfitName = OUTFITS[rt.displayOutfit].name;
           const roomName = ROOMS[state.room].name;
+          rememberTurn("status");
           if (Date.now() - rt.justDancedAt < 90000) return prefix + `剛剛跳完舞還意猶未盡呢，穿著${outfitName}在${roomName}裡稍微喘口氣～`;
           if (rt.isNight) return prefix + "現在已經很晚了，本來有點想打瞌睡，不過你在的話我可以再陪你聊一下喔。";
           return prefix + `我正穿著${outfitName}待在${roomName}裡等${uName}呀，偶爾看看窗外，偶爾想著待會要不要吃點心。`;
         }
 
         if (/喜歡什麼|最愛/.test(t)) return prefix + "我最喜歡草莓蛋糕、焦糖布丁、紅櫻桃跟熱可可～還有聽著音樂盒跳舞，以及你來陪我的時候。";
-        if (/陪我|在嗎|在不在/.test(t)) { playAction("wave", 2800, { badgeLabel: "我在這裡" }); return prefix + `我在喔！不管什麼時候叫我，我都會在這裡陪著${uName}。`; }
+        if (/陪我|在嗎|在不在/.test(t)) { playAction("wave", 2800, { instant: true, badgeLabel: "我在這裡" }); return prefix + `我在喔！不管什麼時候叫我，我都會在這裡陪著${uName}。`; }
 
         addIntimacy("chat", 2);
-        playAction("wave", 2600, { badgeLabel: "聊天中" });
+        playAction("wave", 2600, { instant: true, badgeLabel: "聊天中" });
         const stateReplies = [];
         if (state.fullness < 35) stateReplies.push("對了，我肚子有點咕嚕咕嚕叫了，等一下要不要一起吃點小點心？");
-        if (state.fullness >= 90) stateReplies.push("剛剛吃得好滿足喔，現在整個人暖洋洋的，很適合慢慢聊天。");
+        if (state.fullness >= 92) stateReplies.push("剛剛吃得好滿足喔，現在整個人暖洋洋的，很適合慢慢聊天。");
         if (rt.isNight) stateReplies.push("半夜的房間好安靜，串燈亮亮的，跟你這樣小聲聊天感覺特別安心。");
         if (mem.examTopic) stateReplies.push(`對了，${uName}之前提過的${mem.examTopic}還順利嗎？累了就來找我放鬆一下喔。`);
         if (close) stateReplies.push(`跟你聊什麼我都覺得很開心，${uName}今天還有沒有什麼想分享的小事？`);
@@ -3196,6 +3559,7 @@
         );
         const chosen = pickLine("chatGeneral", stateReplies);
         if (chosen.includes("累不累")) rt.pendingChatQuestion = "tired";
+        rememberTurn("general");
         return prefix + chosen;
       }
 
@@ -3293,8 +3657,8 @@
         }
 
         if (rt.nyePhase === "celebrating") {
-          if (Date.now() >= rt.nyeCelebrationEndMs) finishNyeCelebration();
-          return;
+          if (Date.now() >= rt.nyeCelebrationEndMs || !(isJan1 && hour === 0 && min < 30)) finishNyeCelebration();
+          else return;
         }
 
         if (rt.nyePhase !== "none") {
@@ -3321,6 +3685,12 @@
           if (!rt.inBedroom && !rt.isDrowsy) {
             goBackToBedroom(false);
             setSpeech("零點到了，我換上草莓睡衣躺進被窩囉…晚安。");
+          } else if (rt.inBedroom) {
+            // Sleeping restores energy & gently lowers fullness so she wakes refreshed!
+            if (Date.now() - rt.lastSleepTickMs >= 15000) {
+              rt.lastSleepTickMs = Date.now();
+              adjustStats({ energy: 4, fullness: -2 });
+            }
           } else if (!rt.inBedroom && rt.isDrowsy) {
             dom.backSleepBtn.classList.add("visible");
             const idleMs = Date.now() - rt.lastActivityMs;
@@ -3340,6 +3710,10 @@
             rt.isDrowsy = false;
             dom.stageFrame.classList.remove("in-bedroom");
             rt.displayOutfit = state.outfit;
+            // Waking up after a good night's sleep restores energy and leaves room for breakfast!
+            if (state.energy < 85) state.energy = 85;
+            if (state.fullness > 65) state.fullness = 65;
+            saveState();
             renderOutfitGrid();
             renderStatus();
             player.preloadOutfit(state.outfit);
@@ -3484,18 +3858,18 @@
 
         dom.accessoryBadges.innerHTML = MILESTONES
           .filter(m => state.unlockedRewards.includes(m.id))
-          .map(m => `<span title="${m.name}">${m.icon}</span>`)
+          .map(m => `<span class="acc-badge-svg" title="${m.name}">${ACCESSORY_SVGS[m.id] || ""}</span>`)
           .join("");
 
         const classMap = { bow: "acc-bow", star: "acc-star", berry: "acc-berry", crown: "acc-crown" };
         dom.headAccessories.innerHTML = MILESTONES
           .filter(m => state.unlockedRewards.includes(m.id))
-          .map(m => `<span class="acc-item ${classMap[m.id] || ""}" title="${m.name}">${m.icon}</span>`)
+          .map(m => `<div class="acc-svg ${classMap[m.id] || ""}" title="${m.name}">${ACCESSORY_SVGS[m.id] || ""}</div>`)
           .join("");
       }
 
       function renderFoodGrid() {
-        dom.feedHintRight.textContent = state.fullness >= 90 ? "很飽了（可喝飲料）" : "";
+        dom.feedHintRight.textContent = state.fullness >= 92 ? "很飽了（可喝飲料）" : "";
         dom.foodGrid.innerHTML = FOODS.map(f => {
           const locked = state.intimacy < f.unlockAt;
           const count = state.foodCounts[f.id] || 0;
@@ -3812,6 +4186,8 @@
         getNow,
         getState: () => state,
         getRuntime: () => rt,
+        getLatencyLog: () => player.latencyLog,
+        getLastLatencyMs: () => player.lastSwitchLatencyMs,
         triggerIdleMs: (ms) => { rt.lastActivityMs = Date.now() - ms; evaluateSchedule(false); }
       };
 
