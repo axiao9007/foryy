@@ -284,47 +284,129 @@
     .bedroom-bed-hotspot.visible { display: block; }
 
     /* Pure CSS Weather Atmosphere Layer (pointer-events: none, z-index 2, NEVER filters #dollCanvas) */
+    body:not(.is-night) .stage-frame[data-weather="sunset"] .room-bg-img {
+      filter: sepia(0.32) saturate(1.38) hue-rotate(-14deg) brightness(0.92);
+    }
+    body.is-night .stage-frame[data-weather="sunset"] .room-bg-img {
+      filter: brightness(0.76) sepia(0.18) saturate(1.08);
+    }
+    body:not(.is-night) .stage-frame[data-weather="rainy"] .room-bg-img {
+      filter: brightness(0.86) saturate(0.84) hue-rotate(8deg);
+    }
+    body.is-night .stage-frame[data-weather="rainy"] .room-bg-img {
+      filter: brightness(0.70) saturate(0.82) hue-rotate(10deg);
+    }
+
     .weather-overlay {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      opacity: 0;
       overflow: hidden;
-      transition: opacity 0.45s ease, background 0.45s ease;
-    }
-    .stage-frame[data-weather="sunny"] .weather-overlay {
-      opacity: 0;
-    }
-    .stage-frame[data-weather="sunset"] .weather-overlay {
-      opacity: 1;
-      background: linear-gradient(125deg, rgba(255, 166, 94, 0.34) 0%, rgba(255, 126, 154, 0.24) 50%, rgba(255, 208, 138, 0.14) 100%);
-    }
-    body.is-night .stage-frame[data-weather="sunset"] .weather-overlay {
-      opacity: 0.16;
-    }
-    .stage-frame[data-weather="rainy"] .weather-overlay {
-      opacity: 1;
-      background: linear-gradient(180deg, rgba(132, 168, 214, 0.24) 0%, rgba(154, 184, 222, 0.14) 65%, rgba(120, 150, 194, 0.18) 100%);
-    }
-    body.is-night .stage-frame[data-weather="rainy"] .weather-overlay {
-      background: linear-gradient(180deg, rgba(96, 130, 178, 0.22) 0%, rgba(110, 140, 188, 0.14) 100%);
-    }
-    .stage-frame[data-weather="rainy"] .weather-overlay::after {
-      content: "";
-      position: absolute;
-      inset: -40px -24px;
-      pointer-events: none;
-      background-image: repeating-linear-gradient(
-        108deg,
-        transparent 0 18px,
-        rgba(235, 246, 255, 0.34) 18px 19.5px,
-        transparent 19.5px 38px
-      );
-      background-size: 64px 64px;
-      animation: rainFall 0.95s linear infinite;
     }
     .stage-frame.in-bedroom .weather-overlay { opacity: 0 !important; }
+
+    .weather-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease, background 0.45s ease;
+    }
+    .stage-frame[data-weather="sunny"] .weather-ambient {
+      opacity: 0;
+    }
+    .stage-frame[data-weather="sunset"] .weather-ambient {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse 76% 70% at 85% 35%, rgba(255, 128, 64, 0.36) 0%, rgba(255, 168, 92, 0.22) 48%, transparent 82%),
+        linear-gradient(125deg, rgba(255, 148, 82, 0.16) 0%, rgba(255, 120, 142, 0.12) 56%, rgba(255, 200, 124, 0.08) 100%);
+    }
+    body.is-night .stage-frame[data-weather="sunset"] .weather-ambient {
+      opacity: 0.14;
+    }
+    .stage-frame[data-weather="rainy"] .weather-ambient {
+      opacity: 1;
+      background: linear-gradient(180deg, rgba(86, 118, 162, 0.16) 0%, rgba(86, 118, 162, 0.12) 100%);
+    }
+
+    /* 4:3 Scene Box synced 1:1 with .room-bg-img (object-fit: cover; object-position: center bottom) */
+    .weather-scene-box {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      min-width: 100%;
+      min-height: 100%;
+      aspect-ratio: 4 / 3;
+      pointer-events: none;
+    }
+    .weather-window-pane {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .stage-frame[data-room="living"] .weather-window-pane {
+      clip-path: polygon(80.5% 30.5%, 86.5% 27.5%, 87.2% 56.5%, 80.8% 53.5%);
+    }
+    .stage-frame[data-room="kitchen"] .weather-window-pane {
+      clip-path: polygon(86.5% 31.5%, 90.2% 30.5%, 92.2% 51%, 91.8% 62%, 84.8% 58.5%, 85.2% 45%);
+    }
+    .stage-frame[data-room="bedroom"] .weather-window-pane {
+      clip-path: polygon(85.2% 27%, 88.5% 20.8%, 91.8% 21.5%, 93.6% 28%, 93.8% 50%, 89.2% 51.5%, 88.5% 56.5%, 84.5% 55.5%);
+    }
+    .stage-frame[data-room="study"] .weather-window-pane {
+      clip-path: polygon(84.8% 28%, 87.8% 22.2%, 90.2% 22.5%, 91.8% 36%, 93.6% 50%, 93.4% 55.8%, 84.2% 52%);
+    }
+
+    /* Sunset glow strictly inside window glass */
+    body:not(.is-night) .stage-frame[data-weather="sunset"] .weather-window-pane {
+      opacity: 1;
+      background: linear-gradient(180deg, rgba(255, 112, 72, 0.58) 0%, rgba(255, 162, 86, 0.52) 55%, rgba(255, 208, 128, 0.42) 100%);
+    }
+    body.is-night .stage-frame[data-weather="sunset"] .weather-window-pane {
+      opacity: 0.20;
+      background: linear-gradient(180deg, rgba(255, 122, 84, 0.45) 0%, rgba(255, 168, 102, 0.32) 100%);
+    }
+
+    /* Rain strictly inside window glass (ZERO indoor rain!) */
+    .stage-frame[data-weather="rainy"] .weather-window-pane {
+      opacity: 1;
+      background: linear-gradient(180deg, rgba(62, 94, 138, 0.50) 0%, rgba(78, 112, 156, 0.42) 100%);
+    }
+    body.is-night .stage-frame[data-weather="rainy"] .weather-window-pane {
+      background: linear-gradient(180deg, rgba(32, 54, 92, 0.56) 0%, rgba(44, 68, 108, 0.46) 100%);
+    }
+    .stage-frame[data-weather="rainy"] .weather-window-pane::before,
+    .stage-frame[data-weather="rainy"] .weather-window-pane::after {
+      content: "";
+      position: absolute;
+      inset: -48px -28px;
+      pointer-events: none;
+    }
+    .stage-frame[data-weather="rainy"] .weather-window-pane::before {
+      background-image: repeating-linear-gradient(
+        106deg,
+        transparent 0 9px,
+        rgba(225, 242, 255, 0.72) 9px 10.5px,
+        transparent 10.5px 22px
+      );
+      background-size: 44px 44px;
+      animation: windowRainFall 0.72s linear infinite;
+    }
+    .stage-frame[data-weather="rainy"] .weather-window-pane::after {
+      background-image: repeating-linear-gradient(
+        106deg,
+        transparent 0 13px,
+        rgba(210, 234, 255, 0.46) 13px 14px,
+        transparent 14px 29px
+      );
+      background-size: 58px 58px;
+      animation: windowRainFall 1.15s linear infinite;
+    }
 
     /* Room Furniture Interactive Hotspots (z-index: 4 < .doll-wrap z-index: 5) */
     .room-furniture-hotspots {
@@ -744,6 +826,13 @@
       white-space: nowrap; pointer-events: none;
     }
     .birthday-banner[hidden] { display: none; }
+    @media (max-width: 819px) {
+      .birthday-banner {
+        top: 6px;
+        padding: 4px 12px;
+        font-size: 0.85rem;
+      }
+    }
 
     .audio-unlock-pill {
       position: absolute;
@@ -1094,9 +1183,9 @@
       0% { transform: scale(1.28); opacity: 0.4; }
       100% { transform: scale(1); opacity: 1; }
     }
-    @keyframes rainFall {
-      0% { transform: translate(0, -32px); }
-      100% { transform: translate(-18px, 32px); }
+    @keyframes windowRainFall {
+      0% { transform: translate(0, -36px); }
+      100% { transform: translate(-14px, 36px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1390,7 +1479,12 @@
         <img id="roomBgImg" class="room-bg-img" alt="" decoding="async" />
 
         <!-- Pure CSS Weather Atmosphere Layer (z-index 2, pointer-events: none) -->
-        <div class="weather-overlay" id="weatherOverlay" aria-hidden="true"></div>
+        <div class="weather-overlay" id="weatherOverlay" aria-hidden="true">
+          <div class="weather-ambient"></div>
+          <div class="weather-scene-box">
+            <div class="weather-window-pane"></div>
+          </div>
+        </div>
 
         <!-- Bedroom Layer -->
         <div class="bedroom-layer" aria-hidden="true">
@@ -2344,6 +2438,7 @@
         studyFocusAwarded: false,
         pendingOfflineEmotion: null,
         lastFurnitureTapMs: 0,
+        isFurnitureAction: false,
         birthdayBannerTimer: null,
         actionTimer: null,
         particleTimer: null,
@@ -3540,6 +3635,7 @@
 
         rt.currentAction = resolvedAction;
         rt.currentBadgeLabel = label;
+        rt.isFurnitureAction = Boolean(opts.isFurniture);
 
         player.play(targetOutfit, resolvedAction, {
           playbackRate: rate,
@@ -3971,6 +4067,7 @@
 
         playAction(clip, durMs, {
           instant: true,
+          isFurniture: true,
           badgeLabel: item.label,
           speech,
           fx: item.fx || ["✨"],
@@ -4755,6 +4852,7 @@
         state.room = roomId;
         document.body.classList.remove("room-living", "room-kitchen", "room-bedroom", "room-study", "room-cream", "room-peach", "room-mint", "room-starry");
         document.body.classList.add(`room-${roomId}`);
+        if (dom.stageFrame) dom.stageFrame.setAttribute("data-room", roomId);
         if (dom.roomBgImg && ROOMS[roomId].bg) {
           if (dom.roomBgImg.getAttribute("src") !== ROOMS[roomId].bg) {
             dom.roomBgImg.src = ROOMS[roomId].bg;
@@ -4792,6 +4890,8 @@
             instant: true,
             badgeLabel: rt.isDrowsy ? "剛被叫醒" : "小睡起床"
           });
+        } else if (!silent && !rt.inBedroom && rt.isFurnitureAction) {
+          playAction(getRestingAction(), 0, { instant: true });
         }
 
         if (!silent) {
