@@ -138,8 +138,8 @@
       transition: background 0.45s ease, color 0.35s ease;
     }
 
-    button, input, select { font-family: inherit; color: inherit; }
-    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
       outline: none;
       box-shadow: var(--focus-ring);
     }
@@ -1154,6 +1154,225 @@
     }
     body.is-night .bday-status { color: #ffd4e7; }
 
+    /* Interact Sub-Buttons (Diary & Focus Timer) */
+    .interact-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .interact-sub-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .unread-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff4f86;
+      margin-left: 2px;
+      box-shadow: 0 0 0 2px rgba(255, 79, 134, 0.25);
+    }
+    .unread-dot[hidden] { display: none; }
+    .mini-pill.is-focus-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent-strong);
+    }
+
+    /* Collapsible Focus Timer Card */
+    .focus-panel {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .focus-panel[hidden] { display: none; }
+    .focus-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .focus-preset-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 999px;
+      padding: 5px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .focus-preset-btn.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent-strong);
+    }
+    .focus-center {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .focus-timer-display {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-strong);
+    }
+    body.is-night .focus-timer-display { color: #ffe2ef; }
+    .focus-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+    .focus-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .focus-actions [hidden] { display: none; }
+
+    /* Diary Drawer Modal */
+    .diary-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(58, 28, 44, 0.48);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .diary-drawer-backdrop[hidden] { display: none; }
+    .diary-drawer-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 82dvh;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 44px rgba(58, 24, 42, 0.34);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .diary-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .diary-note-form {
+      flex-shrink: 0;
+    }
+    .diary-list {
+      flex: 1;
+      min-height: 120px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+    }
+    .diary-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .diary-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .diary-item-time {
+      font-size: 11px;
+      color: var(--text-sub);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .diary-item-note {
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .diary-manual-tag {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      color: var(--accent-strong);
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    body.is-night .diary-manual-tag { color: #ffd4e7; }
+    .diary-empty {
+      text-align: center;
+      padding: 24px 10px;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* JSON Backup & Restore Section */
+    .backup-btn-row { flex-wrap: wrap; }
+    .import-paste-box { margin-top: 8px; }
+    .import-paste-box[hidden] { display: none; }
+    .import-textarea {
+      width: 100%;
+      resize: vertical;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .import-confirm-row {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .import-confirm-row[hidden] { display: none; }
+    .import-confirm-text {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .backup-status {
+      margin: 7px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      min-height: 16px;
+    }
+    .backup-status.is-ok { color: var(--accent-strong); }
+    body.is-night .backup-status.is-ok { color: #ffd4e7; }
+    .backup-status.is-error { color: #e05270; }
+    body.is-night .backup-status.is-error { color: #ff9cb0; }
+
     /* Desktop Layout */
     @media (min-width: 820px) {
       .app-shell { flex-direction: row; padding: 18px; gap: 18px; align-items: stretch; }
@@ -1603,7 +1822,28 @@
         <div class="panel-scroll" id="panelScroll">
           <!-- INTERACT TAB -->
           <div class="tab-pane active" id="pane-interact">
-            <h2 class="section-title">陪陪 <span class="js-doll-name">小玩偶</span></h2>
+            <div class="interact-head">
+              <h2 class="section-title" style="margin:0;">陪陪 <span class="js-doll-name">小玩偶</span></h2>
+              <div class="interact-sub-btns">
+                <button type="button" class="mini-pill" id="diaryOpenBtn">📖 相處日記<span class="unread-dot" id="diaryUnreadDot" hidden></span></button>
+                <button type="button" class="mini-pill" id="focusToggleBtn">⏱️ 專注陪伴</button>
+              </div>
+            </div>
+            <div class="focus-panel" id="focusPanel" hidden>
+              <div class="focus-presets" id="focusPresets" role="group" aria-label="專注時長">
+                <button type="button" class="focus-preset-btn" data-focus-min="15">15 分</button>
+                <button type="button" class="focus-preset-btn selected" data-focus-min="25">25 分</button>
+                <button type="button" class="focus-preset-btn" data-focus-min="45">45 分</button>
+              </div>
+              <div class="focus-center">
+                <div class="focus-timer-display" id="focusTimerDisplay">25:00</div>
+                <div class="focus-meta" id="focusCompletedLabel">已完成 0 次專注</div>
+              </div>
+              <div class="focus-actions">
+                <button type="button" class="primary-btn" id="focusStartBtn">開始專注</button>
+                <button type="button" class="mini-pill" id="focusCancelBtn" hidden>提前結束</button>
+              </div>
+            </div>
             <p class="section-hint">也可以直接點她的頭頂櫻桃、熊耳朵、臉頰或身體互動喔。</p>
             <div class="btn-grid">
               <button type="button" class="action-btn" data-interact="head">
@@ -1760,6 +2000,34 @@
             </div>
 
             <div class="setting-block">
+              <h2 class="section-title">存檔備份與還原</h2>
+              <p class="section-hint">匯出 JSON 備份可完整保存親密度、相處日記與設定；匯入時會嚴格檢查格式並二次確認。</p>
+              <div class="row-flex backup-btn-row">
+                <button type="button" class="mini-pill" id="exportDownloadBtn">⬇️ 下載備份檔</button>
+                <button type="button" class="mini-pill" id="exportCopyBtn">📋 複製備份 JSON</button>
+              </div>
+              <div class="row-flex backup-btn-row" style="margin-top:6px;">
+                <button type="button" class="mini-pill" id="importFileBtn">📂 選擇 .json 檔案還原</button>
+                <button type="button" class="mini-pill" id="importPasteToggleBtn">📝 貼上 JSON 還原</button>
+                <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+              </div>
+              <div class="import-paste-box" id="importPasteBox" hidden>
+                <textarea class="text-input import-textarea" id="importTextarea" rows="4" placeholder="在此貼上先前備份的 JSON 內容..."></textarea>
+                <div class="row-flex" style="margin-top:6px;">
+                  <button type="button" class="primary-btn" id="importApplyBtn">檢查並準備還原</button>
+                </div>
+              </div>
+              <div class="import-confirm-row" id="importConfirmRow" hidden>
+                <span class="import-confirm-text" id="importConfirmText">確定要以這份備份覆蓋目前進度嗎？</span>
+                <div class="row-flex">
+                  <button type="button" class="primary-btn" id="importConfirmYesBtn">確認還原</button>
+                  <button type="button" class="mini-pill" id="importConfirmNoBtn">取消</button>
+                </div>
+              </div>
+              <p class="backup-status" id="backupStatus" aria-live="polite"></p>
+            </div>
+
+            <div class="setting-block">
               <h2 class="section-title">重置全部進度</h2>
               <p class="section-hint">會清除名字、親密度、猜拳紀錄、食物喜好、聊天記憶與跨年紀錄。</p>
               <div class="row-flex">
@@ -1771,6 +2039,20 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <div class="diary-drawer-backdrop" id="diaryDrawer" hidden role="dialog" aria-modal="true" aria-label="相處日記">
+    <div class="diary-drawer-card">
+      <div class="diary-drawer-head">
+        <h2 class="section-title" style="margin:0;">📖 相處日記</h2>
+        <button type="button" class="mini-pill" id="diaryCloseBtn" aria-label="關閉日記">✕</button>
+      </div>
+      <form class="row-flex diary-note-form" id="diaryNoteForm">
+        <input type="text" class="text-input" id="diaryNoteInput" maxlength="60" placeholder="寫一句今天想記下來的小事（最多 60 字）..." autocomplete="off" />
+        <button type="submit" class="primary-btn" id="diaryNoteSubmitBtn">記下來</button>
+      </form>
+      <div class="diary-list" id="diaryList"></div>
+    </div>
   </div>
 
   <div id="videoPoolHost" aria-hidden="true"></div>
@@ -2221,9 +2503,18 @@
           outfit: "pet",
           selectedSong: "danceCandy",
           soundEnabled: true,
-          rps: { wins: 0, losses: 0, ties: 0 },
+          rps: { wins: 0, losses: 0, ties: 0, winStreak: 0 },
           foodCounts: {},
           discoveredLikes: [],
+          diary: [],
+          diaryUnread: 0,
+          focusTimer: {
+            active: false,
+            durationMin: 25,
+            startedAt: 0,
+            targetEndAt: 0,
+            completedCount: 0
+          },
           chatMemory: {
             userName: "",
             favFoods: [],
@@ -2307,6 +2598,123 @@
         return safe;
       }
 
+      function sanitizeDiary(rawDiary, nowMs) {
+        if (!Array.isArray(rawDiary)) return [];
+        const seen = new Set();
+        const cleaned = [];
+        for (const item of rawDiary) {
+          if (!item || typeof item !== "object") continue;
+          const id = String(item.id || "").trim().slice(0, 64);
+          const title = String(item.title || "").trim().slice(0, 32);
+          const note = String(item.note || "").trim().slice(0, 120);
+          if (!id || !title || seen.has(id)) continue;
+          seen.add(id);
+          cleaned.push({
+            id,
+            ts: Number.isFinite(Number(item.ts)) ? Number(item.ts) : nowMs,
+            icon: String(item.icon || "✨").slice(0, 8),
+            title,
+            note,
+            source: item.source === "manual" ? "manual" : "auto"
+          });
+        }
+        return cleaned.slice(-40);
+      }
+
+      function sanitizeFocusTimer(rawFt) {
+        const ft = (rawFt && typeof rawFt === "object") ? rawFt : {};
+        const durationMin = clamp(Number.isFinite(Number(ft.durationMin)) ? Math.round(Number(ft.durationMin)) : 25, 1, 180);
+        const startedAt = Number.isFinite(Number(ft.startedAt)) ? Math.max(0, Number(ft.startedAt)) : 0;
+        const targetEndAt = Number.isFinite(Number(ft.targetEndAt)) ? Math.max(0, Number(ft.targetEndAt)) : 0;
+        const completedCount = Number.isFinite(Number(ft.completedCount)) ? Math.max(0, Math.round(Number(ft.completedCount))) : 0;
+        const active = Boolean(ft.active) && targetEndAt > 0;
+        return { active, durationMin, startedAt, targetEndAt, completedCount };
+      }
+
+      function sanitizeAndMigrateState(parsed) {
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return defaultState();
+        const nowMs = getNow().getTime();
+        const base = defaultState();
+        const rawMeta = (parsed.meta && typeof parsed.meta === "object") ? parsed.meta : {};
+        const rawEmo = (parsed.emotion && typeof parsed.emotion === "object") ? parsed.emotion : {};
+        const rawBridge = (parsed.llm_bridge && typeof parsed.llm_bridge === "object") ? parsed.llm_bridge : {};
+        const rawBday = (parsed.birthday && typeof parsed.birthday === "object") ? parsed.birthday : {};
+        const rawRps = (parsed.rps && typeof parsed.rps === "object") ? parsed.rps : {};
+        const safeEmoState = VALID_EMOTION_STATES.includes(rawEmo.state) ? rawEmo.state : "warm";
+        const safeWeather = VALID_WEATHERS.includes(parsed.weather) ? parsed.weather : "sunny";
+        const safeBdayMonth = clamp(Number.isFinite(Number(rawBday.month)) ? Math.round(Number(rawBday.month)) : 0, 0, 12);
+        const safeBdayDay = safeBdayMonth > 0
+          ? clamp(Number.isFinite(Number(rawBday.day)) ? Math.round(Number(rawBday.day)) : 0, 0, getDaysInMonth(safeBdayMonth))
+          : 0;
+        const safeBdayYear = Number.isFinite(Number(rawBday.celebratedYear)) ? Math.max(0, Math.round(Number(rawBday.celebratedYear))) : 0;
+
+        const merged = {
+          ...base,
+          ...parsed,
+          schema_version: 3,
+          version: 3,
+          name: (typeof parsed.name === "string" && parsed.name.trim()) ? parsed.name.trim().slice(0, 10) : base.name,
+          weather: safeWeather,
+          birthday: {
+            month: safeBdayMonth,
+            day: safeBdayDay,
+            celebratedYear: safeBdayYear
+          },
+          rps: {
+            wins: Number.isFinite(Number(rawRps.wins)) ? Math.max(0, Math.round(Number(rawRps.wins))) : 0,
+            losses: Number.isFinite(Number(rawRps.losses)) ? Math.max(0, Math.round(Number(rawRps.losses))) : 0,
+            ties: Number.isFinite(Number(rawRps.ties)) ? Math.max(0, Math.round(Number(rawRps.ties))) : 0,
+            winStreak: Number.isFinite(Number(rawRps.winStreak)) ? Math.max(0, Math.round(Number(rawRps.winStreak))) : 0
+          },
+          foodCounts: (parsed.foodCounts && typeof parsed.foodCounts === "object" && !Array.isArray(parsed.foodCounts)) ? { ...parsed.foodCounts } : {},
+          discoveredLikes: Array.isArray(parsed.discoveredLikes) ? parsed.discoveredLikes.map(String) : [],
+          diary: sanitizeDiary(parsed.diary, nowMs),
+          diaryUnread: Number.isFinite(Number(parsed.diaryUnread)) ? clamp(Math.round(Number(parsed.diaryUnread)), 0, 40) : 0,
+          focusTimer: sanitizeFocusTimer(parsed.focusTimer),
+          chatMemory: { ...base.chatMemory, ...(parsed.chatMemory && typeof parsed.chatMemory === "object" ? parsed.chatMemory : {}) },
+          chatLog: Array.isArray(parsed.chatLog) ? parsed.chatLog.slice(-40) : [],
+          nyeRemindSlots: (parsed.nyeRemindSlots && typeof parsed.nyeRemindSlots === "object" && !Array.isArray(parsed.nyeRemindSlots)) ? parsed.nyeRemindSlots : {},
+          meta: {
+            lastSeenAt: Number.isFinite(Number(rawMeta.lastSeenAt)) ? Number(rawMeta.lastSeenAt) : nowMs,
+            lastDecayAt: Number.isFinite(Number(rawMeta.lastDecayAt)) ? Number(rawMeta.lastDecayAt) : nowMs,
+            totalSessions: clamp(Number.isFinite(Number(rawMeta.totalSessions)) ? Math.round(Number(rawMeta.totalSessions)) : 1, 1, 1000000)
+          },
+          emotion: {
+            state: safeEmoState,
+            intensity: clamp(Number.isFinite(Number(rawEmo.intensity)) ? Math.round(Number(rawEmo.intensity)) : 50, 0, 100),
+            enteredAt: Number.isFinite(Number(rawEmo.enteredAt)) ? Number(rawEmo.enteredAt) : 0,
+            expiresAt: Number.isFinite(Number(rawEmo.expiresAt)) ? Number(rawEmo.expiresAt) : 0,
+            triggerReason: typeof rawEmo.triggerReason === "string" ? rawEmo.triggerReason : "init",
+            cooldownUntil: Number.isFinite(Number(rawEmo.cooldownUntil)) ? Number(rawEmo.cooldownUntil) : 0
+          },
+          behaviorMemory: sanitizeBehaviorMemory(parsed.behaviorMemory, nowMs),
+          llm_bridge: {
+            enabled: Boolean(rawBridge.enabled),
+            personaTone: typeof rawBridge.personaTone === "string" && rawBridge.personaTone ? rawBridge.personaTone : "gentle_clingy_mild_jealousy",
+            summaryVersion: Number.isFinite(Number(rawBridge.summaryVersion)) ? Number(rawBridge.summaryVersion) : 1,
+            lastExportedAt: Number.isFinite(Number(rawBridge.lastExportedAt)) ? Number(rawBridge.lastExportedAt) : 0
+          }
+        };
+        // Gracefully strip legacy hair-accessory & export metadata keys without losing any user progress
+        delete merged.unlockedRewards;
+        delete merged.equippedAccessories;
+        delete merged.accessories;
+        delete merged.hairAccessories;
+        delete merged.equippedAccessory;
+        delete merged.ownedAccessories;
+        delete merged.exportedAt;
+        if (!OUTFITS[merged.outfit]) merged.outfit = "pet";
+        const LEGACY_ROOM_MAP = { cream: "living", mint: "kitchen", starry: "bedroom", peach: "study" };
+        if (LEGACY_ROOM_MAP[merged.room]) merged.room = LEGACY_ROOM_MAP[merged.room];
+        if (!ROOMS[merged.room]) merged.room = "living";
+        if (!DANCES.some(d => d.id === merged.selectedSong)) merged.selectedSong = "danceCandy";
+        merged.intimacy = clamp(Number.isFinite(Number(parsed.intimacy)) ? Number(parsed.intimacy) : 0, 0, 100);
+        merged.fullness = clamp(Number.isFinite(Number(parsed.fullness)) ? Number(parsed.fullness) : 65, 0, 100);
+        merged.mood = clamp(Number.isFinite(Number(parsed.mood)) ? Number(parsed.mood) : 75, 0, 100);
+        merged.energy = clamp(Number.isFinite(Number(parsed.energy)) ? Number(parsed.energy) : 80, 0, 100);
+        return merged;
+      }
+
       function migrateAndLoad() {
         try {
           let raw = StorageAdapter.get(SAVE_KEY);
@@ -2323,75 +2731,8 @@
           }
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== "object") return defaultState();
-          const nowMs = getNow().getTime();
-          const base = defaultState();
-          const rawMeta = (parsed.meta && typeof parsed.meta === "object") ? parsed.meta : {};
-          const rawEmo = (parsed.emotion && typeof parsed.emotion === "object") ? parsed.emotion : {};
-          const rawBridge = (parsed.llm_bridge && typeof parsed.llm_bridge === "object") ? parsed.llm_bridge : {};
-          const rawBday = (parsed.birthday && typeof parsed.birthday === "object") ? parsed.birthday : {};
-          const safeEmoState = VALID_EMOTION_STATES.includes(rawEmo.state) ? rawEmo.state : "warm";
-          const safeWeather = VALID_WEATHERS.includes(parsed.weather) ? parsed.weather : "sunny";
-          const safeBdayMonth = clamp(Number.isFinite(Number(rawBday.month)) ? Math.round(Number(rawBday.month)) : 0, 0, 12);
-          const safeBdayDay = safeBdayMonth > 0
-            ? clamp(Number.isFinite(Number(rawBday.day)) ? Math.round(Number(rawBday.day)) : 0, 0, getDaysInMonth(safeBdayMonth))
-            : 0;
-          const safeBdayYear = Number.isFinite(Number(rawBday.celebratedYear)) ? Math.max(0, Math.round(Number(rawBday.celebratedYear))) : 0;
-
-          const merged = {
-            ...base,
-            ...parsed,
-            schema_version: 3,
-            version: 3,
-            weather: safeWeather,
-            birthday: {
-              month: safeBdayMonth,
-              day: safeBdayDay,
-              celebratedYear: safeBdayYear
-            },
-            rps: { ...base.rps, ...(parsed.rps || {}) },
-            foodCounts: { ...(parsed.foodCounts || {}) },
-            discoveredLikes: Array.isArray(parsed.discoveredLikes) ? parsed.discoveredLikes : [],
-            chatMemory: { ...base.chatMemory, ...(parsed.chatMemory || {}) },
-            chatLog: Array.isArray(parsed.chatLog) ? parsed.chatLog.slice(-40) : [],
-            nyeRemindSlots: (parsed.nyeRemindSlots && typeof parsed.nyeRemindSlots === "object") ? parsed.nyeRemindSlots : {},
-            meta: {
-              lastSeenAt: Number.isFinite(Number(rawMeta.lastSeenAt)) ? Number(rawMeta.lastSeenAt) : nowMs,
-              lastDecayAt: Number.isFinite(Number(rawMeta.lastDecayAt)) ? Number(rawMeta.lastDecayAt) : nowMs,
-              totalSessions: clamp(Number.isFinite(Number(rawMeta.totalSessions)) ? Math.round(Number(rawMeta.totalSessions)) : 1, 1, 1000000)
-            },
-            emotion: {
-              state: safeEmoState,
-              intensity: clamp(Number.isFinite(Number(rawEmo.intensity)) ? Math.round(Number(rawEmo.intensity)) : 50, 0, 100),
-              enteredAt: Number.isFinite(Number(rawEmo.enteredAt)) ? Number(rawEmo.enteredAt) : 0,
-              expiresAt: Number.isFinite(Number(rawEmo.expiresAt)) ? Number(rawEmo.expiresAt) : 0,
-              triggerReason: typeof rawEmo.triggerReason === "string" ? rawEmo.triggerReason : "init",
-              cooldownUntil: Number.isFinite(Number(rawEmo.cooldownUntil)) ? Number(rawEmo.cooldownUntil) : 0
-            },
-            behaviorMemory: sanitizeBehaviorMemory(parsed.behaviorMemory, nowMs),
-            llm_bridge: {
-              enabled: Boolean(rawBridge.enabled),
-              personaTone: typeof rawBridge.personaTone === "string" && rawBridge.personaTone ? rawBridge.personaTone : "gentle_clingy_mild_jealousy",
-              summaryVersion: Number.isFinite(Number(rawBridge.summaryVersion)) ? Number(rawBridge.summaryVersion) : 1,
-              lastExportedAt: Number.isFinite(Number(rawBridge.lastExportedAt)) ? Number(rawBridge.lastExportedAt) : 0
-            }
-          };
-          // Gracefully strip legacy hair-accessory keys from older saves without losing any user progress
-          delete merged.unlockedRewards;
-          delete merged.equippedAccessories;
-          delete merged.accessories;
-          delete merged.hairAccessories;
-          delete merged.equippedAccessory;
-          delete merged.ownedAccessories;
-          if (!OUTFITS[merged.outfit]) merged.outfit = "pet";
-          const LEGACY_ROOM_MAP = { cream: "living", mint: "kitchen", starry: "bedroom", peach: "study" };
-          if (LEGACY_ROOM_MAP[merged.room]) merged.room = LEGACY_ROOM_MAP[merged.room];
-          if (!ROOMS[merged.room]) merged.room = "living";
-          if (!DANCES.some(d => d.id === merged.selectedSong)) merged.selectedSong = "danceCandy";
-          merged.intimacy = clamp(Number.isFinite(Number(parsed.intimacy)) ? Number(parsed.intimacy) : 0, 0, 100);
-          merged.fullness = clamp(Number.isFinite(Number(parsed.fullness)) ? Number(parsed.fullness) : 65, 0, 100);
-          merged.mood = clamp(Number.isFinite(Number(parsed.mood)) ? Number(parsed.mood) : 75, 0, 100);
-          merged.energy = clamp(Number.isFinite(Number(parsed.energy)) ? Number(parsed.energy) : 80, 0, 100);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return defaultState();
+          const merged = sanitizeAndMigrateState(parsed);
           if (loadedFromLegacy) {
             // Persist migrated v3 copy while keeping interactive_doll_save_v2 untouched as backup
             StorageAdapter.set(SAVE_KEY, JSON.stringify(merged));
@@ -2440,6 +2781,8 @@
         lastFurnitureTapMs: 0,
         isFurnitureAction: false,
         birthdayBannerTimer: null,
+        focusSelectedMin: 25,
+        pendingImportState: null,
         actionTimer: null,
         particleTimer: null,
         rpsGestureTimer: null,
@@ -3516,6 +3859,33 @@
         bdaySaveBtn: document.getElementById("bdaySaveBtn"),
         bdayClearBtn: document.getElementById("bdayClearBtn"),
         bdayStatus: document.getElementById("bdayStatus"),
+        diaryOpenBtn: document.getElementById("diaryOpenBtn"),
+        diaryUnreadDot: document.getElementById("diaryUnreadDot"),
+        diaryDrawer: document.getElementById("diaryDrawer"),
+        diaryCloseBtn: document.getElementById("diaryCloseBtn"),
+        diaryNoteForm: document.getElementById("diaryNoteForm"),
+        diaryNoteInput: document.getElementById("diaryNoteInput"),
+        diaryList: document.getElementById("diaryList"),
+        focusToggleBtn: document.getElementById("focusToggleBtn"),
+        focusPanel: document.getElementById("focusPanel"),
+        focusPresets: document.getElementById("focusPresets"),
+        focusTimerDisplay: document.getElementById("focusTimerDisplay"),
+        focusCompletedLabel: document.getElementById("focusCompletedLabel"),
+        focusStartBtn: document.getElementById("focusStartBtn"),
+        focusCancelBtn: document.getElementById("focusCancelBtn"),
+        exportDownloadBtn: document.getElementById("exportDownloadBtn"),
+        exportCopyBtn: document.getElementById("exportCopyBtn"),
+        importFileBtn: document.getElementById("importFileBtn"),
+        importFileInput: document.getElementById("importFileInput"),
+        importPasteToggleBtn: document.getElementById("importPasteToggleBtn"),
+        importPasteBox: document.getElementById("importPasteBox"),
+        importTextarea: document.getElementById("importTextarea"),
+        importApplyBtn: document.getElementById("importApplyBtn"),
+        importConfirmRow: document.getElementById("importConfirmRow"),
+        importConfirmText: document.getElementById("importConfirmText"),
+        importConfirmYesBtn: document.getElementById("importConfirmYesBtn"),
+        importConfirmNoBtn: document.getElementById("importConfirmNoBtn"),
+        backupStatus: document.getElementById("backupStatus"),
         resetBtn: document.getElementById("resetBtn"),
         resetCancelBtn: document.getElementById("resetCancelBtn")
       };
@@ -3671,6 +4041,11 @@
 
         const gain = Math.max(1, Math.round(baseGain * mult));
         state.intimacy = clamp(state.intimacy + gain, 0, 100);
+        for (const m of [25, 50, 75, 100]) {
+          if (state.intimacy >= m) {
+            addDiaryMilestone(`intimacy_${m}`, "💗", `親密度達到 ${m}`, `和${state.name}的感情越來越好了，親密度正式突破 ${m}！`);
+          }
+        }
         saveState();
         renderStatus();
         renderFoodGrid();
@@ -3779,6 +4154,9 @@
             tag.score = clamp(tag.score + delta, 0, 100);
             tag.level = calcTagLevel(tag.score);
             tag.lastTriggeredAt = nowMs;
+            if (tag.level >= 2) {
+              addDiaryMilestone(`tag_lv2_${tagId}`, "🌟", "默契印象升至 Lv.2", TAG_MENTION_LINES[tagId] || `我們之間建立了更深的默契印象（${tagId}）！`);
+            }
             updated = true;
           }
         }
@@ -3899,6 +4277,7 @@
         }
         state.meta.lastSeenAt = nowMs;
         renderEmotionBadge();
+        tickFocusTimer();
         saveState();
         return { rolledBack: false, offlineMs };
       }
@@ -3990,6 +4369,10 @@
           .slice(-5)
           .map(ev => `${ev.type}:${ev.detail}@${ev.room}`);
 
+        const focusRemainingSec = (state.focusTimer && state.focusTimer.active && state.focusTimer.targetEndAt > nowMs)
+          ? Math.max(0, Math.ceil((state.focusTimer.targetEndAt - nowMs) / 1000))
+          : 0;
+
         return {
           schemaVersion: state.schema_version,
           persona: {
@@ -4021,7 +4404,13 @@
             isSleeping: Boolean(rt.inBedroom),
             isManualNap: Boolean(rt.manualNap),
             timeSlot: getTimeSlotLabel(now)
-          }
+          },
+          focusTimer: {
+            active: Boolean(state.focusTimer && state.focusTimer.active),
+            remainingSec: focusRemainingSec,
+            completedCount: (state.focusTimer && state.focusTimer.completedCount) || 0
+          },
+          recentDiaryCount: Array.isArray(state.diary) ? state.diary.length : 0
         };
       }
 
@@ -4177,6 +4566,7 @@
         setSpeech(bdaySpeech);
         synth.playChime("milestone");
         recordRecentEvent("birthday", String(year));
+        addDiaryMilestone(`birthday_${year}`, "🎂", `${year} 年生日慶祝`, `換上櫻桃慶典洋裝，在房間裡一起慶祝了生日！`);
         playAction("danceFestival", 6500, {
           instant: true,
           badgeLabel: "生日慶祝",
@@ -4216,6 +4606,389 @@
         if (!rt.inBedroom && rt.nyePhase === "none") {
           setSpeech("好喔，已經把生日設定清除了，想再填隨時都可以喔。");
         }
+      }
+
+      /* ============================================================
+         9D. PHASE 3: DIARY DRAWER, FOCUS TIMER & JSON BACKUP/RESTORE
+         ============================================================ */
+      function formatDiaryDate(ts) {
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return "";
+        const m = d.getMonth() + 1;
+        const day = d.getDate();
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mm = String(d.getMinutes()).padStart(2, "0");
+        return `${m}/${day} ${hh}:${mm}`;
+      }
+
+      function renderDiaryUnread() {
+        if (!dom.diaryUnreadDot) return;
+        dom.diaryUnreadDot.hidden = !(Number(state.diaryUnread) > 0);
+      }
+
+      function renderDiaryList() {
+        if (!dom.diaryList) return;
+        const list = Array.isArray(state.diary) ? state.diary : [];
+        if (!list.length) {
+          dom.diaryList.innerHTML = `<div class="diary-empty">日記本還是空白的喔～<br/>跟她一起吃點心、換衣服、專注讀書，或寫一句今日小記吧！</div>`;
+          return;
+        }
+        const sorted = [...list].reverse();
+        dom.diaryList.innerHTML = sorted.map(() => `
+          <div class="diary-item">
+            <div class="diary-item-top">
+              <span class="diary-item-title"></span>
+              <span class="diary-item-time"></span>
+            </div>
+            <div class="diary-item-note"></div>
+          </div>
+        `).join("");
+        const nodes = dom.diaryList.querySelectorAll(".diary-item");
+        sorted.forEach((item, idx) => {
+          const titleEl = nodes[idx].querySelector(".diary-item-title");
+          const timeEl = nodes[idx].querySelector(".diary-item-time");
+          const noteEl = nodes[idx].querySelector(".diary-item-note");
+          titleEl.textContent = `${item.icon || "✨"} ${item.title}`;
+          if (item.source === "manual") {
+            const tag = document.createElement("span");
+            tag.className = "diary-manual-tag";
+            tag.textContent = "小記";
+            titleEl.appendChild(tag);
+          }
+          timeEl.textContent = formatDiaryDate(item.ts);
+          noteEl.textContent = item.note || "";
+        });
+      }
+
+      function addDiaryMilestone(id, icon, title, note) {
+        if (!id || !title) return false;
+        if (!Array.isArray(state.diary)) state.diary = [];
+        if (state.diary.some(e => e.id === id)) return false;
+        state.diary.push({
+          id: String(id),
+          ts: getNow().getTime(),
+          icon: String(icon || "✨"),
+          title: String(title),
+          note: String(note || ""),
+          source: "auto"
+        });
+        if (state.diary.length > 40) state.diary = state.diary.slice(-40);
+        const drawerOpen = dom.diaryDrawer && !dom.diaryDrawer.hidden;
+        if (!drawerOpen) {
+          state.diaryUnread = clamp((Number(state.diaryUnread) || 0) + 1, 0, 40);
+        }
+        saveState();
+        renderDiaryUnread();
+        if (drawerOpen) renderDiaryList();
+        return true;
+      }
+
+      function addManualDiaryNote(rawNote) {
+        const trimmed = String(rawNote || "").trim().slice(0, 60);
+        if (!trimmed) return { ok: false, reason: "empty" };
+        const nowMs = getNow().getTime();
+        if (!Array.isArray(state.diary)) state.diary = [];
+        const entry = {
+          id: `manual_${nowMs}_${Math.floor(Math.random() * 1000)}`,
+          ts: nowMs,
+          icon: "✏️",
+          title: "今日小記",
+          note: trimmed,
+          source: "manual"
+        };
+        state.diary.push(entry);
+        if (state.diary.length > 40) state.diary = state.diary.slice(-40);
+        saveState();
+        renderDiaryList();
+        synth.playChime("cute");
+        if (!rt.inBedroom && rt.nyePhase === "none") {
+          setSpeech("我把你寫的這句小記收進日記本裡囉～以後翻起來一定很溫暖。");
+        }
+        return { ok: true, entry };
+      }
+
+      function openDiaryDrawer() {
+        touchActivity();
+        if (!dom.diaryDrawer) return;
+        state.diaryUnread = 0;
+        saveState();
+        renderDiaryUnread();
+        renderDiaryList();
+        dom.diaryDrawer.hidden = false;
+      }
+
+      function closeDiaryDrawer() {
+        if (!dom.diaryDrawer) return;
+        dom.diaryDrawer.hidden = true;
+      }
+
+      function formatFocusClock(ms) {
+        const totalSec = Math.max(0, Math.ceil(ms / 1000));
+        const mm = String(Math.floor(totalSec / 60)).padStart(2, "0");
+        const ss = String(totalSec % 60).padStart(2, "0");
+        return `${mm}:${ss}`;
+      }
+
+      function renderFocusPanel() {
+        if (!dom.focusTimerDisplay || !dom.focusToggleBtn) return;
+        const ft = state.focusTimer || defaultState().focusTimer;
+        const nowMs = getNow().getTime();
+        const active = Boolean(ft.active);
+        const remMs = active ? Math.max(0, ft.targetEndAt - nowMs) : (rt.focusSelectedMin * 60000);
+        const clockStr = formatFocusClock(remMs);
+
+        dom.focusTimerDisplay.textContent = clockStr;
+        if (dom.focusCompletedLabel) {
+          dom.focusCompletedLabel.textContent = `已完成 ${ft.completedCount || 0} 次專注`;
+        }
+        if (active) {
+          dom.focusToggleBtn.textContent = `⏱️ ${clockStr}`;
+          dom.focusToggleBtn.classList.add("is-focus-active");
+          if (dom.focusStartBtn) dom.focusStartBtn.hidden = true;
+          if (dom.focusCancelBtn) dom.focusCancelBtn.hidden = false;
+        } else {
+          dom.focusToggleBtn.textContent = "⏱️ 專注陪伴";
+          dom.focusToggleBtn.classList.remove("is-focus-active");
+          if (dom.focusStartBtn) dom.focusStartBtn.hidden = false;
+          if (dom.focusCancelBtn) dom.focusCancelBtn.hidden = true;
+        }
+        if (dom.focusPresets) {
+          dom.focusPresets.querySelectorAll("[data-focus-min]").forEach(btn => {
+            const m = Number(btn.dataset.focusMin);
+            btn.classList.toggle("selected", m === (active ? ft.durationMin : rt.focusSelectedMin));
+            btn.disabled = active;
+          });
+        }
+      }
+
+      function startFocusTimer(minutes) {
+        touchActivity();
+        if (checkCountdownGuard()) return { ok: false, reason: "countdown" };
+        const durMin = clamp(Math.round(Number(minutes) || rt.focusSelectedMin || 25), 1, 180);
+        rt.focusSelectedMin = durMin;
+
+        wakeUpToLivingRoomIfSleeping();
+        if (rt.isDancing) stopDance(true, { skipIdle: true });
+        selectRoom("study", true);
+
+        const nowMs = getNow().getTime();
+        const targetEndAt = nowMs + durMin * 60000;
+        state.focusTimer = {
+          active: true,
+          durationMin: durMin,
+          startedAt: nowMs,
+          targetEndAt,
+          completedCount: (state.focusTimer && Number(state.focusTimer.completedCount)) || 0
+        };
+        setEmotion("focus", "focus_timer", { force: true });
+        state.emotion.expiresAt = targetEndAt;
+        saveState();
+        renderEmotionBadge();
+        renderFocusPanel();
+        recordRecentEvent("focus", `start_${durMin}m`);
+        synth.playChime("cute");
+
+        const clip = rt.isDrowsy ? "drowsy" : "idle";
+        playAction(clip, 0, {
+          instant: true,
+          badgeLabel: "書房專注陪讀",
+          speech: `我已經到書房開好小蘑菇桌燈囉！這 ${durMin} 分鐘我會乖乖安靜陪你專心～`
+        });
+        return { ok: true, durationMin: durMin, targetEndAt };
+      }
+
+      function cancelFocusTimer() {
+        touchActivity();
+        if (!state.focusTimer || !state.focusTimer.active) return { ok: false, reason: "inactive" };
+        state.focusTimer.active = false;
+        saveState();
+        renderFocusPanel();
+
+        if (!rt.inBedroom && rt.nyePhase === "none") {
+          setEmotion("clingy", "focus_cancelled", { force: true });
+          synth.playChime("cute");
+          const clip = Math.random() < 0.5 ? "nuzzle" : "tapCheek";
+          playAction(clip, 3400, {
+            instant: true,
+            badgeLabel: "偷偷休息",
+            fx: ["💗", "✨"],
+            fxCount: 2,
+            speech: pickLine("focusCancel", [
+              "偷跑出來找我玩了嗎～沒關係，偶爾偷懶一下我也會陪你喔！",
+              "欸嘿，想提早找我撒嬌對吧？好啦，休息一下再出發也很好喔～"
+            ])
+          });
+        }
+        return { ok: true };
+      }
+
+      function tickFocusTimer() {
+        if (!state.focusTimer || !state.focusTimer.active) return;
+        const nowMs = getNow().getTime();
+        const remMs = Math.max(0, state.focusTimer.targetEndAt - nowMs);
+        if (remMs > 0) {
+          renderFocusPanel();
+          return;
+        }
+        const overdueMs = nowMs - state.focusTimer.targetEndAt;
+        const durMin = state.focusTimer.durationMin || 25;
+        state.focusTimer.active = false;
+        state.focusTimer.completedCount = (Number(state.focusTimer.completedCount) || 0) + 1;
+        const cnt = state.focusTimer.completedCount;
+        saveState();
+
+        if (cnt === 1) {
+          addDiaryMilestone("focus_1", "📖", "第一次專注陪伴", `一起在書房完成了第一次 ${durMin} 分鐘的專注陪伴！`);
+        } else if (cnt % 5 === 0) {
+          addDiaryMilestone(`focus_${cnt}`, "🏆", `累積 ${cnt} 次專注陪伴`, `我們已經一起完成 ${cnt} 次專注時光囉，好有毅力！`);
+        }
+        renderFocusPanel();
+
+        if (rt.inBedroom || rt.nyePhase !== "none") return;
+        if (overdueMs > 2 * 3600 * 1000) {
+          setEmotion("warm", "focus_overdue", { force: true });
+          setSpeech("剛剛專心完應該已經去休息了吧，我先把計時器收好囉～");
+          return;
+        }
+        synth.playChime("milestone");
+        setEmotion("clingy", "focus_completed", { force: true });
+        const clip = Math.random() < 0.5 ? "hug" : "laugh";
+        playAction(clip, 4200, {
+          instant: true,
+          badgeLabel: "專注完成",
+          fx: ["✨", "💗", "🎉"],
+          fxCount: 4,
+          speech: `專注 ${durMin} 分鐘完成囉！你好棒，快點過來讓我抱抱充個電～`
+        });
+      }
+
+      function setBackupStatus(msg, kind = "") {
+        if (!dom.backupStatus) return;
+        dom.backupStatus.textContent = msg;
+        dom.backupStatus.classList.remove("is-ok", "is-error");
+        if (kind === "ok") dom.backupStatus.classList.add("is-ok");
+        else if (kind === "error") dom.backupStatus.classList.add("is-error");
+      }
+
+      function buildBackupJson() {
+        const payload = {
+          ...state,
+          exportedAt: getNow().toISOString()
+        };
+        return JSON.stringify(payload, null, 2);
+      }
+
+      function downloadBackupFile() {
+        touchActivity();
+        const json = buildBackupJson();
+        const d = getNow();
+        const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+        const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `foryy-backup-${ymd}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setBackupStatus(`已下載備份檔 foryy-backup-${ymd}.json`, "ok");
+      }
+
+      async function copyBackupJson() {
+        touchActivity();
+        const json = buildBackupJson();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(json);
+            setBackupStatus("已複製備份內容至剪貼簿！", "ok");
+            return;
+          }
+        } catch (e) {}
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = json;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          setBackupStatus("已複製備份內容至剪貼簿！", "ok");
+        } catch (e) {
+          setBackupStatus("複製失敗，請改用「下載備份檔」。", "error");
+        }
+      }
+
+      function validateBackupJson(rawStr) {
+        if (typeof rawStr !== "string" || !rawStr.trim()) {
+          return { ok: false, error: "匯入內容為空，請選擇或貼上有效的 JSON 備份。" };
+        }
+        let parsed;
+        try {
+          parsed = JSON.parse(rawStr);
+        } catch (e) {
+          return { ok: false, error: "JSON 格式解析失敗，請確認內容完整沒有缺字。" };
+        }
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          return { ok: false, error: "備份內容必須是 JSON 物件，原進度未受任何影響。" };
+        }
+        const coreKeys = ["schema_version", "version", "intimacy", "name", "room", "outfit"];
+        const hasCore = coreKeys.some(k => Object.prototype.hasOwnProperty.call(parsed, k));
+        if (!hasCore) {
+          return { ok: false, error: "這份 JSON 缺少互動玩偶的核心欄位，已拒絕匯入以保護原進度。" };
+        }
+        const sanitized = sanitizeAndMigrateState(parsed);
+        return { ok: true, state: sanitized };
+      }
+
+      function applyImportedState(cleanState) {
+        state = cleanState;
+        saveState();
+        rt.pendingImportState = null;
+        rt.manualNap = false;
+        rt.recentIntimateTs = [];
+        rt.recentTeaseTs = [];
+        rt.recentRoomSwitchTs = [];
+        rt.partTapTimes = {};
+        rt.pendingOfflineEmotion = null;
+        rt.currentWish = null;
+        rt.rpsMatch = { player: 0, doll: 0, locked: false };
+        rt.displayOutfit = state.outfit;
+        rt.focusSelectedMin = (state.focusTimer && state.focusTimer.durationMin) || 25;
+        stopDance(true, { skipIdle: true });
+        hideRpsGesture();
+        if (rt.birthdayBannerTimer) { clearTimeout(rt.birthdayBannerTimer); rt.birthdayBannerTimer = null; }
+        if (dom.birthdayBanner) dom.birthdayBanner.hidden = true;
+        if (dom.importConfirmRow) dom.importConfirmRow.hidden = true;
+        if (dom.importPasteBox) dom.importPasteBox.hidden = true;
+        if (dom.importTextarea) dom.importTextarea.value = "";
+
+        selectRoom(state.room, true);
+        setWeather(state.weather, { silent: true });
+        renderAll();
+        evaluateSchedule(true);
+        if (!rt.inBedroom && rt.nyePhase === "none") {
+          playAction(getRestingAction(), 0, { instant: true, speech: "備份已經成功還原囉！歡迎回來繼續陪我～" });
+        }
+        setBackupStatus("備份已成功還原！", "ok");
+      }
+
+      function prepareImportFromText(rawStr) {
+        const res = validateBackupJson(rawStr);
+        if (!res.ok) {
+          rt.pendingImportState = null;
+          if (dom.importConfirmRow) dom.importConfirmRow.hidden = true;
+          setBackupStatus(res.error, "error");
+          return res;
+        }
+        rt.pendingImportState = res.state;
+        if (dom.importConfirmText) {
+          dom.importConfirmText.textContent = `即將還原「${res.state.name}」（親密度 ${res.state.intimacy}、日記 ${res.state.diary.length} 筆），確定要覆蓋目前進度嗎？`;
+        }
+        if (dom.importConfirmRow) dom.importConfirmRow.hidden = false;
+        setBackupStatus("格式檢查通過，請按「確認還原」套用備份。", "ok");
+        return { ok: true };
       }
 
       function updateBedroomControls() {
@@ -4318,6 +5091,9 @@
         if (manual) {
           recordBehaviorTag("sleepy_buddy", 10);
           recordRecentEvent("nap", isDayNap ? "day_nap" : "night_sleep");
+          if (isDayNap) {
+            addDiaryMilestone("first_nap", "🛏️", "第一次白天小睡", "在臥室的輕紗床帳裡暖呼呼地小睡了一場～");
+          }
         }
 
         playAction("sleep", 0, { instant: true, badgeLabel: isDayNap ? "床上小睡中" : "躺床睡覺中", speech });
@@ -4516,6 +5292,7 @@
         state.foodCounts[food.id] = (state.foodCounts[food.id] || 0) + 1;
         if (food.favorite && !state.discoveredLikes.includes(food.id)) {
           state.discoveredLikes.push(food.id);
+          addDiaryMilestone("first_fav_food", "🍰", "發現她最愛的點心", `第一次餵她吃「${food.name}」，開心到出現愛心標記囉！`);
         }
 
         let wishBonus = "";
@@ -4739,6 +5516,10 @@
 
           if (rt.rpsMatch.player >= 2) {
             state.rps.wins++;
+            state.rps.winStreak = (Number(state.rps.winStreak) || 0) + 1;
+            if (state.rps.winStreak >= 3) {
+              addDiaryMilestone("rps_streak_3", "✊", "猜拳三連勝", "在三戰兩勝猜拳中連贏三局，太厲害啦！");
+            }
             adjustStats({ mood: 4 });
             addIntimacy("rps", 3);
             dom.rpsRoundLabel.textContent = "你獲勝！";
@@ -4753,6 +5534,7 @@
             });
           } else {
             state.rps.losses++;
+            state.rps.winStreak = 0;
             adjustStats({ mood: 8 });
             addIntimacy("rps", 3);
             dom.rpsRoundLabel.textContent = `${state.name}獲勝！`;
@@ -4819,6 +5601,7 @@
           rt.lastOutfitChangeAt = getNow().getTime();
           rt.recentRoomSwitchTs = [];
           recordRecentEvent("outfit", outfitId);
+          addDiaryMilestone("first_outfit", "👗", "第一次換新衣服", `幫她換上了「${outfit.name}」，開心地轉了一圈呢！`);
         }
         saveState();
         player.preloadOutfit(outfitId);
@@ -4913,6 +5696,7 @@
         wakeUpToLivingRoomIfSleeping();
         if (rt.isDancing) stopDance(true, { skipIdle: true });
         state.name = clean;
+        addDiaryMilestone("rename_first", "🏷️", "替她取了專屬名字", `從這天起，她有了專屬名字「${clean}」！`);
         saveState();
         renderNames();
         playAction("laugh", 3200, {
@@ -5456,6 +6240,9 @@
           }
         }
 
+        // Update focus countdown using timestamp delta (drift-free, respects sleep/NYE priority)
+        tickFocusTimer();
+
         // 12/31 23:50 - 23:59:49 Waiting
         if (isNyeWaiting && !(min === 59 && sec >= 50)) {
           if (rt.nyePhase !== "waiting") {
@@ -5674,6 +6461,7 @@
 
       function startNyeCelebration(year, isCatchup) {
         state.nyeCelebratedYear = year;
+        addDiaryMilestone(`nye_${year}`, "🎆", `一起迎接 ${year} 新年`, `在璀璨煙火與櫻桃慶典舞中，一起倒數迎接了 ${year} 年！`);
         saveState();
 
         rt.nyePhase = "celebrating";
@@ -5926,6 +6714,70 @@
       dom.bdaySaveBtn.addEventListener("click", saveBirthdayFromForm);
       dom.bdayClearBtn.addEventListener("click", clearBirthday);
 
+      dom.diaryOpenBtn.addEventListener("click", openDiaryDrawer);
+      dom.diaryCloseBtn.addEventListener("click", closeDiaryDrawer);
+      dom.diaryDrawer.addEventListener("click", (e) => {
+        if (e.target === dom.diaryDrawer) closeDiaryDrawer();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && dom.diaryDrawer && !dom.diaryDrawer.hidden) {
+          closeDiaryDrawer();
+        }
+      });
+      dom.diaryNoteForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const res = addManualDiaryNote(dom.diaryNoteInput.value);
+        if (res.ok) dom.diaryNoteInput.value = "";
+      });
+
+      dom.focusToggleBtn.addEventListener("click", () => {
+        touchActivity();
+        if (!dom.focusPanel) return;
+        dom.focusPanel.hidden = !dom.focusPanel.hidden;
+        if (!dom.focusPanel.hidden) renderFocusPanel();
+      });
+      dom.focusPresets.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-focus-min]");
+        if (!btn || (state.focusTimer && state.focusTimer.active)) return;
+        rt.focusSelectedMin = Number(btn.dataset.focusMin) || 25;
+        renderFocusPanel();
+      });
+      dom.focusStartBtn.addEventListener("click", () => startFocusTimer(rt.focusSelectedMin));
+      dom.focusCancelBtn.addEventListener("click", () => cancelFocusTimer());
+
+      dom.exportDownloadBtn.addEventListener("click", downloadBackupFile);
+      dom.exportCopyBtn.addEventListener("click", copyBackupJson);
+      dom.importFileBtn.addEventListener("click", () => {
+        if (dom.importFileInput) {
+          dom.importFileInput.value = "";
+          dom.importFileInput.click();
+        }
+      });
+      dom.importFileInput.addEventListener("change", () => {
+        const file = dom.importFileInput.files && dom.importFileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => prepareImportFromText(String(reader.result || ""));
+        reader.onerror = () => setBackupStatus("讀取檔案失敗，請重試。", "error");
+        reader.readAsText(file, "utf-8");
+      });
+      dom.importPasteToggleBtn.addEventListener("click", () => {
+        if (!dom.importPasteBox) return;
+        dom.importPasteBox.hidden = !dom.importPasteBox.hidden;
+        if (!dom.importPasteBox.hidden && dom.importTextarea) dom.importTextarea.focus();
+      });
+      dom.importApplyBtn.addEventListener("click", () => {
+        prepareImportFromText(dom.importTextarea ? dom.importTextarea.value : "");
+      });
+      dom.importConfirmYesBtn.addEventListener("click", () => {
+        if (rt.pendingImportState) applyImportedState(rt.pendingImportState);
+      });
+      dom.importConfirmNoBtn.addEventListener("click", () => {
+        rt.pendingImportState = null;
+        if (dom.importConfirmRow) dom.importConfirmRow.hidden = true;
+        setBackupStatus("已取消還原，目前進度未更動。", "");
+      });
+
       dom.chatForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const val = dom.chatInput.value;
@@ -6019,8 +6871,15 @@
         stopDance(true, { skipIdle: true });
         hideRpsGesture();
         rt.lastFurnitureTapMs = 0;
+        rt.isFurnitureAction = false;
+        rt.focusSelectedMin = 25;
+        rt.pendingImportState = null;
         if (rt.birthdayBannerTimer) { clearTimeout(rt.birthdayBannerTimer); rt.birthdayBannerTimer = null; }
         if (dom.birthdayBanner) dom.birthdayBanner.hidden = true;
+        if (dom.importConfirmRow) dom.importConfirmRow.hidden = true;
+        if (dom.importPasteBox) dom.importPasteBox.hidden = true;
+        if (dom.diaryDrawer) dom.diaryDrawer.hidden = true;
+        setBackupStatus("", "");
         dom.resetBtn.textContent = "重置進度";
         dom.resetBtn.classList.remove("confirming");
         dom.resetCancelBtn.style.display = "none";
@@ -6064,6 +6923,8 @@
         renderWeatherPills();
         renderFurnitureHotspots();
         renderBirthdayForm();
+        renderDiaryUnread();
+        renderFocusPanel();
         renderRps();
         renderChatLog();
         renderSoundBtn();
@@ -6174,6 +7035,18 @@
         },
         triggerFurniture: (itemId) => triggerFurniture(itemId),
         checkBirthdayEgg: () => checkBirthdayEgg(),
+        getDiary: () => state.diary,
+        addManualDiary: (note) => addManualDiaryNote(note),
+        startFocusTimer: (minutes) => startFocusTimer(minutes),
+        cancelFocusTimer: () => cancelFocusTimer(),
+        getFocusTimer: () => ({ ...state.focusTimer }),
+        exportBackupJson: () => buildBackupJson(),
+        importBackupJson: (rawStr, applyNow = true) => {
+          const res = validateBackupJson(rawStr);
+          if (!res.ok) return res;
+          if (applyNow) applyImportedState(res.state);
+          return { ok: true };
+        },
         triggerBodyInteract,
         playRpsForced: (playerMove, dollMove) => playRps(playerMove, dollMove),
         triggerIdleMs: (ms) => { rt.lastActivityMs = Date.now() - ms; evaluateSchedule(false); }
