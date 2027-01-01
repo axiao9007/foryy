@@ -4071,12 +4071,13 @@
         saveState();
 
         if (rt.isDancing) stopDance(true, { skipIdle: true });
-        selectOutfit("festival", { silent: true });
+        selectOutfit("festival", { silent: true, skipPlay: true });
 
         const uName = state.chatMemory.userName ? `${state.chatMemory.userName}，` : "";
         const bdaySpeech = `${uName}生日快樂！！我特地換上櫻桃慶典洋裝幫你慶祝喔，今天最特別的主角就是你啦！`;
 
         showBirthdayBanner();
+        setSpeech(bdaySpeech);
         synth.playChime("milestone");
         recordRecentEvent("birthday", String(year));
         playAction("danceFestival", 6500, {
@@ -4736,7 +4737,7 @@
             fxCount: 3
           });
           addIntimacy("wardrobe", 2);
-        } else {
+        } else if (!options.skipPlay) {
           playAction(rt.currentAction, 0, { instant: true });
         }
         return true;
