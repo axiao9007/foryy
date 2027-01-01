@@ -138,8 +138,8 @@
       transition: background 0.45s ease, color 0.35s ease;
     }
 
-    button, input { font-family: inherit; color: inherit; }
-    button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+    button, input, select { font-family: inherit; color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
       outline: none;
       box-shadow: var(--focus-ring);
     }
@@ -282,6 +282,77 @@
       display: none;
     }
     .bedroom-bed-hotspot.visible { display: block; }
+
+    /* Pure CSS Weather Atmosphere Layer (pointer-events: none, z-index 2, NEVER filters #dollCanvas) */
+    .weather-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      overflow: hidden;
+      transition: opacity 0.45s ease, background 0.45s ease;
+    }
+    .stage-frame[data-weather="sunny"] .weather-overlay {
+      opacity: 0;
+    }
+    .stage-frame[data-weather="sunset"] .weather-overlay {
+      opacity: 1;
+      background: linear-gradient(125deg, rgba(255, 166, 94, 0.34) 0%, rgba(255, 126, 154, 0.24) 50%, rgba(255, 208, 138, 0.14) 100%);
+    }
+    body.is-night .stage-frame[data-weather="sunset"] .weather-overlay {
+      opacity: 0.16;
+    }
+    .stage-frame[data-weather="rainy"] .weather-overlay {
+      opacity: 1;
+      background: linear-gradient(180deg, rgba(132, 168, 214, 0.24) 0%, rgba(154, 184, 222, 0.14) 65%, rgba(120, 150, 194, 0.18) 100%);
+    }
+    body.is-night .stage-frame[data-weather="rainy"] .weather-overlay {
+      background: linear-gradient(180deg, rgba(96, 130, 178, 0.22) 0%, rgba(110, 140, 188, 0.14) 100%);
+    }
+    .stage-frame[data-weather="rainy"] .weather-overlay::after {
+      content: "";
+      position: absolute;
+      inset: -40px -24px;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        108deg,
+        transparent 0 18px,
+        rgba(235, 246, 255, 0.34) 18px 19.5px,
+        transparent 19.5px 38px
+      );
+      background-size: 64px 64px;
+      animation: rainFall 0.95s linear infinite;
+    }
+    .stage-frame.in-bedroom .weather-overlay { opacity: 0 !important; }
+
+    /* Room Furniture Interactive Hotspots (z-index: 4 < .doll-wrap z-index: 5) */
+    .room-furniture-hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      touch-action: manipulation;
+    }
+    .room-furniture-hotspots[hidden] { display: none; }
+    .furniture-hotspot {
+      position: absolute;
+      pointer-events: auto;
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .furniture-hotspot:hover {
+        border-color: rgba(255, 255, 255, 0.52);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 12px rgba(255, 232, 244, 0.42);
+      }
+    }
 
     .svg-day-el { transition: opacity 0.45s ease; }
     .svg-night-el { opacity: 0; transition: opacity 0.45s ease; }
@@ -661,6 +732,19 @@
     }
     .nye-banner.active { display: block; }
 
+    .birthday-banner {
+      position: absolute;
+      top: 48px; left: 50%; transform: translateX(-50%);
+      z-index: 12;
+      padding: 6px 16px; border-radius: 999px;
+      background: linear-gradient(135deg, #ff7eb3, #ffb5d0);
+      color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 1.5px;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 6px 18px rgba(255, 110, 165, 0.38);
+      white-space: nowrap; pointer-events: none;
+    }
+    .birthday-banner[hidden] { display: none; }
+
     .audio-unlock-pill {
       position: absolute;
       top: 56px; left: 50%; transform: translateX(-50%);
@@ -923,6 +1007,64 @@
     .setting-block:last-child { border-bottom: none; }
     .row-flex { display: flex; gap: 8px; align-items: center; }
 
+    /* Weather Switch Bar inside Room Tab */
+    .weather-bar-wrap {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .weather-bar-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .weather-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .weather-pill {
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 999px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .weather-pill:active { transform: scale(0.97); }
+    .weather-pill.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent-strong);
+    }
+
+    /* Birthday Setting Row */
+    .bday-row { flex-wrap: wrap; }
+    .bday-select {
+      flex: 1 1 88px;
+      min-width: 82px;
+      padding: 8px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    body.is-night .bday-select {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+    .bday-status {
+      margin: 7px 0 0;
+      font-size: 12px;
+      color: var(--accent-strong);
+      font-weight: 600;
+      min-height: 16px;
+    }
+    body.is-night .bday-status { color: #ffd4e7; }
+
     /* Desktop Layout */
     @media (min-width: 820px) {
       .app-shell { flex-direction: row; padding: 18px; gap: 18px; align-items: stretch; }
@@ -951,6 +1093,10 @@
     @keyframes popCount {
       0% { transform: scale(1.28); opacity: 0.4; }
       100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes rainFall {
+      0% { transform: translate(0, -32px); }
+      100% { transform: translate(-18px, 32px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1243,6 +1389,9 @@
         <!-- Hand-Painted Miniature Room WebP Background (lazy-loaded 1 active room only) -->
         <img id="roomBgImg" class="room-bg-img" alt="" decoding="async" />
 
+        <!-- Pure CSS Weather Atmosphere Layer (z-index 2, pointer-events: none) -->
+        <div class="weather-overlay" id="weatherOverlay" aria-hidden="true"></div>
+
         <!-- Bedroom Layer -->
         <div class="bedroom-layer" aria-hidden="true">
           <div class="bed-nightlight">
@@ -1264,6 +1413,9 @@
 
         <!-- Bedroom Canopy Bed Click Hotspot (active only in bedroom when awake, z-index 4 < .doll-wrap z-index 5) -->
         <button type="button" id="bedroomBedHotspot" class="bedroom-bed-hotspot" aria-label="上床睡覺"></button>
+
+        <!-- Room Furniture Interactive Hotspots (z-index 4 < .doll-wrap z-index 5, hidden during sleep/NYE) -->
+        <div class="room-furniture-hotspots" id="roomFurnitureHotspots"></div>
 
         <!-- Doll Viewport with Rug-Locked Dynamic Ground Shadow Inside -->
         <div class="doll-wrap">
@@ -1295,6 +1447,7 @@
 
         <div class="nye-countdown" id="nyeCountdown" aria-live="assertive">10</div>
         <div class="nye-banner" id="nyeBanner">🎉 新年快樂 🎉</div>
+        <div class="birthday-banner" id="birthdayBanner" aria-live="polite" hidden>🎂 生日快樂 🎂</div>
         <button type="button" class="audio-unlock-pill" id="audioUnlockPill">♪ 點一下補播新年音樂</button>
 
         <div class="clip-badge" id="clipBadge"></div>
@@ -1477,6 +1630,14 @@
 
           <!-- ROOM TAB -->
           <div class="tab-pane" id="pane-room">
+            <div class="weather-bar-wrap">
+              <div class="weather-bar-label">房間天氣光影</div>
+              <div class="weather-pills" id="weatherPills" role="group" aria-label="房間天氣光影">
+                <button type="button" class="weather-pill" data-weather="sunny">☀️ 晴朗</button>
+                <button type="button" class="weather-pill" data-weather="sunset">🌇 黃昏</button>
+                <button type="button" class="weather-pill" data-weather="rainy">🌧️ 下雨</button>
+              </div>
+            </div>
             <h2 class="section-title">切換房間佈置</h2>
             <p class="section-hint">四間房間各有專屬佈置與窗景，半夜 00:00–07:00 會換上月光星星與暖光串燈。</p>
             <div class="btn-grid" id="roomGrid"></div>
@@ -1490,6 +1651,18 @@
                 <input type="text" class="text-input" id="nameInput" maxlength="10" placeholder="輸入新名字（最多 10 字）" />
                 <button type="submit" class="primary-btn">改名</button>
               </form>
+            </div>
+
+            <div class="setting-block">
+              <h2 class="section-title">你的生日（選填）</h2>
+              <p class="section-hint">設定後，生日當天打開房間會自動換上櫻桃慶典洋裝幫你慶生喔！</p>
+              <div class="row-flex bday-row">
+                <select class="text-input bday-select" id="bdayMonth" aria-label="生日月份"></select>
+                <select class="text-input bday-select" id="bdayDay" aria-label="生日日期"></select>
+                <button type="button" class="primary-btn" id="bdaySaveBtn">儲存生日</button>
+                <button type="button" class="mini-pill" id="bdayClearBtn">清除</button>
+              </div>
+              <p class="bday-status" id="bdayStatus" aria-live="polite"></p>
             </div>
 
             <div class="setting-block">
@@ -1771,6 +1944,143 @@
       function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
       const VALID_EMOTION_STATES = ["warm", "clingy", "shy", "pouty", "focus"];
+      const VALID_WEATHERS = ["sunny", "sunset", "rainy"];
+      const WEATHER_SPEECH = {
+        sunny: [
+          "陽光灑進房間裡暖洋洋的，今天也是元氣滿滿的好天氣呢！",
+          "晴朗的天氣看起來好舒服喔，房間整個都亮晶晶的～"
+        ],
+        sunset: [
+          "橘粉色的夕陽把房間染得好溫柔喔，好想就這樣陪你慢慢看日落。",
+          "黃昏的光線暖暖的，待在你身邊覺得特別安心呢。"
+        ],
+        rainy: [
+          "窗外下起小雨了呢，還好我們待在暖呼呼的房間裡～",
+          "聽著窗外滴滴答答的雨聲，跟你窩在房間裡最療癒了。"
+        ]
+      };
+      const ROOM_FURNITURE = {
+        living: [
+          {
+            id: "sofa", label: "奶油沙發", style: "left:6%;top:55%;width:25%;height:33%;",
+            clips: ["stretch", "nuzzle"], fx: ["☁️", "✨"],
+            lines: [
+              "沙發好軟喔～要不要跟我一起窩在這裡發呆？",
+              "奶油沙發坐起來暖呼呼的，靠一下就不想起來了呢。"
+            ]
+          },
+          {
+            id: "tv", label: "復古小電視與小熊", style: "left:74%;top:58%;width:18%;height:28%;",
+            clips: ["laugh", "wave"], fx: ["✨", "💗"],
+            lines: [
+              "小電視裡今天會不會有好看的動畫？我們一起看嘛！",
+              "電視旁邊的小熊也乖乖排排坐，在等我們一起看節目喔。"
+            ]
+          },
+          {
+            id: "living_window", label: "客廳窗戶", style: "left:77%;top:22%;width:15%;height:35%;",
+            clips: ["wave"], fx: ["✨"],
+            weatherLines: {
+              sunny: [
+                "從窗戶看出去天空藍藍的、白雲慢慢飄過，今天天氣真好呢！",
+                "陽光從客廳窗戶照進來，連地毯都變得暖呼呼的喔～"
+              ],
+              sunset: [
+                "你看窗外的晚霞變成橘粉色了，這時候的天空最夢幻了呢。",
+                "靠在窗邊看夕陽慢慢沉下去，跟你一起看的風景特別漂亮。"
+              ],
+              rainy: [
+                "窗玻璃上掛滿了小雨滴，外面在下雨，我們在室內喝杯熱飲吧～",
+                "看著窗外細細的小雨，待在溫暖的客廳裡覺得特別幸福。"
+              ]
+            }
+          }
+        ],
+        kitchen: [
+          {
+            id: "counter", label: "草莓蛋糕玻璃罩與粉紅攪拌機", style: "left:4%;top:52%;width:28%;height:36%;",
+            clips: ["laugh"], fx: ["🍰", "✨"],
+            lines: [
+              "流理台上有剛做好的草莓蛋糕耶！等一下分你一口喔～",
+              "粉紅攪拌機剛打完鮮奶油，整個廚房都是甜甜的香氣呢！"
+            ]
+          },
+          {
+            id: "fridge", label: "鵝黃冰箱", style: "left:66%;top:45%;width:15%;height:34%;",
+            clips: ["tapCheek", "wave"], fx: ["🍓", "✨"],
+            lines: [
+              "偷偷打開冰箱看看…裡面冰了草莓牛奶跟焦糖布丁喔！",
+              "鵝黃色的小冰箱塞滿了我最愛的點心，等一下要拿哪一個好呢？"
+            ]
+          },
+          {
+            id: "tea_table", label: "下午茶圓桌", style: "left:73%;top:65%;width:19%;height:25%;",
+            clips: ["nuzzle"], fx: ["☕", "💗"],
+            lines: [
+              "茶壺剛泡好熱茶，配馬卡龍剛剛好，陪我喝下午茶嘛。",
+              "坐在小圓桌旁喝口熱茶，感覺時間都慢下來了呢。"
+            ]
+          }
+        ],
+        bedroom: [
+          {
+            id: "moon_lamp", label: "床頭月亮夜燈", style: "left:68%;top:49%;width:11%;height:25%;",
+            clips: ["drowsy", "nuzzle"], fx: ["🌙", "✨"],
+            lines: [
+              "月亮夜燈亮起來暖暖的，待在旁邊特別安心呢。",
+              "柔和的月光小夜燈，不管白天晚上看著都好療癒喔。"
+            ]
+          },
+          {
+            id: "vanity", label: "橢圓鏡梳妝台", style: "left:80%;top:50%;width:18%;height:39%;",
+            clips: ["tapEars", "tapCherry"], fx: ["🍒", "✨"],
+            lines: [
+              "照一下鏡子～熊耳朵跟頭頂的小櫻桃都沒有歪掉吧？",
+              "在梳妝台前整理一下頭髮，今天也要漂漂亮亮見你喔！"
+            ]
+          }
+        ],
+        study: [
+          {
+            id: "bookshelf", label: "木書櫃與照片牆", style: "left:3%;top:22%;width:17%;height:66%;",
+            clips: ["wave"], fx: ["📖", "✨"],
+            lines: [
+              "書架上排得整整齊齊的，你最想翻哪一本呢？",
+              "書櫃旁的照片牆掛著好多溫馨回憶，每次看都會微笑呢。"
+            ]
+          },
+          {
+            id: "cloud_chair", label: "雲朵閱讀椅", style: "left:20%;top:51%;width:20%;height:28%;",
+            clips: ["stretch", "nuzzle"], fx: ["☁️", "💗"],
+            lines: [
+              "雲朵抱枕軟綿綿的，讀書讀累了就來這裡靠一下喔。",
+              "窩在雲朵閱讀椅裡看書最舒服了，好像飄在軟軟的雲上～"
+            ]
+          },
+          {
+            id: "mushroom_desk", label: "粉紅蘑菇桌燈書桌", style: "left:70%;top:49%;width:27%;height:40%;",
+            clips: ["drowsy", "idle"], fx: ["✨", "💗"],
+            lines: [
+              "小蘑菇桌燈幫你點亮囉！要專心讀書的話，我會乖乖在旁邊安靜陪你。",
+              "粉紅蘑菇桌燈暖暖的，把書桌照得好有讀書氣氛喔。"
+            ]
+          }
+        ]
+      };
+
+      function getDaysInMonth(month) {
+        const m = Number(month) || 0;
+        if (m === 2) return 29;
+        if (m === 4 || m === 6 || m === 9 || m === 11) return 30;
+        return 31;
+      }
+
+      function isBirthdayToday(now = getNow()) {
+        if (!state || !state.birthday) return false;
+        const m = Number(state.birthday.month) || 0;
+        const d = Number(state.birthday.day) || 0;
+        return m > 0 && d > 0 && (now.getMonth() + 1) === m && now.getDate() === d;
+      }
       const EMOTION_PRIORITY = { focus: 4, pouty: 3, shy: 2, clingy: 1, warm: 0 };
       const EMOTION_DURATIONS_MS = {
         warm: 0,
@@ -1808,6 +2118,12 @@
           mood: 75,
           energy: 80,
           room: "living",
+          weather: "sunny",
+          birthday: {
+            month: 0,
+            day: 0,
+            celebratedYear: 0
+          },
           outfit: "pet",
           selectedSong: "danceCandy",
           soundEnabled: true,
@@ -1919,13 +2235,26 @@
           const rawMeta = (parsed.meta && typeof parsed.meta === "object") ? parsed.meta : {};
           const rawEmo = (parsed.emotion && typeof parsed.emotion === "object") ? parsed.emotion : {};
           const rawBridge = (parsed.llm_bridge && typeof parsed.llm_bridge === "object") ? parsed.llm_bridge : {};
+          const rawBday = (parsed.birthday && typeof parsed.birthday === "object") ? parsed.birthday : {};
           const safeEmoState = VALID_EMOTION_STATES.includes(rawEmo.state) ? rawEmo.state : "warm";
+          const safeWeather = VALID_WEATHERS.includes(parsed.weather) ? parsed.weather : "sunny";
+          const safeBdayMonth = clamp(Number.isFinite(Number(rawBday.month)) ? Math.round(Number(rawBday.month)) : 0, 0, 12);
+          const safeBdayDay = safeBdayMonth > 0
+            ? clamp(Number.isFinite(Number(rawBday.day)) ? Math.round(Number(rawBday.day)) : 0, 0, getDaysInMonth(safeBdayMonth))
+            : 0;
+          const safeBdayYear = Number.isFinite(Number(rawBday.celebratedYear)) ? Math.max(0, Math.round(Number(rawBday.celebratedYear))) : 0;
 
           const merged = {
             ...base,
             ...parsed,
             schema_version: 3,
             version: 3,
+            weather: safeWeather,
+            birthday: {
+              month: safeBdayMonth,
+              day: safeBdayDay,
+              celebratedYear: safeBdayYear
+            },
             rps: { ...base.rps, ...(parsed.rps || {}) },
             foodCounts: { ...(parsed.foodCounts || {}) },
             discoveredLikes: Array.isArray(parsed.discoveredLikes) ? parsed.discoveredLikes : [],
@@ -2014,6 +2343,8 @@
         studyEnteredAt: 0,
         studyFocusAwarded: false,
         pendingOfflineEmotion: null,
+        lastFurnitureTapMs: 0,
+        birthdayBannerTimer: null,
         actionTimer: null,
         particleTimer: null,
         rpsGestureTimer: null,
@@ -3030,7 +3361,9 @@
         stageColumn: document.getElementById("stageColumn"),
         stageFrame: document.getElementById("stageFrame"),
         roomBgImg: document.getElementById("roomBgImg"),
+        weatherOverlay: document.getElementById("weatherOverlay"),
         bedroomBedHotspot: document.getElementById("bedroomBedHotspot"),
+        roomFurnitureHotspots: document.getElementById("roomFurnitureHotspots"),
         stageLoading: document.getElementById("stageLoading"),
         stageSpotlight: document.getElementById("stageSpotlight"),
         fireworksCanvas: document.getElementById("fireworksCanvas"),
@@ -3045,6 +3378,7 @@
         timePhaseBadge: document.getElementById("timePhaseBadge"),
         nyeCountdown: document.getElementById("nyeCountdown"),
         nyeBanner: document.getElementById("nyeBanner"),
+        birthdayBanner: document.getElementById("birthdayBanner"),
         audioUnlockPill: document.getElementById("audioUnlockPill"),
         clipBadge: document.getElementById("clipBadge"),
         backSleepBtn: document.getElementById("backSleepBtn"),
@@ -3078,9 +3412,15 @@
         rpsTotalScore: document.getElementById("rpsTotalScore"),
         rpsButtons: document.getElementById("rpsButtons"),
         outfitGrid: document.getElementById("outfitGrid"),
+        weatherPills: document.getElementById("weatherPills"),
         roomGrid: document.getElementById("roomGrid"),
         nameForm: document.getElementById("nameForm"),
         nameInput: document.getElementById("nameInput"),
+        bdayMonth: document.getElementById("bdayMonth"),
+        bdayDay: document.getElementById("bdayDay"),
+        bdaySaveBtn: document.getElementById("bdaySaveBtn"),
+        bdayClearBtn: document.getElementById("bdayClearBtn"),
+        bdayStatus: document.getElementById("bdayStatus"),
         resetBtn: document.getElementById("resetBtn"),
         resetCancelBtn: document.getElementById("resetCancelBtn")
       };
@@ -3264,6 +3604,11 @@
 
       function renderEmotionBadge() {
         if (!dom.emotionBadge) return;
+        if (rt.inBedroom) {
+          dom.emotionBadge.hidden = true;
+          dom.emotionBadge.textContent = "";
+          return;
+        }
         const emoState = (state.emotion && state.emotion.state) || "warm";
         const label = EMOTION_BADGE_LABELS[emoState] || "";
         if (!label || emoState === "warm") {
@@ -3575,11 +3920,204 @@
           scene: {
             room: state.room,
             outfit: state.outfit,
+            weather: state.weather,
+            isUserBirthdayToday: isBirthdayToday(now),
             isSleeping: Boolean(rt.inBedroom),
             isManualNap: Boolean(rt.manualNap),
             timeSlot: getTimeSlotLabel(now)
           }
         };
+      }
+
+      /* ============================================================
+         9C. PHASE 2: FURNITURE HOTSPOTS, CSS WEATHER & BIRTHDAY EGG
+         ============================================================ */
+      function renderFurnitureHotspots() {
+        if (!dom.roomFurnitureHotspots) return;
+        const hidden = Boolean(rt.inBedroom || rt.nyePhase !== "none");
+        dom.roomFurnitureHotspots.hidden = hidden;
+        if (hidden) return;
+        const items = ROOM_FURNITURE[state.room] || [];
+        dom.roomFurnitureHotspots.innerHTML = items.map(item =>
+          `<button type="button" class="furniture-hotspot" data-furniture="${item.id}" style="${item.style}" aria-label="${item.label}"></button>`
+        ).join("");
+      }
+
+      function triggerFurniture(itemId) {
+        if (rt.inBedroom || rt.nyePhase !== "none") return { ok: false, reason: "blocked" };
+        if (rt.isDancing || rt.rpsMatch.locked || ["cake", "pudding", "cookie", "cherry", "milk", "cocoa", "rpsRock", "rpsScissors", "rpsPaper"].includes(rt.currentAction)) {
+          return { ok: false, reason: "busy" };
+        }
+        const nowMs = Date.now();
+        if (nowMs - (rt.lastFurnitureTapMs || 0) < 3000) {
+          return { ok: false, reason: "cooldown" };
+        }
+        const items = ROOM_FURNITURE[state.room] || [];
+        const item = items.find(f => f.id === itemId);
+        if (!item) return { ok: false, reason: "not_found" };
+
+        rt.lastFurnitureTapMs = nowMs;
+        touchActivity();
+        synth.playChime("cute");
+        adjustStats({ mood: 1 });
+        recordRecentEvent("furniture", item.id);
+
+        const clip = item.clips[Math.floor(Math.random() * item.clips.length)] || "wave";
+        const linePool = item.weatherLines
+          ? (item.weatherLines[state.weather] || item.weatherLines.sunny)
+          : item.lines;
+        const speech = pickLine(`furniture-${item.id}-${state.weather}`, linePool);
+        const durMs = LOOPING_ACTIONS.has(clip) ? 3200 : 0;
+
+        playAction(clip, durMs, {
+          instant: true,
+          badgeLabel: item.label,
+          speech,
+          fx: item.fx || ["✨"],
+          fxCount: 2
+        });
+        return { ok: true, id: item.id, clip, speech };
+      }
+
+      function renderWeatherPills() {
+        if (!dom.weatherPills) return;
+        dom.weatherPills.querySelectorAll("[data-weather]").forEach(btn => {
+          const active = btn.dataset.weather === state.weather;
+          btn.classList.toggle("selected", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function setWeather(weather, { silent = false } = {}) {
+        const valid = VALID_WEATHERS.includes(weather) ? weather : "sunny";
+        state.weather = valid;
+        if (dom.stageFrame) dom.stageFrame.setAttribute("data-weather", valid);
+        renderWeatherPills();
+        saveState();
+
+        if (!silent) {
+          touchActivity();
+          recordRecentEvent("weather", valid);
+          synth.playChime("cute");
+          if (!rt.inBedroom && rt.nyePhase === "none") {
+            setSpeech(pickLine(`weather-${valid}`, WEATHER_SPEECH[valid]));
+          }
+        }
+        return valid;
+      }
+
+      function renderBirthdayDayOptions(selectedMonth, selectedDay) {
+        if (!dom.bdayDay) return;
+        const m = Number(selectedMonth) || 0;
+        if (m <= 0) {
+          dom.bdayDay.innerHTML = `<option value="0">日（未設定）</option>`;
+          dom.bdayDay.value = "0";
+          dom.bdayDay.disabled = true;
+          return;
+        }
+        const maxDay = getDaysInMonth(m);
+        const safeDay = clamp(Number(selectedDay) || 1, 1, maxDay);
+        let opts = "";
+        for (let d = 1; d <= maxDay; d++) {
+          opts += `<option value="${d}">${d} 日</option>`;
+        }
+        dom.bdayDay.innerHTML = opts;
+        dom.bdayDay.disabled = false;
+        dom.bdayDay.value = String(safeDay);
+      }
+
+      function renderBirthdayForm() {
+        if (!dom.bdayMonth || !dom.bdayDay || !dom.bdayStatus) return;
+        if (!dom.bdayMonth.options.length) {
+          let mOpts = `<option value="0">月（未設定）</option>`;
+          for (let m = 1; m <= 12; m++) {
+            mOpts += `<option value="${m}">${m} 月</option>`;
+          }
+          dom.bdayMonth.innerHTML = mOpts;
+        }
+        const curM = Number(state.birthday.month) || 0;
+        const curD = Number(state.birthday.day) || 0;
+        dom.bdayMonth.value = String(curM);
+        renderBirthdayDayOptions(curM, curD);
+        if (curM > 0 && curD > 0) {
+          dom.bdayStatus.textContent = `已記住你的生日：${curM} 月 ${curD} 日，那天會有小驚喜喔！`;
+        } else {
+          dom.bdayStatus.textContent = "尚未設定生日";
+        }
+      }
+
+      function showBirthdayBanner() {
+        if (!dom.birthdayBanner) return;
+        if (rt.birthdayBannerTimer) {
+          clearTimeout(rt.birthdayBannerTimer);
+          rt.birthdayBannerTimer = null;
+        }
+        dom.birthdayBanner.hidden = false;
+        rt.birthdayBannerTimer = setTimeout(() => {
+          dom.birthdayBanner.hidden = true;
+          rt.birthdayBannerTimer = null;
+        }, 5000);
+      }
+
+      function checkBirthdayEgg() {
+        if (rt.nyePhase !== "none") return false;
+        if (rt.inBedroom || rt.manualNap) return false;
+        const now = getNow();
+        if (!isBirthdayToday(now)) return false;
+        const year = now.getFullYear();
+        if (state.birthday.celebratedYear === year) return false;
+
+        state.birthday.celebratedYear = year;
+        saveState();
+
+        if (rt.isDancing) stopDance(true, { skipIdle: true });
+        selectOutfit("festival", { silent: true });
+
+        const uName = state.chatMemory.userName ? `${state.chatMemory.userName}，` : "";
+        const bdaySpeech = `${uName}生日快樂！！我特地換上櫻桃慶典洋裝幫你慶祝喔，今天最特別的主角就是你啦！`;
+
+        showBirthdayBanner();
+        synth.playChime("milestone");
+        recordRecentEvent("birthday", String(year));
+        playAction("danceFestival", 6500, {
+          instant: true,
+          badgeLabel: "生日慶祝",
+          speech: bdaySpeech,
+          fx: ["🎂", "🎉", "💗", "✨"],
+          fxCount: 6
+        });
+        return true;
+      }
+
+      function saveBirthdayFromForm() {
+        touchActivity();
+        const m = clamp(Number(dom.bdayMonth.value) || 0, 0, 12);
+        const d = m > 0 ? clamp(Number(dom.bdayDay.value) || 1, 1, getDaysInMonth(m)) : 0;
+        if (m === 0 || d === 0) {
+          clearBirthday();
+          return;
+        }
+        const changed = (state.birthday.month !== m || state.birthday.day !== d);
+        state.birthday.month = m;
+        state.birthday.day = d;
+        if (changed) state.birthday.celebratedYear = 0;
+        saveState();
+        renderBirthdayForm();
+        synth.playChime("cute");
+        if (!checkBirthdayEgg() && !rt.inBedroom && rt.nyePhase === "none") {
+          setSpeech(`我已經把你的生日 ${m} 月 ${d} 日牢牢記在心裡囉，到那天一定幫你慶祝！`);
+        }
+      }
+
+      function clearBirthday() {
+        touchActivity();
+        state.birthday = { month: 0, day: 0, celebratedYear: 0 };
+        saveState();
+        renderBirthdayForm();
+        if (dom.birthdayBanner) dom.birthdayBanner.hidden = true;
+        if (!rt.inBedroom && rt.nyePhase === "none") {
+          setSpeech("好喔，已經把生日設定清除了，想再填隨時都可以喔。");
+        }
       }
 
       function updateBedroomControls() {
@@ -3591,6 +4129,7 @@
           const showHotspot = (!inNye && state.room === "bedroom" && !rt.inBedroom);
           dom.bedroomBedHotspot.classList.toggle("visible", showHotspot);
         }
+        renderFurnitureHotspots();
 
         if (!dom.backSleepBtn) return;
         if (inNye) {
@@ -4316,22 +4855,32 @@
 
         const compactText = text.replace(/\s+/g, "");
         let chatEmoOverride = null;
+        let triggeredJealousyPouty = false;
         if (state.emotion.state === "pouty" && /(對不起|乖|最喜歡[你妳]|抱抱|摸摸|別生氣|抱歉|哄)/.test(compactText)) {
           setEmotion("clingy", "soothed_by_chat", { force: true });
           chatEmoOverride = "唔…好吧，聽你這樣哄我我就氣消了啦～下次要記得多理我喔！";
         } else if (/(別人|別的女生|別的妹|忘記[你妳]|沒空理[你妳]|喜歡別人|去找別人)/.test(compactText)) {
           setEmotion("pouty", "jealousy_keyword");
           chatEmoOverride = "咦…你剛才是不是提到別人了？我有一點點吃醋喔…快點哄哄我嘛。";
+          triggeredJealousyPouty = true;
         } else if (/(讀書|工作|寫報告|念書|專心|趕作業)/.test(compactText)) {
           setEmotion("focus", "focus_keyword");
         } else if ((nowMs - (rt.lastOutfitChangeAt || 0)) <= 5 * 60 * 1000 && /(好看|可愛|漂亮|好美|超萌|真好看)/.test(compactText)) {
           setEmotion("shy", "outfit_compliment");
         }
 
-        const baseReply = generateSmartReply(text, woke);
-        const reply = chatEmoOverride
-          ? chatEmoOverride
-          : decorateSpeechWithEmotionAndMemory(baseReply, "chat");
+        let reply;
+        if (triggeredJealousyPouty) {
+          addIntimacy("chat", 2);
+          const poutyClip = Math.random() < 0.5 ? "tapCheek" : "drowsy";
+          playAction(poutyClip, 3400, { instant: true, badgeLabel: "有點吃醋", fx: ["🫧"], fxCount: 2 });
+          reply = chatEmoOverride;
+        } else {
+          const baseReply = generateSmartReply(text, woke);
+          reply = chatEmoOverride
+            ? chatEmoOverride
+            : decorateSpeechWithEmotionAndMemory(baseReply, "chat");
+        }
         if (!rt.inBedroom && (player.activeEntry?.key === "pajama-sleep" || player.pendingClipKey === "pajama-sleep")) {
           playAction(getRestingAction(), 0, { instant: true });
         }
@@ -4360,6 +4909,16 @@
           if (mem.busyReason) facts.push(`最近因為${mem.busyReason}有點忙`);
           return facts;
         };
+
+        // Birthday-day chat easter egg (warm wish without forcing outfit change or reopening banner)
+        if (isBirthdayToday(getNow()) && /生日/.test(t)) {
+          playAction("laugh", 3200, { instant: true, badgeLabel: "生日祝福", fx: ["🎂", "✨", "💗"], fxCount: 4 });
+          rememberTurn("birthday");
+          return prefix + pickLine("chatBirthday", [
+            `${uName}生日快樂呀！願你今年每天都被溫柔和好運包圍，不管什麼時候我都會一直在這裡陪著你喔～`,
+            `今天是${uName}最特別的日子！許個願吧，希望你的每一個願望都能實現，生日快樂！`
+          ]);
+        }
 
         // 1. Forget memory
         if (/忘記我剛剛說的|忘掉剛剛|忘記剛剛|忘掉我說的|清除記憶/.test(t)) {
@@ -4882,6 +5441,8 @@
             setSpeech("零點到了，我換上草莓睡衣躺進被窩囉…晚安。");
           } else if (rt.inBedroom) {
             rt.manualNap = false;
+            // Silently reclaim expired emotion while sleeping without interrupting pajama-sleep.mp4
+            checkEmotionExpiry(now.getTime());
             // Sleeping restores energy & gently lowers fullness so she wakes refreshed!
             if (Date.now() - rt.lastSleepTickMs >= 15000) {
               rt.lastSleepTickMs = Date.now();
@@ -4902,6 +5463,8 @@
         // 07:00+ Daytime
         if (!isNightHour) {
           if (rt.inBedroom && rt.manualNap) {
+            // Silently reclaim expired emotion while napping without interrupting pajama-sleep.mp4
+            checkEmotionExpiry(now.getTime());
             // Daytime manual nap: NEVER auto-kick out of bed; restore energy every 15s
             if (Date.now() - rt.lastSleepTickMs >= 15000) {
               rt.lastSleepTickMs = Date.now();
@@ -4925,6 +5488,9 @@
             renderOutfitGrid();
             renderStatus();
             player.preloadOutfit(state.outfit);
+            if (checkBirthdayEgg()) {
+              return;
+            }
             if (isJan1 && state.nyMorningGreetedYear !== year) {
               state.nyMorningGreetedYear = year;
               saveState();
@@ -4971,6 +5537,7 @@
           // Lightweight emotion expiry check & study 3-min focus companionship
           const nowMs = now.getTime();
           checkEmotionExpiry(nowMs);
+          if (rt.hasGreetedSession && checkBirthdayEgg()) return;
           if (state.room === "study" && rt.studyEnteredAt > 0 && !rt.studyFocusAwarded && (nowMs - rt.studyEnteredAt) >= 180000) {
             rt.studyFocusAwarded = true;
             recordBehaviorTag("cozy_homebody", 5);
@@ -5239,6 +5806,25 @@
         if (btn) selectRoom(btn.dataset.room);
       });
 
+      dom.weatherPills.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-weather]");
+        if (btn) setWeather(btn.dataset.weather);
+      });
+
+      dom.roomFurnitureHotspots.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-furniture]");
+        if (btn) triggerFurniture(btn.dataset.furniture);
+      });
+
+      dom.bdayMonth.addEventListener("change", () => {
+        const m = Number(dom.bdayMonth.value) || 0;
+        const curD = Number(dom.bdayDay.value) || 1;
+        renderBirthdayDayOptions(m, curD);
+      });
+
+      dom.bdaySaveBtn.addEventListener("click", saveBirthdayFromForm);
+      dom.bdayClearBtn.addEventListener("click", clearBirthday);
+
       dom.chatForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const val = dom.chatInput.value;
@@ -5279,6 +5865,7 @@
         const isNightHour = (h >= 0 && h < 7);
         if (!isNightHour && rt.inBedroom && rt.manualNap) {
           wakeUpToLivingRoomIfSleeping();
+          if (checkBirthdayEgg()) return;
           playAction("stretch", 3200, {
             instant: true,
             badgeLabel: "小睡起床",
@@ -5330,10 +5917,14 @@
         rt.displayOutfit = state.outfit;
         stopDance(true, { skipIdle: true });
         hideRpsGesture();
+        rt.lastFurnitureTapMs = 0;
+        if (rt.birthdayBannerTimer) { clearTimeout(rt.birthdayBannerTimer); rt.birthdayBannerTimer = null; }
+        if (dom.birthdayBanner) dom.birthdayBanner.hidden = true;
         dom.resetBtn.textContent = "重置進度";
         dom.resetBtn.classList.remove("confirming");
         dom.resetCancelBtn.style.display = "none";
         selectRoom(state.room, true);
+        setWeather(state.weather, { silent: true });
         renderAll();
         evaluateSchedule(true);
         if (!rt.inBedroom) {
@@ -5369,6 +5960,9 @@
         renderDanceGrid();
         renderOutfitGrid();
         renderRoomGrid();
+        renderWeatherPills();
+        renderFurnitureHotspots();
+        renderBirthdayForm();
         renderRps();
         renderChatLog();
         renderSoundBtn();
@@ -5399,6 +5993,7 @@
         }
 
         selectRoom(state.room, true);
+        setWeather(state.weather, { silent: true });
         rt.displayOutfit = state.outfit;
 
         // Evaluate schedule FIRST before playing any idle clip! (No preloads before first frame!)
@@ -5407,8 +6002,11 @@
         // Reconcile clock, weekly decay, and offline return emotion after schedule determines sleep/NYE state
         handleClockResume(true);
 
-        // Only play daytime idle if NOT sleeping in bedroom and NOT in NYE celebration
-        if (!rt.inBedroom && rt.nyePhase === "none" && !player.activeEntry) {
+        // Check user birthday egg (priority: NYE > sleep > birthday > normal welcome)
+        const birthdayTriggered = checkBirthdayEgg();
+
+        // Only play daytime idle if NOT sleeping in bedroom and NOT in NYE celebration and NOT celebrating birthday
+        if (!rt.inBedroom && rt.nyePhase === "none" && !birthdayTriggered && !player.activeEntry) {
           playAction("idle", 0, { instant: true });
         }
 
@@ -5416,7 +6014,7 @@
 
         if (!rt.hasGreetedSession) {
           rt.hasGreetedSession = true;
-          if (!rt.inBedroom && rt.nyePhase === "none" && !dom.speechText.textContent.includes("跨年") && !dom.speechText.textContent.includes("元旦") && !dom.speechText.textContent.includes("十二點")) {
+          if (!birthdayTriggered && !rt.inBedroom && rt.nyePhase === "none" && !dom.speechText.textContent.includes("跨年") && !dom.speechText.textContent.includes("元旦") && !dom.speechText.textContent.includes("十二點")) {
             const nameHint = (state.name === "小玩偶") ? "也可以去「設定」幫我取一個專屬名字喔！" : "";
             const baseWelcome = pickLine("welcome", [
               `嗨～你來陪我了呀，我在${ROOMS[state.room].name}等你呢。${nameHint}`,
@@ -5464,6 +6062,17 @@
           recentEvents: state.behaviorMemory.recentEvents
         }),
         reconcileClock: () => handleClockResume(false),
+        setWeather: (weather, opts) => setWeather(weather, opts),
+        setBirthday: (month, day) => {
+          const m = clamp(Number(month) || 0, 0, 12);
+          const d = m > 0 ? clamp(Number(day) || 1, 1, getDaysInMonth(m)) : 0;
+          state.birthday = { month: m, day: d, celebratedYear: 0 };
+          saveState();
+          renderBirthdayForm();
+          return { ...state.birthday };
+        },
+        triggerFurniture: (itemId) => triggerFurniture(itemId),
+        checkBirthdayEgg: () => checkBirthdayEgg(),
         triggerBodyInteract,
         playRpsForced: (playerMove, dollMove) => playRps(playerMove, dollMove),
         triggerIdleMs: (ms) => { rt.lastActivityMs = Date.now() - ms; evaluateSchedule(false); }
