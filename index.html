@@ -29,10 +29,10 @@
       --radius-md: 16px;
       --focus-ring: 0 0 0 3px rgba(255, 107, 158, 0.55);
 
-      /* Default room (cream) */
-      --wall-top: #ffecf4;
-      --wall-mid: #fff6fa;
-      --wall-floor: #f8d8e6;
+      /* Default room (living) */
+      --wall-top: #fff2e8;
+      --wall-mid: #fff9f4;
+      --wall-floor: #f5dfcf;
       --rug-a: #ffcadf;
       --rug-b: #ffe7f1;
       --window-sky-top: #a8dfff;
@@ -41,28 +41,40 @@
       --bulb-color: #fff2b8;
     }
 
-    body.room-peach {
-      --wall-top: #ffeadb;
-      --wall-mid: #fff7f0;
-      --wall-floor: #f4d3be;
-      --rug-a: #ffd2b5;
-      --rug-b: #ffede0;
+    body.room-living {
+      --bg-page: #fff3f6;
+      --bg-soft: #fff8fa;
+      --border: #f4d6e0;
+      --wall-top: #fff2e8;
+      --wall-mid: #fff9f4;
+      --wall-floor: #f5dfcf;
     }
 
-    body.room-mint {
-      --wall-top: #e2f7ef;
-      --wall-mid: #f3fdf9;
-      --wall-floor: #cdece0;
-      --rug-a: #bfead9;
-      --rug-b: #e6faf2;
+    body.room-kitchen {
+      --bg-page: #fff7ef;
+      --bg-soft: #fffbf5;
+      --border: #f4dcc4;
+      --wall-top: #fff3df;
+      --wall-mid: #fffaf0;
+      --wall-floor: #f5e1c3;
     }
 
-    body.room-starry {
-      --wall-top: #f2e6ff;
-      --wall-mid: #fbf5ff;
-      --wall-floor: #e4d2f7;
-      --rug-a: #e0c8ff;
-      --rug-b: #f3e8ff;
+    body.room-bedroom {
+      --bg-page: #f9f0ff;
+      --bg-soft: #fcf7ff;
+      --border: #e8d4f6;
+      --wall-top: #f4e8ff;
+      --wall-mid: #fbf6ff;
+      --wall-floor: #e7d7f4;
+    }
+
+    body.room-study {
+      --bg-page: #eff8fc;
+      --bg-soft: #f6fbfe;
+      --border: #cfe6f2;
+      --wall-top: #e3f4fc;
+      --wall-mid: #f3fbff;
+      --wall-floor: #d1e7f2;
     }
 
     /* Cozy warm pastel-pink night ambiance (moonlight + warm nightlight, NEVER harsh dark purple!) */
@@ -84,36 +96,28 @@
       --bulb-color: #ffeca8;
     }
 
-    body.is-night.room-cream {
+    body.is-night.room-living {
       --wall-top: #8f5c76;
       --wall-mid: #a36c88;
       --wall-floor: #7a4b64;
-      --rug-a: #c282a2;
-      --rug-b: #a86c8b;
     }
 
-    body.is-night.room-peach {
-      --wall-top: #96685e;
-      --wall-mid: #ab796d;
-      --wall-floor: #7d544c;
-      --rug-a: #c79081;
-      --rug-b: #ad796b;
+    body.is-night.room-kitchen {
+      --wall-top: #916958;
+      --wall-mid: #a67b68;
+      --wall-floor: #7a5647;
     }
 
-    body.is-night.room-mint {
-      --wall-top: #567d80;
-      --wall-mid: #689496;
-      --wall-floor: #47686b;
-      --rug-a: #7eadb0;
-      --rug-b: #689496;
-    }
-
-    body.is-night.room-starry {
+    body.is-night.room-bedroom {
       --wall-top: #745b87;
       --wall-mid: #886c9c;
       --wall-floor: #614a73;
-      --rug-a: #a486bd;
-      --rug-b: #8c70a3;
+    }
+
+    body.is-night.room-study {
+      --wall-top: #527385;
+      --wall-mid: #64899c;
+      --wall-floor: #446070;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -238,13 +242,42 @@
       filter: drop-shadow(0 0 6px var(--bulb-glow));
     }
 
-    /* Per-room SVG Scene Containers */
-    .room-decor { position: absolute; inset: 0; display: none; }
+    /* Per-room SVG Scene Containers (hidden: replaced by hand-painted WebP miniature rooms) */
+    .room-decor { position: absolute; inset: 0; display: none !important; }
     .room-decor svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    body.room-cream  .decor-cream  { display: block; }
-    body.room-peach  .decor-peach  { display: block; }
-    body.room-mint   .decor-mint   { display: block; }
-    body.room-starry .decor-starry { display: block; }
+
+    /* Hand-painted miniature room WebP background (lazy-loaded 1 active room at a time) */
+    .room-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.3s ease, filter 0.45s ease;
+    }
+    body.is-night .room-bg-img {
+      filter: brightness(0.78) contrast(1.03) saturate(0.95);
+    }
+    .stage-frame.in-bedroom .room-bg-img { opacity: 0; }
+
+    /* Clickable canopy bed hotspot in Bedroom (below .doll-wrap z-index: 5 so it never blocks doll taps) */
+    .bedroom-bed-hotspot {
+      position: absolute;
+      left: 3%;
+      bottom: 10%;
+      width: 34%;
+      height: 56%;
+      z-index: 4;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      display: none;
+    }
+    .bedroom-bed-hotspot.visible { display: block; }
 
     .svg-day-el { transition: opacity 0.45s ease; }
     .svg-night-el { opacity: 0; transition: opacity 0.45s ease; }
@@ -253,8 +286,9 @@
     body.is-night .svg-lamp-glow { opacity: 0.92; }
     .svg-lamp-glow { opacity: 0.28; transition: opacity 0.45s ease; }
 
-    /* Soft woven plush floor rug (no dashed border!) */
+    /* Soft woven plush floor rug (hidden: WebP room backgrounds already include centered rugs) */
     .room-rug {
+      display: none !important;
       position: absolute;
       left: 50%;
       bottom: 6px;
@@ -661,18 +695,21 @@
     }
     .back-sleep-btn.visible { display: inline-flex; align-items: center; gap: 5px; }
 
-    /* White Rounded Speech Bubble with upward tail */
+    /* White Rounded Speech Bubble with upward tail (fixed 2-line height, never overflow:hidden so ::before tail stays intact) */
     .speech-bubble {
       position: relative;
       margin-top: 8px;
-      padding: 9px 14px;
+      padding: 8px 14px;
       border-radius: 18px;
       background: #ffffff;
       color: #4f3140;
       border: 1.5px solid #f4cfe0;
       box-shadow: 0 4px 14px rgba(173, 94, 128, 0.12);
       font-size: 13.5px; line-height: 1.45;
-      min-height: 38px;
+      height: 60px;
+      min-height: 60px;
+      max-height: 60px;
+      flex-shrink: 0;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .speech-bubble::before {
@@ -695,7 +732,14 @@
       border-color: #eabfd4;
     }
 
-    .speech-text { flex: 1; word-break: break-word; }
+    .speech-text {
+      flex: 1;
+      word-break: break-word;
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .speech-text::-webkit-scrollbar { display: none; }
     .wish-chip {
       flex: 0 0 auto;
       font-size: 11px; padding: 3px 8px; border-radius: 999px;
@@ -899,7 +943,7 @@
     }
   </style>
 </head>
-<body class="room-cream">
+<body class="room-living">
   <div class="app-shell">
     <!-- STAGE COLUMN -->
     <section class="stage-column" id="stageColumn" aria-label="玩偶舞台">
@@ -1177,6 +1221,9 @@
           <div class="night-ambiance"></div>
         </div>
 
+        <!-- Hand-Painted Miniature Room WebP Background (lazy-loaded 1 active room only) -->
+        <img id="roomBgImg" class="room-bg-img" alt="" decoding="async" />
+
         <!-- Bedroom Layer -->
         <div class="bedroom-layer" aria-hidden="true">
           <div class="bed-nightlight">
@@ -1195,6 +1242,9 @@
           <canvas id="fireworksCanvas"></canvas>
           <div class="float-layer" id="floatLayer"></div>
         </div>
+
+        <!-- Bedroom Canopy Bed Click Hotspot (active only in bedroom when awake, z-index 4 < .doll-wrap z-index 5) -->
+        <button type="button" id="bedroomBedHotspot" class="bedroom-bed-hotspot" aria-label="上床睡覺"></button>
 
         <!-- Doll Viewport with Rug-Locked Dynamic Ground Shadow Inside -->
         <div class="doll-wrap">
@@ -1488,10 +1538,10 @@
       };
 
       const ROOMS = {
-        cream:  { id: "cream",  name: "奶油粉房",   desc: "粉色牆面、小書架、泰迪熊與暖光串燈" },
-        peach:  { id: "peach",  name: "蜜桃書房",   desc: "拱形窗戶、書堆燭台與溫暖盆栽" },
-        mint:   { id: "mint",   name: "薄荷午茶室", desc: "清爽薄荷色、茶壺杯子蛋糕與綠植" },
-        starry: { id: "starry", name: "星空閣樓",   desc: "圓形星夜閣樓窗、星月掛飾與水晶燈" }
+        living:  { id: "living",  name: "客廳", desc: "暖奶油沙發、復古小電視與柔粉圓地毯", bg: "./assets/room-living.webp" },
+        kitchen: { id: "kitchen", name: "廚房", desc: "奶油草莓烘焙流理台、鵝黃冰箱與花邊圓地毯", bg: "./assets/room-kitchen.webp" },
+        bedroom: { id: "bedroom", name: "臥室", desc: "粉霧薰衣草輕紗床帳、月亮夜燈與雲朵白地毯（隨時可上床睡覺）", bg: "./assets/room-bedroom.webp" },
+        study:   { id: "study",   name: "書房", desc: "晴空薄荷藍書牆、雲朵閱讀椅與小蘑菇桌燈", bg: "./assets/room-study.webp" }
       };
 
       const FOODS = [
@@ -1672,7 +1722,7 @@
           fullness: 62,
           mood: 75,
           energy: 80,
-          room: "cream",
+          room: "living",
           outfit: "pet",
           selectedSong: "danceCandy",
           soundEnabled: true,
@@ -1727,7 +1777,9 @@
           delete merged.equippedAccessory;
           delete merged.ownedAccessories;
           if (!OUTFITS[merged.outfit]) merged.outfit = "pet";
-          if (!ROOMS[merged.room]) merged.room = "cream";
+          const LEGACY_ROOM_MAP = { cream: "living", mint: "kitchen", starry: "bedroom", peach: "study" };
+          if (LEGACY_ROOM_MAP[merged.room]) merged.room = LEGACY_ROOM_MAP[merged.room];
+          if (!ROOMS[merged.room]) merged.room = "living";
           if (!DANCES.some(d => d.id === merged.selectedSong)) merged.selectedSong = "danceCandy";
           merged.intimacy = clamp(Number.isFinite(Number(parsed.intimacy)) ? Number(parsed.intimacy) : 0, 0, 100);
           merged.fullness = clamp(Number.isFinite(Number(parsed.fullness)) ? Number(parsed.fullness) : 65, 0, 100);
@@ -1781,6 +1833,7 @@
         actionToken: 0,
         isNight: false,
         inBedroom: false,
+        manualNap: false,
         isDrowsy: false,
         isDancing: false,
         currentDanceId: null,
@@ -2807,6 +2860,8 @@
         metaThemeColor: document.getElementById("metaThemeColor"),
         stageColumn: document.getElementById("stageColumn"),
         stageFrame: document.getElementById("stageFrame"),
+        roomBgImg: document.getElementById("roomBgImg"),
+        bedroomBedHotspot: document.getElementById("bedroomBedHotspot"),
         stageLoading: document.getElementById("stageLoading"),
         stageSpotlight: document.getElementById("stageSpotlight"),
         fireworksCanvas: document.getElementById("fireworksCanvas"),
@@ -3020,15 +3075,67 @@
         renderStatus();
       }
 
+      function updateBedroomControls() {
+        const h = getNow().getHours();
+        const isNightHour = (h >= 0 && h < 7);
+        const inNye = rt.nyePhase !== "none";
+
+        if (dom.bedroomBedHotspot) {
+          const showHotspot = (!inNye && state.room === "bedroom" && !rt.inBedroom);
+          dom.bedroomBedHotspot.classList.toggle("visible", showHotspot);
+        }
+
+        if (!dom.backSleepBtn) return;
+        if (inNye) {
+          dom.backSleepBtn.classList.remove("visible");
+          return;
+        }
+        if (isNightHour) {
+          if (!rt.inBedroom && rt.isDrowsy) {
+            dom.backSleepBtn.textContent = "☾ 回去睡覺";
+            dom.backSleepBtn.classList.add("visible");
+          } else {
+            dom.backSleepBtn.classList.remove("visible");
+          }
+          return;
+        }
+        // Daytime (07:00 - 23:59)
+        if (rt.inBedroom && rt.manualNap) {
+          dom.backSleepBtn.textContent = "☀️ 叫她起床";
+          dom.backSleepBtn.classList.add("visible");
+        } else if (state.room === "bedroom" && !rt.inBedroom) {
+          dom.backSleepBtn.textContent = "🛏️ 上床睡覺";
+          dom.backSleepBtn.classList.add("visible");
+        } else {
+          dom.backSleepBtn.classList.remove("visible");
+        }
+      }
+
       function wakeUpToLivingRoomIfSleeping() {
         if (!rt.inBedroom) return false;
+        const h = getNow().getHours();
+        const isNightHour = (h >= 0 && h < 7);
+        const wasDayNap = rt.manualNap && !isNightHour;
         rt.inBedroom = false;
+        dom.stageFrame.classList.remove("in-bedroom");
+
+        if (wasDayNap) {
+          rt.manualNap = false;
+          rt.isDrowsy = false;
+          rt.displayOutfit = state.outfit;
+          renderOutfitGrid();
+          renderStatus();
+          updateBedroomControls();
+          player.preloadOutfit(state.outfit);
+          return true;
+        }
+
+        rt.manualNap = false;
         rt.isDrowsy = true;
         rt.displayOutfit = "pajama";
-        dom.stageFrame.classList.remove("in-bedroom");
-        dom.backSleepBtn.classList.add("visible");
         renderOutfitGrid();
         renderStatus();
+        updateBedroomControls();
         player.preloadOutfit("pajama");
         return true;
       }
@@ -3040,21 +3147,29 @@
         if (rt.actionTimer) { clearTimeout(rt.actionTimer); rt.actionTimer = null; }
         player.cancelPending();
 
+        const h = getNow().getHours();
+        const isNightHour = (h >= 0 && h < 7);
+        const isDayNap = rt.manualNap && !isNightHour;
+
         rt.inBedroom = true;
-        rt.isDrowsy = true;
+        rt.isDrowsy = !isDayNap;
         rt.displayOutfit = "pajama";
+        rt.lastSleepTickMs = Date.now();
         dom.stageFrame.classList.add("in-bedroom");
-        dom.backSleepBtn.classList.remove("visible");
         renderOutfitGrid();
         renderStatus();
+        updateBedroomControls();
 
-        const speech = manual ? pickLine("backSleep", [
+        const speech = manual ? (isDayNap ? pickLine("dayNap", [
+          "好呀，我先去床上窩著小睡一下喔～想找我的時候再叫我起床。",
+          "嗯～被窩暖呼呼的，我先躺一下補補體力喔…呼呼。"
+        ]) : pickLine("backSleep", [
           "嗯…那我先蓋好被子回去睡囉，晚安。",
           "好呀，我回床上窩著了，有事再叫我喔…晚安。",
           "揉揉眼睛…那我繼續睡一下下，你也早點休息喔。"
-        ]) : null;
+        ])) : null;
 
-        playAction("sleep", 0, { instant: true, badgeLabel: "躺床睡覺中", speech });
+        playAction("sleep", 0, { instant: true, badgeLabel: isDayNap ? "床上小睡中" : "躺床睡覺中", speech });
       }
 
       function checkCountdownGuard() {
@@ -3504,10 +3619,16 @@
           if (rt.isDancing) stopDance(true);
         }
         state.room = roomId;
-        document.body.classList.remove("room-cream", "room-peach", "room-mint", "room-starry");
+        document.body.classList.remove("room-living", "room-kitchen", "room-bedroom", "room-study", "room-cream", "room-peach", "room-mint", "room-starry");
         document.body.classList.add(`room-${roomId}`);
+        if (dom.roomBgImg && ROOMS[roomId].bg) {
+          if (dom.roomBgImg.getAttribute("src") !== ROOMS[roomId].bg) {
+            dom.roomBgImg.src = ROOMS[roomId].bg;
+          }
+        }
         saveState();
         renderRoomGrid();
+        updateBedroomControls();
 
         if (!silent) {
           synth.playChime("cute");
@@ -3638,11 +3759,11 @@
 
         if (/換.*房|切.*房/.test(t)) {
           rememberTurn("room");
-          if (/蜜桃|書房/.test(t)) { selectRoom("peach"); return prefix + "換到蜜桃書房囉，暖暖的燈光很適合一起發呆。"; }
-          if (/薄荷|午茶/.test(t)) { selectRoom("mint"); return prefix + "換到薄荷午茶室了，好像聞得到下午茶的香氣。"; }
-          if (/星空|閣樓/.test(t)) { selectRoom("starry"); return prefix + "換到星空閣樓囉，這裡的氣氛很溫柔吧？"; }
-          if (/奶油|粉/.test(t))   { selectRoom("cream"); return prefix + "換回奶油粉房啦，最熟悉的溫馨角落。"; }
-          const order = ["cream", "peach", "mint", "starry"];
+          if (/書房/.test(t)) { selectRoom("study"); return prefix + "換到書房囉，暖暖的桌燈很適合一起看書發呆。"; }
+          if (/廚房/.test(t)) { selectRoom("kitchen"); return prefix + "換到廚房了，好像聞得到剛烤好的點心香氣。"; }
+          if (/臥室/.test(t)) { selectRoom("bedroom"); return prefix + "換到臥室囉，隨時想讓我上床小睡都可以喔。"; }
+          if (/客廳/.test(t)) { selectRoom("living"); return prefix + "換回客廳啦，最熟悉的溫馨角落。"; }
+          const order = ["living", "kitchen", "bedroom", "study"];
           const nextRoom = order[(order.indexOf(state.room) + 1) % order.length];
           selectRoom(nextRoom);
           return prefix + `幫你換到「${ROOMS[nextRoom].name}」囉，喜不喜歡這個風格？`;
@@ -4030,9 +4151,10 @@
             dom.nyeBanner.classList.remove("active");
             fireworks.stop();
             rt.inBedroom = false;
+            rt.manualNap = false;
             rt.isDrowsy = false;
             dom.stageFrame.classList.remove("in-bedroom");
-            dom.backSleepBtn.classList.remove("visible");
+            updateBedroomControls();
             rt.displayOutfit = state.outfit;
             renderOutfitGrid();
             playAction("wave", 3600, {
@@ -4049,9 +4171,10 @@
           const remain = 60 - sec;
           rt.nyePhase = "countdown";
           rt.inBedroom = false;
+          rt.manualNap = false;
           rt.isDrowsy = false;
           dom.stageFrame.classList.remove("in-bedroom");
-          dom.backSleepBtn.classList.remove("visible");
+          updateBedroomControls();
           if (rt.nyeCountdownSec !== remain) {
             rt.nyeCountdownSec = remain;
             dom.nyeCountdown.textContent = String(remain);
@@ -4101,16 +4224,19 @@
         // 00:00 - 07:00 Nighttime sleep routine
         if (isNightHour) {
           if (!rt.inBedroom && !rt.isDrowsy) {
+            rt.manualNap = false;
             goBackToBedroom(false);
             setSpeech("零點到了，我換上草莓睡衣躺進被窩囉…晚安。");
           } else if (rt.inBedroom) {
+            rt.manualNap = false;
             // Sleeping restores energy & gently lowers fullness so she wakes refreshed!
             if (Date.now() - rt.lastSleepTickMs >= 15000) {
               rt.lastSleepTickMs = Date.now();
               adjustStats({ energy: 4, fullness: -2 });
             }
+            updateBedroomControls();
           } else if (!rt.inBedroom && rt.isDrowsy) {
-            dom.backSleepBtn.classList.add("visible");
+            updateBedroomControls();
             const idleMs = Date.now() - rt.lastActivityMs;
             if (idleMs >= 180000 && !rt.isDancing && !rt.rpsMatch.locked) {
               goBackToBedroom(false);
@@ -4122,11 +4248,22 @@
 
         // 07:00+ Daytime
         if (!isNightHour) {
-          dom.backSleepBtn.classList.remove("visible");
+          if (rt.inBedroom && rt.manualNap) {
+            // Daytime manual nap: NEVER auto-kick out of bed; restore energy every 15s
+            if (Date.now() - rt.lastSleepTickMs >= 15000) {
+              rt.lastSleepTickMs = Date.now();
+              adjustStats({ energy: 4, fullness: -2 });
+            }
+            updateBedroomControls();
+            return;
+          }
+          updateBedroomControls();
           if (rt.inBedroom || rt.isDrowsy) {
             rt.inBedroom = false;
+            rt.manualNap = false;
             rt.isDrowsy = false;
             dom.stageFrame.classList.remove("in-bedroom");
+            updateBedroomControls();
             rt.displayOutfit = state.outfit;
             // Waking up after a good night's sleep restores energy and leaves room for breakfast!
             if (state.energy < 85) state.energy = 85;
@@ -4204,10 +4341,11 @@
 
         rt.nyePhase = "celebrating";
         rt.inBedroom = false;
+        rt.manualNap = false;
         rt.isDrowsy = false;
         rt.displayOutfit = "festival";
         dom.stageFrame.classList.remove("in-bedroom");
-        dom.backSleepBtn.classList.remove("visible");
+        updateBedroomControls();
         dom.nyeCountdown.classList.remove("active");
         dom.nyeBanner.classList.add("active");
         fireworks.start();
@@ -4234,7 +4372,7 @@
         rt.isDrowsy = true;
         rt.displayOutfit = "pajama";
         rt.lastActivityMs = Date.now();
-        dom.backSleepBtn.classList.add("visible");
+        updateBedroomControls();
         renderOutfitGrid();
         playAction("stretch", 3600, {
           instant: true,
@@ -4466,7 +4604,38 @@
 
       dom.backSleepBtn.addEventListener("click", () => {
         touchActivity();
+        if (checkCountdownGuard()) return;
+        const h = getNow().getHours();
+        const isNightHour = (h >= 0 && h < 7);
+        if (!isNightHour && rt.inBedroom && rt.manualNap) {
+          wakeUpToLivingRoomIfSleeping();
+          playAction("stretch", 3200, {
+            instant: true,
+            badgeLabel: "小睡起床",
+            speech: pickLine("wakeNap", [
+              "唔～睡飽啦！伸個懶腰，換回原本的衣服繼續陪你玩喔！",
+              "呼呼…小睡一下精神好多了！我們接下來要做什麼呢？"
+            ])
+          });
+          return;
+        }
+        if (!isNightHour && state.room === "bedroom" && !rt.inBedroom) {
+          rt.manualNap = true;
+          goBackToBedroom(true);
+          return;
+        }
         goBackToBedroom(true);
+      });
+
+      dom.bedroomBedHotspot.addEventListener("click", () => {
+        touchActivity();
+        if (checkCountdownGuard()) return;
+        if (state.room === "bedroom" && !rt.inBedroom) {
+          const h = getNow().getHours();
+          const isNightHour = (h >= 0 && h < 7);
+          if (!isNightHour) rt.manualNap = true;
+          goBackToBedroom(true);
+        }
       });
 
       dom.resetBtn.addEventListener("click", () => {
@@ -4480,6 +4649,7 @@
         try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
         state = defaultState();
         rt.resetConfirming = false;
+        rt.manualNap = false;
         rt.currentWish = null;
         rt.rpsMatch = { player: 0, doll: 0, locked: false };
         rt.displayOutfit = state.outfit;
