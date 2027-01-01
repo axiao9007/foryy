@@ -48,6 +48,7 @@
       --wall-top: #fff2e8;
       --wall-mid: #fff9f4;
       --wall-floor: #f5dfcf;
+      --rug-bottom: 17.5%;
     }
 
     body.room-kitchen {
@@ -57,6 +58,7 @@
       --wall-top: #fff3df;
       --wall-mid: #fffaf0;
       --wall-floor: #f5e1c3;
+      --rug-bottom: 13.5%;
     }
 
     body.room-bedroom {
@@ -66,6 +68,7 @@
       --wall-top: #f4e8ff;
       --wall-mid: #fbf6ff;
       --wall-floor: #e7d7f4;
+      --rug-bottom: 16.5%;
     }
 
     body.room-study {
@@ -75,6 +78,7 @@
       --wall-top: #e3f4fc;
       --wall-mid: #f3fbff;
       --wall-floor: #d1e7f2;
+      --rug-bottom: 15.0%;
     }
 
     /* Cozy warm pastel-pink night ambiance (moonlight + warm nightlight, NEVER harsh dark purple!) */
@@ -477,19 +481,23 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 24px;
+      padding-bottom: 0;
       pointer-events: none;
     }
 
     .doll-viewport {
-      position: relative;
-      height: 89%;
+      position: absolute;
+      left: 50%;
+      bottom: var(--rug-bottom, 16%);
+      transform: translateX(-50%);
+      height: 85%;
       aspect-ratio: 9 / 16;
       max-width: 92%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       pointer-events: auto;
+      transition: bottom 0.25s ease;
     }
 
     /* Realistic Ground Contact Shadow (dynamically scales & softens with jump height!) */
@@ -515,8 +523,8 @@
     }
     .stage-frame.in-bedroom .doll-shadow { opacity: 0 !important; }
 
-    .stage-frame.in-bedroom .doll-wrap { padding-bottom: 1%; }
-    .stage-frame.in-bedroom .doll-viewport { height: 95%; }
+    .stage-frame.in-bedroom .doll-wrap { padding-bottom: 0; }
+    .stage-frame.in-bedroom .doll-viewport { bottom: 1%; height: 95%; }
 
     #dollCanvas {
       position: absolute;
@@ -3614,9 +3622,9 @@
         if (!silent && checkCountdownGuard()) return false;
         if (!ROOMS[roomId]) return false;
 
-        if (!silent) {
-          wakeUpToLivingRoomIfSleeping();
-          if (rt.isDancing) stopDance(true);
+        const woke = !silent && wakeUpToLivingRoomIfSleeping();
+        if (!silent && rt.isDancing) {
+          stopDance(true);
         }
         state.room = roomId;
         document.body.classList.remove("room-living", "room-kitchen", "room-bedroom", "room-study", "room-cream", "room-peach", "room-mint", "room-starry");
@@ -3629,6 +3637,13 @@
         saveState();
         renderRoomGrid();
         updateBedroomControls();
+
+        if (woke) {
+          playAction("stretch", 3000, {
+            instant: true,
+            badgeLabel: rt.isDrowsy ? "剛被叫醒" : "小睡起床"
+          });
+        }
 
         if (!silent) {
           synth.playChime("cute");
@@ -3682,6 +3697,9 @@
 
         const woke = wakeUpToLivingRoomIfSleeping();
         const reply = generateSmartReply(text, woke);
+        if (!rt.inBedroom && (player.activeEntry?.key === "pajama-sleep" || player.pendingClipKey === "pajama-sleep")) {
+          playAction(getRestingAction(), 0, { instant: true });
+        }
         appendChat("doll", reply);
         setSpeech(reply);
       }
