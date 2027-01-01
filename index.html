@@ -4770,6 +4770,7 @@
         wakeUpToLivingRoomIfSleeping();
         if (rt.isDancing) stopDance(true, { skipIdle: true });
         selectRoom("study", true);
+        rt.studyFocusAwarded = true;
 
         const nowMs = getNow().getTime();
         const targetEndAt = nowMs + durMin * 60000;
@@ -4807,16 +4808,18 @@
         if (!rt.inBedroom && rt.nyePhase === "none") {
           setEmotion("clingy", "focus_cancelled", { force: true });
           synth.playChime("cute");
+          const cancelSpeech = pickLine("focusCancel", [
+            "偷跑出來找我玩了嗎～沒關係，偶爾偷懶一下我也會陪你喔！",
+            "欸嘿，想提早找我撒嬌對吧？好啦，休息一下再出發也很好喔～"
+          ]);
+          setSpeech(cancelSpeech);
           const clip = Math.random() < 0.5 ? "nuzzle" : "tapCheek";
           playAction(clip, 3400, {
             instant: true,
             badgeLabel: "偷偷休息",
             fx: ["💗", "✨"],
             fxCount: 2,
-            speech: pickLine("focusCancel", [
-              "偷跑出來找我玩了嗎～沒關係，偶爾偷懶一下我也會陪你喔！",
-              "欸嘿，想提早找我撒嬌對吧？好啦，休息一下再出發也很好喔～"
-            ])
+            speech: cancelSpeech
           });
         }
         return { ok: true };
@@ -4852,13 +4855,15 @@
         }
         synth.playChime("milestone");
         setEmotion("clingy", "focus_completed", { force: true });
+        const doneSpeech = `專注 ${durMin} 分鐘完成囉！你好棒，快點過來讓我抱抱充個電～`;
+        setSpeech(doneSpeech);
         const clip = Math.random() < 0.5 ? "hug" : "laugh";
         playAction(clip, 4200, {
           instant: true,
           badgeLabel: "專注完成",
           fx: ["✨", "💗", "🎉"],
           fxCount: 4,
-          speech: `專注 ${durMin} 分鐘完成囉！你好棒，快點過來讓我抱抱充個電～`
+          speech: doneSpeech
         });
       }
 
