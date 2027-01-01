@@ -772,12 +772,23 @@
       flex-shrink: 0;
     }
     .status-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
-    .doll-name-wrap { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14px; }
+    .doll-name-wrap { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; font-weight: 800; font-size: 14px; min-width: 0; }
     .mood-tag {
       font-size: 12px; padding: 2px 8px; border-radius: 999px;
       background: var(--bg-chip); color: var(--accent-strong); font-weight: 600;
+      white-space: nowrap; flex-shrink: 0;
     }
     body.is-night .mood-tag { color: #ffd4e7; }
+    .emotion-pill {
+      font-size: 11.5px; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-strong); font-weight: 700;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .emotion-pill[hidden] { display: none; }
+    body.is-night .emotion-pill {
+      background: rgba(255, 180, 214, 0.22);
+      color: #ffe2ef;
+    }
 
     .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .stat-item { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--text-sub); }
@@ -1305,6 +1316,7 @@
           <div class="doll-name-wrap">
             <span id="displayName">小玩偶</span>
             <span class="mood-tag" id="moodLabel">開心</span>
+            <span class="emotion-pill" id="emotionBadge" hidden></span>
           </div>
         </div>
         <div class="stat-grid">
@@ -1503,8 +1515,20 @@
       /* ============================================================
          1. CONSTANTS & DATA DEFINITIONS
          ============================================================ */
-      const SAVE_KEY = "interactive_doll_save_v2";
-      const LEGACY_KEYS = ["interactive_doll_save", "doll_save_v1", "doll_save"];
+      const SAVE_KEY = "interactive_doll_save_v3";
+      const LEGACY_KEYS = ["interactive_doll_save_v2", "interactive_doll_save", "doll_save_v1", "doll_save"];
+
+      const StorageAdapter = {
+        get(k) {
+          try { return localStorage.getItem(k); } catch (e) { return null; }
+        },
+        set(k, v) {
+          try { localStorage.setItem(k, v); return true; } catch (e) { return false; }
+        },
+        remove(k) {
+          try { localStorage.removeItem(k); return true; } catch (e) { return false; }
+        }
+      };
 
       const OUTFITS = {
         pet: {
@@ -1720,11 +1744,64 @@
       };
 
       /* ============================================================
-         2. STATE & PERSISTENCE (with version, fallback & migration)
+         2. CONTROLLABLE CLOCK & STATE PERSISTENCE (schema_version: 3)
          ============================================================ */
+      let mockTimeBaseMs = null;
+      let mockSetAtRealMs = null;
+
+      function getNow() {
+        if (mockTimeBaseMs !== null) {
+          return new Date(mockTimeBaseMs + (Date.now() - mockSetAtRealMs));
+        }
+        return new Date();
+      }
+
+      function setMockTime(isoOrDateOrNull) {
+        if (!isoOrDateOrNull) {
+          mockTimeBaseMs = null;
+          mockSetAtRealMs = null;
+        } else {
+          const d = (isoOrDateOrNull instanceof Date) ? isoOrDateOrNull : new Date(isoOrDateOrNull);
+          mockTimeBaseMs = d.getTime();
+          mockSetAtRealMs = Date.now();
+        }
+        evaluateSchedule(true);
+      }
+
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+      const VALID_EMOTION_STATES = ["warm", "clingy", "shy", "pouty", "focus"];
+      const EMOTION_PRIORITY = { focus: 4, pouty: 3, shy: 2, clingy: 1, warm: 0 };
+      const EMOTION_DURATIONS_MS = {
+        warm: 0,
+        clingy: 15 * 60 * 1000,
+        shy: 8 * 60 * 1000,
+        pouty: 10 * 60 * 1000,
+        focus: 30 * 60 * 1000
+      };
+      const EMOTION_BADGE_LABELS = {
+        warm: "",
+        clingy: "✨ 黏人中",
+        shy: "🍓 小害羞",
+        pouty: "🫧 小委屈",
+        focus: "📖 安靜陪你"
+      };
+      const BUILTIN_BEHAVIOR_TAGS = [
+        "headpat_lover", "sweet_tooth", "night_owl", "sleepy_buddy",
+        "dancer_fan", "rps_rival", "chatty_friend", "cozy_homebody"
+      ];
+
+      function calcTagLevel(score) {
+        if (score >= 60) return 2;
+        if (score >= 20) return 1;
+        return 0;
+      }
+
       function defaultState() {
+        const nowMs = getNow().getTime();
         return {
-          version: 2,
+          schema_version: 3,
+          version: 3,
           name: "小玩偶",
           intimacy: 0,
           fullness: 62,
@@ -1749,33 +1826,132 @@
           chatLog: [],
           nyeCelebratedYear: 0,
           nyMorningGreetedYear: 0,
-          nyeRemindSlots: {}
+          nyeRemindSlots: {},
+          meta: {
+            lastSeenAt: nowMs,
+            lastDecayAt: nowMs,
+            totalSessions: 1
+          },
+          emotion: {
+            state: "warm",
+            intensity: 50,
+            enteredAt: 0,
+            expiresAt: 0,
+            triggerReason: "init",
+            cooldownUntil: 0
+          },
+          behaviorMemory: {
+            longTermTags: [],
+            recentEvents: [],
+            actionCooldowns: {}
+          },
+          llm_bridge: {
+            enabled: false,
+            personaTone: "gentle_clingy_mild_jealousy",
+            summaryVersion: 1,
+            lastExportedAt: 0
+          }
         };
+      }
+
+      function sanitizeBehaviorMemory(rawMem, nowMs) {
+        const safe = { longTermTags: [], recentEvents: [], actionCooldowns: {} };
+        if (!rawMem || typeof rawMem !== "object") return safe;
+        if (Array.isArray(rawMem.longTermTags)) {
+          const seen = new Set();
+          for (const item of rawMem.longTermTags) {
+            if (!item || typeof item !== "object") continue;
+            const id = String(item.id || "");
+            if (!BUILTIN_BEHAVIOR_TAGS.includes(id) || seen.has(id)) continue;
+            seen.add(id);
+            const score = clamp(Number.isFinite(Number(item.score)) ? Math.round(Number(item.score)) : 0, 0, 100);
+            safe.longTermTags.push({
+              id,
+              score,
+              level: calcTagLevel(score),
+              lastTriggeredAt: Number.isFinite(Number(item.lastTriggeredAt)) ? Number(item.lastTriggeredAt) : nowMs,
+              lastMentionedAt: Number.isFinite(Number(item.lastMentionedAt)) ? Number(item.lastMentionedAt) : 0
+            });
+            if (safe.longTermTags.length >= 8) break;
+          }
+        }
+        if (Array.isArray(rawMem.recentEvents)) {
+          safe.recentEvents = rawMem.recentEvents
+            .filter(ev => ev && typeof ev === "object" && typeof ev.type === "string")
+            .slice(-12)
+            .map(ev => ({
+              ts: Number.isFinite(Number(ev.ts)) ? Number(ev.ts) : nowMs,
+              type: String(ev.type),
+              detail: String(ev.detail || ""),
+              room: ROOMS[ev.room] ? ev.room : "living",
+              outfit: OUTFITS[ev.outfit] ? ev.outfit : "pet"
+            }));
+        }
+        if (rawMem.actionCooldowns && typeof rawMem.actionCooldowns === "object") {
+          for (const [k, v] of Object.entries(rawMem.actionCooldowns)) {
+            if (BUILTIN_BEHAVIOR_TAGS.includes(k) && Number.isFinite(Number(v))) {
+              safe.actionCooldowns[k] = Number(v);
+            }
+          }
+        }
+        return safe;
       }
 
       function migrateAndLoad() {
         try {
-          let raw = localStorage.getItem(SAVE_KEY);
+          let raw = StorageAdapter.get(SAVE_KEY);
+          let loadedFromLegacy = false;
           if (!raw) {
             for (const k of LEGACY_KEYS) {
-              const old = localStorage.getItem(k);
-              if (old) { raw = old; break; }
+              const old = StorageAdapter.get(k);
+              if (old) {
+                raw = old;
+                loadedFromLegacy = true;
+                break;
+              }
             }
           }
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== "object") return defaultState();
+          const nowMs = getNow().getTime();
           const base = defaultState();
+          const rawMeta = (parsed.meta && typeof parsed.meta === "object") ? parsed.meta : {};
+          const rawEmo = (parsed.emotion && typeof parsed.emotion === "object") ? parsed.emotion : {};
+          const rawBridge = (parsed.llm_bridge && typeof parsed.llm_bridge === "object") ? parsed.llm_bridge : {};
+          const safeEmoState = VALID_EMOTION_STATES.includes(rawEmo.state) ? rawEmo.state : "warm";
+
           const merged = {
             ...base,
             ...parsed,
-            version: 2,
+            schema_version: 3,
+            version: 3,
             rps: { ...base.rps, ...(parsed.rps || {}) },
             foodCounts: { ...(parsed.foodCounts || {}) },
             discoveredLikes: Array.isArray(parsed.discoveredLikes) ? parsed.discoveredLikes : [],
             chatMemory: { ...base.chatMemory, ...(parsed.chatMemory || {}) },
             chatLog: Array.isArray(parsed.chatLog) ? parsed.chatLog.slice(-40) : [],
-            nyeRemindSlots: (parsed.nyeRemindSlots && typeof parsed.nyeRemindSlots === "object") ? parsed.nyeRemindSlots : {}
+            nyeRemindSlots: (parsed.nyeRemindSlots && typeof parsed.nyeRemindSlots === "object") ? parsed.nyeRemindSlots : {},
+            meta: {
+              lastSeenAt: Number.isFinite(Number(rawMeta.lastSeenAt)) ? Number(rawMeta.lastSeenAt) : nowMs,
+              lastDecayAt: Number.isFinite(Number(rawMeta.lastDecayAt)) ? Number(rawMeta.lastDecayAt) : nowMs,
+              totalSessions: clamp(Number.isFinite(Number(rawMeta.totalSessions)) ? Math.round(Number(rawMeta.totalSessions)) : 1, 1, 1000000)
+            },
+            emotion: {
+              state: safeEmoState,
+              intensity: clamp(Number.isFinite(Number(rawEmo.intensity)) ? Math.round(Number(rawEmo.intensity)) : 50, 0, 100),
+              enteredAt: Number.isFinite(Number(rawEmo.enteredAt)) ? Number(rawEmo.enteredAt) : 0,
+              expiresAt: Number.isFinite(Number(rawEmo.expiresAt)) ? Number(rawEmo.expiresAt) : 0,
+              triggerReason: typeof rawEmo.triggerReason === "string" ? rawEmo.triggerReason : "init",
+              cooldownUntil: Number.isFinite(Number(rawEmo.cooldownUntil)) ? Number(rawEmo.cooldownUntil) : 0
+            },
+            behaviorMemory: sanitizeBehaviorMemory(parsed.behaviorMemory, nowMs),
+            llm_bridge: {
+              enabled: Boolean(rawBridge.enabled),
+              personaTone: typeof rawBridge.personaTone === "string" && rawBridge.personaTone ? rawBridge.personaTone : "gentle_clingy_mild_jealousy",
+              summaryVersion: Number.isFinite(Number(rawBridge.summaryVersion)) ? Number(rawBridge.summaryVersion) : 1,
+              lastExportedAt: Number.isFinite(Number(rawBridge.lastExportedAt)) ? Number(rawBridge.lastExportedAt) : 0
+            }
           };
           // Gracefully strip legacy hair-accessory keys from older saves without losing any user progress
           delete merged.unlockedRewards;
@@ -1793,6 +1969,10 @@
           merged.fullness = clamp(Number.isFinite(Number(parsed.fullness)) ? Number(parsed.fullness) : 65, 0, 100);
           merged.mood = clamp(Number.isFinite(Number(parsed.mood)) ? Number(parsed.mood) : 75, 0, 100);
           merged.energy = clamp(Number.isFinite(Number(parsed.energy)) ? Number(parsed.energy) : 80, 0, 100);
+          if (loadedFromLegacy) {
+            // Persist migrated v3 copy while keeping interactive_doll_save_v2 untouched as backup
+            StorageAdapter.set(SAVE_KEY, JSON.stringify(merged));
+          }
           return merged;
         } catch (e) {
           return defaultState();
@@ -1802,34 +1982,7 @@
       let state = migrateAndLoad();
 
       function saveState() {
-        try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
-      }
-
-      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
-
-      /* ============================================================
-         3. CONTROLLABLE CLOCK
-         ============================================================ */
-      let mockTimeBaseMs = null;
-      let mockSetAtRealMs = null;
-
-      function getNow() {
-        if (mockTimeBaseMs !== null) {
-          return new Date(mockTimeBaseMs + (Date.now() - mockSetAtRealMs));
-        }
-        return new Date();
-      }
-
-      function setMockTime(isoOrDateOrNull) {
-        if (!isoOrDateOrNull) {
-          mockTimeBaseMs = null;
-          mockSetAtRealMs = null;
-        } else {
-          const d = (isoOrDateOrNull instanceof Date) ? isoOrDateOrNull : new Date(isoOrDateOrNull);
-          mockTimeBaseMs = d.getTime();
-          mockSetAtRealMs = Date.now();
-        }
-        evaluateSchedule(true);
+        StorageAdapter.set(SAVE_KEY, JSON.stringify(state));
       }
 
       /* ============================================================
@@ -1853,6 +2006,14 @@
         repeatCount: 0,
         lastActivityMs: Date.now(),
         idleStage: 0,
+        recentIntimateTs: [],
+        recentTeaseTs: [],
+        recentRoomSwitchTs: [],
+        partTapTimes: {},
+        lastOutfitChangeAt: 0,
+        studyEnteredAt: 0,
+        studyFocusAwarded: false,
+        pendingOfflineEmotion: null,
         actionTimer: null,
         particleTimer: null,
         rpsGestureTimer: null,
@@ -2891,6 +3052,7 @@
         wishChip: document.getElementById("wishChip"),
         displayName: document.getElementById("displayName"),
         moodLabel: document.getElementById("moodLabel"),
+        emotionBadge: document.getElementById("emotionBadge"),
         valIntimacy: document.getElementById("valIntimacy"),
         barIntimacy: document.getElementById("barIntimacy"),
         valFullness: document.getElementById("valFullness"),
@@ -2998,7 +3160,10 @@
           return "猜拳真好玩～準備好隨時可以再出下一拳喔！";
         }
         if (["nuzzle", "hug", "tapEars", "tapCherry", "tapCheek", "laugh", "stretch", "wave"].includes(prevAction)) {
-          return `剛才玩得好開心～現在穿著${OUTFITS[rt.displayOutfit].name}在${ROOMS[state.room].name}陪你喔。`;
+          return decorateSpeechWithEmotionAndMemory(
+            `剛才玩得好開心～現在穿著${OUTFITS[rt.displayOutfit].name}在${ROOMS[state.room].name}陪你喔。`,
+            "rest"
+          );
         }
         return null;
       }
@@ -3083,6 +3248,340 @@
         renderStatus();
       }
 
+      /* ============================================================
+         9B. BEHAVIOR MEMORY, EMOTION FSM & LLM BRIDGE (v10 Phase 1)
+         ============================================================ */
+      const TAG_MENTION_LINES = {
+        headpat_lover: "你真的很喜歡摸摸我呢，我早就習慣你的溫度了～",
+        sweet_tooth: "每次你帶點心來給我，我都會偷偷開心好久喔。",
+        night_owl: "我們兩個好像都很常在深夜一起作伴呢，別忘了早點休息喔。",
+        sleepy_buddy: "跟你一起窩在臥室小睡最放鬆了～",
+        dancer_fan: "知道你喜歡看我跳舞，我隨時都很願意為你跳喔！",
+        rps_rival: "跟你猜拳好有默契，下次我也要認真迎戰～",
+        chatty_friend: "每次跟你聊天都覺得時間過得好快喔。",
+        cozy_homebody: "靜靜待在熟悉的房間裡陪你，對我來說最幸福了。"
+      };
+
+      function renderEmotionBadge() {
+        if (!dom.emotionBadge) return;
+        const emoState = (state.emotion && state.emotion.state) || "warm";
+        const label = EMOTION_BADGE_LABELS[emoState] || "";
+        if (!label || emoState === "warm") {
+          dom.emotionBadge.hidden = true;
+          dom.emotionBadge.textContent = "";
+        } else {
+          dom.emotionBadge.textContent = label;
+          dom.emotionBadge.hidden = false;
+        }
+      }
+
+      function checkEmotionExpiry(nowMs = getNow().getTime()) {
+        if (!state.emotion || state.emotion.state === "warm") return false;
+        if (state.emotion.expiresAt > 0 && nowMs >= state.emotion.expiresAt) {
+          state.emotion.state = "warm";
+          state.emotion.intensity = 50;
+          state.emotion.enteredAt = nowMs;
+          state.emotion.expiresAt = 0;
+          state.emotion.triggerReason = "expired";
+          renderEmotionBadge();
+          saveState();
+          return true;
+        }
+        return false;
+      }
+
+      function setEmotion(nextState, triggerReason, opts = {}) {
+        if (!VALID_EMOTION_STATES.includes(nextState)) return false;
+        if (rt.nyePhase !== "none") return false;
+        if ((rt.inBedroom || rt.manualNap) && !opts.allowWhileSleeping) return false;
+
+        const nowMs = getNow().getTime();
+        checkEmotionExpiry(nowMs);
+
+        const curState = state.emotion.state || "warm";
+        const curActive = curState !== "warm" && (state.emotion.expiresAt === 0 || state.emotion.expiresAt > nowMs);
+        if (!opts.force && nextState !== "warm" && curActive && EMOTION_PRIORITY[nextState] < EMOTION_PRIORITY[curState]) {
+          return false;
+        }
+
+        const durMs = EMOTION_DURATIONS_MS[nextState] || 0;
+        const defaultIntensity = { warm: 50, clingy: 72, shy: 75, pouty: 70, focus: 65 }[nextState] || 50;
+        state.emotion = {
+          state: nextState,
+          intensity: clamp(Number.isFinite(Number(opts.intensity)) ? Math.round(Number(opts.intensity)) : defaultIntensity, 0, 100),
+          enteredAt: nowMs,
+          expiresAt: durMs > 0 ? (nowMs + durMs) : 0,
+          triggerReason: String(triggerReason || "manual"),
+          cooldownUntil: 0
+        };
+        renderEmotionBadge();
+        saveState();
+        return true;
+      }
+
+      function recordBehaviorTag(tagId, delta, skipNightOwl = false) {
+        if (!BUILTIN_BEHAVIOR_TAGS.includes(tagId)) return false;
+        const now = getNow();
+        const nowMs = now.getTime();
+        const mem = state.behaviorMemory;
+        const lastCd = Number(mem.actionCooldowns[tagId] || 0);
+        let updated = false;
+
+        if (nowMs - lastCd >= 20000) {
+          mem.actionCooldowns[tagId] = nowMs;
+          let tag = mem.longTermTags.find(t => t.id === tagId);
+          if (!tag && mem.longTermTags.length < 8) {
+            tag = { id: tagId, score: 0, level: 0, lastTriggeredAt: nowMs, lastMentionedAt: 0 };
+            mem.longTermTags.push(tag);
+          }
+          if (tag) {
+            tag.score = clamp(tag.score + delta, 0, 100);
+            tag.level = calcTagLevel(tag.score);
+            tag.lastTriggeredAt = nowMs;
+            updated = true;
+          }
+        }
+
+        if (!skipNightOwl && tagId !== "night_owl") {
+          const h = now.getHours();
+          if (h >= 22 || h < 3) {
+            if (recordBehaviorTag("night_owl", 5, true)) updated = true;
+          }
+        }
+
+        if (updated) {
+          state.meta.lastSeenAt = nowMs;
+          saveState();
+        }
+        return updated;
+      }
+
+      function recordRecentEvent(type, detail) {
+        const nowMs = getNow().getTime();
+        const arr = state.behaviorMemory.recentEvents;
+        const last = arr[arr.length - 1];
+        if (last && last.type === type && last.detail === detail && (nowMs - last.ts) < 15000) {
+          last.ts = nowMs;
+          last.room = state.room;
+          last.outfit = state.outfit;
+        } else {
+          arr.push({
+            ts: nowMs,
+            type: String(type),
+            detail: String(detail || ""),
+            room: state.room,
+            outfit: state.outfit
+          });
+          if (arr.length > 12) {
+            state.behaviorMemory.recentEvents = arr.slice(-12);
+          }
+        }
+        state.meta.lastSeenAt = nowMs;
+        saveState();
+      }
+
+      function applyWeeklyDecay(nowMs) {
+        const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+        const TWO_WEEKS_MS = 14 * 24 * 60 * 60 * 1000;
+        const lastDecay = Number(state.meta.lastDecayAt) || nowMs;
+        const elapsedSinceDecay = nowMs - lastDecay;
+        if (elapsedSinceDecay < WEEK_MS) return false;
+
+        let changed = false;
+        const remaining = [];
+        for (const tag of state.behaviorMemory.longTermTags) {
+          const anchor = Math.max(Number(tag.lastTriggeredAt) || 0, lastDecay);
+          const weeks = Math.min(12, Math.floor((nowMs - anchor) / WEEK_MS));
+          if (weeks > 0) {
+            const nextScore = Math.max(0, tag.score - weeks * 8);
+            if (nextScore !== tag.score) {
+              tag.score = nextScore;
+              tag.level = calcTagLevel(nextScore);
+              changed = true;
+            }
+          }
+          if (tag.score === 0 && (nowMs - (Number(tag.lastTriggeredAt) || 0)) >= TWO_WEEKS_MS) {
+            changed = true;
+            continue;
+          }
+          remaining.push(tag);
+        }
+        state.behaviorMemory.longTermTags = remaining;
+        const advanceWeeks = Math.floor(elapsedSinceDecay / WEEK_MS);
+        state.meta.lastDecayAt = lastDecay + advanceWeeks * WEEK_MS;
+        return changed;
+      }
+
+      function handleClockResume(isBoot = false) {
+        const nowMs = getNow().getTime();
+        const lastSeen = Number(state.meta.lastSeenAt) || nowMs;
+
+        // Clock rollback protection: skip offline pouty & weekly decay, clean future cooldowns
+        if (nowMs < lastSeen) {
+          for (const k of Object.keys(state.behaviorMemory.actionCooldowns)) {
+            if (state.behaviorMemory.actionCooldowns[k] > nowMs) {
+              delete state.behaviorMemory.actionCooldowns[k];
+            }
+          }
+          if (state.emotion.expiresAt > nowMs + 3600000) {
+            state.emotion.expiresAt = nowMs + (EMOTION_DURATIONS_MS[state.emotion.state] || 0);
+          }
+          if (state.emotion.cooldownUntil > nowMs) {
+            state.emotion.cooldownUntil = 0;
+          }
+          state.meta.lastSeenAt = nowMs;
+          if (state.meta.lastDecayAt > nowMs) state.meta.lastDecayAt = nowMs;
+          renderEmotionBadge();
+          saveState();
+          return { rolledBack: true, offlineMs: 0 };
+        }
+
+        checkEmotionExpiry(nowMs);
+        applyWeeklyDecay(nowMs);
+
+        const offlineMs = nowMs - lastSeen;
+        const HOURS_12 = 12 * 3600 * 1000;
+        const HOURS_48 = 48 * 3600 * 1000;
+
+        if (offlineMs > HOURS_48) {
+          if (rt.inBedroom || rt.manualNap || rt.nyePhase !== "none") {
+            rt.pendingOfflineEmotion = "pouty";
+          } else {
+            setEmotion("pouty", "offline_over_48h");
+          }
+        } else if (offlineMs >= HOURS_12) {
+          rt.pendingOfflineEmotion = "clingy";
+        }
+
+        if (isBoot) {
+          state.meta.totalSessions = (Number(state.meta.totalSessions) || 0) + 1;
+        }
+        state.meta.lastSeenAt = nowMs;
+        renderEmotionBadge();
+        saveState();
+        return { rolledBack: false, offlineMs };
+      }
+
+      function consumePendingOfflineEmotion() {
+        if (!rt.pendingOfflineEmotion) return false;
+        if (rt.inBedroom || rt.manualNap || rt.nyePhase !== "none") return false;
+        const next = rt.pendingOfflineEmotion;
+        rt.pendingOfflineEmotion = null;
+        return setEmotion(next, next === "pouty" ? "offline_over_48h" : "offline_12_48h");
+      }
+
+      function registerIntimateInteraction(nowMs) {
+        rt.recentIntimateTs.push(nowMs);
+        rt.recentIntimateTs = rt.recentIntimateTs.filter(t => (nowMs - t) <= 10 * 60 * 1000);
+        if (rt.recentIntimateTs.length >= 3) {
+          setEmotion("clingy", "intimate_streak");
+        }
+      }
+
+      function pickMemoryMention(nowMs) {
+        const MENTION_COOLDOWN = 10 * 60 * 1000;
+        const candidates = state.behaviorMemory.longTermTags
+          .filter(t => t.level >= 1 && (nowMs - (t.lastMentionedAt || 0)) > MENTION_COOLDOWN)
+          .sort((a, b) => b.score - a.score);
+        if (!candidates.length) return "";
+        const top = candidates[0];
+        const line = TAG_MENTION_LINES[top.id] || "";
+        if (!line) return "";
+        top.lastMentionedAt = nowMs;
+        saveState();
+        return line;
+      }
+
+      function decorateSpeechWithEmotionAndMemory(baseText, contextType = "general") {
+        if (!baseText || rt.inBedroom || rt.nyePhase !== "none") return baseText;
+        const nowMs = getNow().getTime();
+        checkEmotionExpiry(nowMs);
+        const emo = state.emotion.state || "warm";
+
+        if (emo === "pouty" && contextType !== "soothe") {
+          const poutyHints = [
+            "剛剛是不是差點把我忘在房間裡了…多陪我一下嘛。",
+            "哼…我有一點點小委屈喔，快點摸摸我或抱抱我啦。"
+          ];
+          return `${baseText} ${pickLine("emoPouty", poutyHints)}`;
+        }
+        if (emo === "clingy" && (contextType === "welcome" || contextType === "rest" || contextType === "pet")) {
+          const clingyHints = [
+            "今天好想一直黏在你身邊喔～",
+            "不要太快走開嘛，再多陪我一下下。"
+          ];
+          return `${baseText} ${pickLine("emoClingy", clingyHints)}`;
+        }
+        if (emo === "shy" && (contextType === "pet" || contextType === "chat")) {
+          return `${baseText} 臉、臉頰都熱起來了啦…`;
+        }
+        if (emo === "focus" && (contextType === "rest" || contextType === "welcome")) {
+          return "我乖乖安靜陪你喔，你專心忙，累了再點我就好～";
+        }
+        if (contextType === "welcome" || contextType === "rest") {
+          const memLine = pickMemoryMention(nowMs);
+          if (memLine) return `${baseText} ${memLine}`;
+        }
+        return baseText;
+      }
+
+      function getTimeSlotLabel(d = getNow()) {
+        const h = d.getHours();
+        if (h < 7) return "late_night";
+        if (h < 12) return "morning";
+        if (h < 18) return "afternoon";
+        if (h < 22) return "evening";
+        return "night";
+      }
+
+      function buildLLMBridgeContext() {
+        const now = getNow();
+        const nowMs = now.getTime();
+        checkEmotionExpiry(nowMs);
+        const remainingSec = (state.emotion.state !== "warm" && state.emotion.expiresAt > nowMs)
+          ? Math.max(0, Math.ceil((state.emotion.expiresAt - nowMs) / 1000))
+          : 0;
+        const topTags = [...state.behaviorMemory.longTermTags]
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 3)
+          .map(t => ({ id: t.id, score: t.score, level: t.level }));
+        const recentSummary = state.behaviorMemory.recentEvents
+          .slice(-5)
+          .map(ev => `${ev.type}:${ev.detail}@${ev.room}`);
+
+        return {
+          schemaVersion: state.schema_version,
+          persona: {
+            name: state.name,
+            tone: state.llm_bridge.personaTone,
+            rules: ["gentle", "mild_clingy", "mild_jealousy", "no_cold_shoulder", "no_intimacy_penalty"]
+          },
+          emotion: {
+            state: state.emotion.state,
+            intensity: state.emotion.intensity,
+            triggerReason: state.emotion.triggerReason,
+            remainingSec
+          },
+          topTags,
+          recentSummary,
+          userFacts: {
+            userName: state.chatMemory.userName,
+            favFoods: [...state.chatMemory.favFoods],
+            dislikedFoods: [...state.chatMemory.dislikedFoods],
+            examTopic: state.chatMemory.examTopic,
+            busyReason: state.chatMemory.busyReason,
+            recentMood: state.chatMemory.recentMood
+          },
+          scene: {
+            room: state.room,
+            outfit: state.outfit,
+            isSleeping: Boolean(rt.inBedroom),
+            isManualNap: Boolean(rt.manualNap),
+            timeSlot: getTimeSlotLabel(now)
+          }
+        };
+      }
+
       function updateBedroomControls() {
         const h = getNow().getHours();
         const isNightHour = (h >= 0 && h < 7);
@@ -3134,6 +3633,7 @@
           renderOutfitGrid();
           renderStatus();
           updateBedroomControls();
+          consumePendingOfflineEmotion();
           player.preloadOutfit(state.outfit);
           return true;
         }
@@ -3144,6 +3644,7 @@
         renderOutfitGrid();
         renderStatus();
         updateBedroomControls();
+        consumePendingOfflineEmotion();
         player.preloadOutfit("pajama");
         return true;
       }
@@ -3177,6 +3678,11 @@
           "揉揉眼睛…那我繼續睡一下下，你也早點休息喔。"
         ])) : null;
 
+        if (manual) {
+          recordBehaviorTag("sleepy_buddy", 10);
+          recordRecentEvent("nap", isDayNap ? "day_nap" : "night_sleep");
+        }
+
         playAction("sleep", 0, { instant: true, badgeLabel: isDayNap ? "床上小睡中" : "躺床睡覺中", speech });
       }
 
@@ -3197,8 +3703,48 @@
         const woke = wakeUpToLivingRoomIfSleeping();
         if (rt.isDancing) stopDance(true, { skipIdle: true });
 
+        const nowMs = getNow().getTime();
+        rt.recentRoomSwitchTs = [];
+        consumePendingOfflineEmotion();
+
+        // Rapid-tap anti-spam: >= 5 taps on same part within 10s -> block score farming & trigger gentle shy reaction
+        if (!rt.partTapTimes[part]) rt.partTapTimes[part] = [];
+        rt.partTapTimes[part].push(nowMs);
+        rt.partTapTimes[part] = rt.partTapTimes[part].filter(t => (nowMs - t) <= 10000);
+        if (rt.partTapTimes[part].length >= 5) {
+          setEmotion("shy", "rapid_tap");
+          synth.playChime("cute");
+          playAction("tapCheek", 0, {
+            instant: true,
+            badgeLabel: "點太快啦",
+            speech: "點太快啦，頭都要暈囉～輕輕摸我嘛。",
+            fx: ["🌸", "✨"],
+            fxCount: 2
+          });
+          return;
+        }
+
         const drowsyNote = woke ? "唔…揉揉眼睛，你找我呀？" : "";
         synth.playChime("cute");
+
+        recordBehaviorTag("headpat_lover", 6);
+        recordRecentEvent("pet", part);
+
+        let soothedPouty = false;
+        if ((part === "head" || part === "hug") && state.emotion.state === "pouty") {
+          setEmotion("clingy", "soothed_by_pet", { force: true });
+          soothedPouty = true;
+        } else if (part === "head" || part === "hug") {
+          registerIntimateInteraction(nowMs);
+        }
+
+        if (part === "cherry" || part === "ears" || part === "cheek") {
+          rt.recentTeaseTs.push(nowMs);
+          rt.recentTeaseTs = rt.recentTeaseTs.filter(t => (nowMs - t) <= 30000);
+          if (rt.recentTeaseTs.length >= 3) {
+            setEmotion("shy", "tease_streak");
+          }
+        }
 
         const cfg = {
           head: {
@@ -3269,10 +3815,13 @@
 
         adjustStats({ mood: cfg.mood || 0, energy: cfg.energy || 0, fullness: cfg.fullness || 0 });
         addIntimacy(part, cfg.intimacy || 2);
+        const rawSpeech = soothedPouty
+          ? "唔…好吧，看在你這麼溫柔哄我的份上，我原諒你了，不准再把我忘掉喔～"
+          : decorateSpeechWithEmotionAndMemory(drowsyNote + pickLine(part, cfg.lines), "pet");
         playAction(cfg.clip, 0, {
           instant: true,
           badgeLabel: cfg.label,
-          speech: drowsyNote + pickLine(part, cfg.lines),
+          speech: rawSpeech,
           fx: cfg.fx,
           fxCount: 3
         });
@@ -3345,10 +3894,27 @@
         addIntimacy(`feed-${food.id}`, intimacyGain);
         synth.playChime("cute");
 
+        const nowMs = getNow().getTime();
+        rt.recentRoomSwitchTs = [];
+        consumePendingOfflineEmotion();
+        recordBehaviorTag("sweet_tooth", 8);
+        recordRecentEvent("feed", food.id);
+        let soothedByFeed = false;
+        if (state.emotion.state === "pouty") {
+          setEmotion("clingy", "soothed_by_feed", { force: true });
+          soothedByFeed = true;
+        } else {
+          registerIntimateInteraction(nowMs);
+        }
+
         const prefix = woke ? "唔…半夜還有點心吃呀，謝謝你。" : "";
         const sipNote = (isTooFull && food.isDrink) ? "雖然已經很飽了，但這杯我可以小口慢慢喝～" : "";
         const baseLine = pickLine(`food-${food.id}`, food.lines);
-        const finalMsg = `${prefix}${sipNote}${baseLine}${wishBonus ? " " + wishBonus : ""}`;
+        const sootheNote = soothedByFeed ? " 哼…好啦，看在你特地帶點心哄我，我就原諒你囉～" : "";
+        const finalMsg = decorateSpeechWithEmotionAndMemory(
+          `${prefix}${sipNote}${baseLine}${wishBonus ? " " + wishBonus : ""}${sootheNote}`,
+          soothedByFeed ? "soothe" : "feed"
+        );
 
         // Visual, badge, speech, and subtle hearts sync together on Frame-0 AND end cleanly when the video ends!
         playAction(food.id, 0, {
@@ -3382,6 +3948,13 @@
         if (!options.force) {
           adjustStats({ energy: -12, mood: 8, fullness: -10 });
           addIntimacy(`dance-${song.id}`, 4);
+          rt.recentRoomSwitchTs = [];
+          consumePendingOfflineEmotion();
+          recordBehaviorTag("dancer_fan", 8);
+          recordRecentEvent("dance", song.id);
+          if (state.emotion.state === "focus") {
+            setEmotion("warm", "dance_break", { force: true });
+          }
         }
 
         rt.isDancing = true;
@@ -3486,6 +4059,14 @@
 
         const woke = wakeUpToLivingRoomIfSleeping();
         if (rt.isDancing) stopDance(true, { skipIdle: true });
+
+        rt.recentRoomSwitchTs = [];
+        consumePendingOfflineEmotion();
+        recordBehaviorTag("rps_rival", 6);
+        recordRecentEvent("rps", playerMove);
+        if (state.emotion.state === "focus") {
+          setEmotion("warm", "rps_break", { force: true });
+        }
 
         const moves = ["rock", "scissors", "paper"];
         const dollMove = (forcedDollMove && RPS_META[forcedDollMove]) ? forcedDollMove : moves[Math.floor(Math.random() * 3)];
@@ -3597,6 +4178,11 @@
 
         state.outfit = outfitId;
         rt.displayOutfit = outfitId;
+        if (!options.silent && !options.force) {
+          rt.lastOutfitChangeAt = getNow().getTime();
+          rt.recentRoomSwitchTs = [];
+          recordRecentEvent("outfit", outfitId);
+        }
         saveState();
         player.preloadOutfit(outfitId);
         renderOutfitGrid();
@@ -3634,9 +4220,32 @@
             dom.roomBgImg.src = ROOMS[roomId].bg;
           }
         }
+        const nowMs = getNow().getTime();
+        if (roomId === "study") {
+          rt.studyEnteredAt = nowMs;
+          rt.studyFocusAwarded = false;
+        } else {
+          rt.studyEnteredAt = 0;
+          rt.studyFocusAwarded = false;
+          if (!silent && state.emotion.state === "focus") {
+            setEmotion("warm", "left_study", { force: true });
+          }
+        }
         saveState();
         renderRoomGrid();
         updateBedroomControls();
+
+        if (!silent) {
+          if (roomId === "living" || roomId === "study") {
+            recordBehaviorTag("cozy_homebody", 5);
+          }
+          recordRecentEvent("room", roomId);
+          rt.recentRoomSwitchTs.push(nowMs);
+          rt.recentRoomSwitchTs = rt.recentRoomSwitchTs.filter(t => (nowMs - t) <= 60000);
+          if (rt.recentRoomSwitchTs.length >= 4 && !rt.inBedroom) {
+            setEmotion("pouty", "rapid_room_switch");
+          }
+        }
 
         if (woke) {
           playAction("stretch", 3000, {
@@ -3647,7 +4256,10 @@
 
         if (!silent) {
           synth.playChime("cute");
-          setSpeech(`換到「${ROOMS[roomId].name}」啦！換個佈置感覺心情也跟著新鮮起來了呢。`);
+          const roomMsg = (state.emotion.state === "pouty" && rt.recentRoomSwitchTs.length >= 4)
+            ? `一直在換房間卻都不理我…我有一點點小委屈喔，快點摸摸我嘛。`
+            : `換到「${ROOMS[roomId].name}」啦！換個佈置感覺心情也跟著新鮮起來了呢。`;
+          setSpeech(roomMsg);
           addIntimacy("room", 2);
         }
         return true;
@@ -3696,7 +4308,30 @@
         }
 
         const woke = wakeUpToLivingRoomIfSleeping();
-        const reply = generateSmartReply(text, woke);
+        const nowMs = getNow().getTime();
+        rt.recentRoomSwitchTs = [];
+        consumePendingOfflineEmotion();
+        recordBehaviorTag("chatty_friend", 5);
+        recordRecentEvent("chat", text.slice(0, 16));
+
+        const compactText = text.replace(/\s+/g, "");
+        let chatEmoOverride = null;
+        if (state.emotion.state === "pouty" && /(對不起|乖|最喜歡[你妳]|抱抱|摸摸|別生氣|抱歉|哄)/.test(compactText)) {
+          setEmotion("clingy", "soothed_by_chat", { force: true });
+          chatEmoOverride = "唔…好吧，聽你這樣哄我我就氣消了啦～下次要記得多理我喔！";
+        } else if (/(別人|別的女生|別的妹|忘記[你妳]|沒空理[你妳]|喜歡別人|去找別人)/.test(compactText)) {
+          setEmotion("pouty", "jealousy_keyword");
+          chatEmoOverride = "咦…你剛才是不是提到別人了？我有一點點吃醋喔…快點哄哄我嘛。";
+        } else if (/(讀書|工作|寫報告|念書|專心|趕作業)/.test(compactText)) {
+          setEmotion("focus", "focus_keyword");
+        } else if ((nowMs - (rt.lastOutfitChangeAt || 0)) <= 5 * 60 * 1000 && /(好看|可愛|漂亮|好美|超萌|真好看)/.test(compactText)) {
+          setEmotion("shy", "outfit_compliment");
+        }
+
+        const baseReply = generateSmartReply(text, woke);
+        const reply = chatEmoOverride
+          ? chatEmoOverride
+          : decorateSpeechWithEmotionAndMemory(baseReply, "chat");
         if (!rt.inBedroom && (player.activeEntry?.key === "pajama-sleep" || player.pendingClipKey === "pajama-sleep")) {
           playAction(getRestingAction(), 0, { instant: true });
         }
@@ -4333,20 +4968,36 @@
             return;
           }
 
-          // Daytime idle behavior
+          // Lightweight emotion expiry check & study 3-min focus companionship
+          const nowMs = now.getTime();
+          checkEmotionExpiry(nowMs);
+          if (state.room === "study" && rt.studyEnteredAt > 0 && !rt.studyFocusAwarded && (nowMs - rt.studyEnteredAt) >= 180000) {
+            rt.studyFocusAwarded = true;
+            recordBehaviorTag("cozy_homebody", 5);
+            setEmotion("focus", "study_3min");
+          }
+
+          // Daytime idle behavior (quieter during focus mode)
           if (!rt.isDancing && !rt.rpsMatch.locked) {
             const idleMs = Date.now() - rt.lastActivityMs;
-            if (idleMs >= 180000 && rt.idleStage < 2) {
+            const isFocus = state.emotion.state === "focus";
+            const stage1Ms = isFocus ? 360000 : 150000;
+            const stage2Ms = isFocus ? 420000 : 180000;
+            if (idleMs >= stage2Ms && rt.idleStage < 2) {
               rt.idleStage = 2;
-              playAction("stretch", 4000, {
-                badgeLabel: "打瞌睡",
-                speech: "嗯…站著站著有點想打瞌睡了，點點我或滑一下螢幕我就醒過來囉。"
+              playAction(isFocus ? "drowsy" : "stretch", 4000, {
+                badgeLabel: isFocus ? "安靜陪伴中" : "打瞌睡",
+                speech: isFocus
+                  ? "我乖乖安靜陪你喔，累了的話記得伸個懶腰喝口水～"
+                  : "嗯…站著站著有點想打瞌睡了，點點我或滑一下螢幕我就醒過來囉。"
               });
-            } else if (idleMs >= 150000 && rt.idleStage < 1) {
+            } else if (idleMs >= stage1Ms && rt.idleStage < 1) {
               rt.idleStage = 1;
-              playAction("stretch", 3600, {
-                badgeLabel: "伸懶腰打哈欠",
-                speech: "哈欠～安安靜靜的午後，有點想伸懶腰呢。"
+              playAction(isFocus ? "idle" : "stretch", 3600, {
+                badgeLabel: isFocus ? "輕聲打氣" : "伸懶腰打哈欠",
+                speech: isFocus
+                  ? "加油喔～我就在書房靜靜陪著你。"
+                  : "哈欠～安安靜靜的午後，有點想伸懶腰呢。"
               });
             }
           }
@@ -4421,6 +5072,7 @@
 
       function renderStatus() {
         dom.moodLabel.textContent = getMoodLabel();
+        renderEmotionBadge();
         dom.valIntimacy.textContent = state.intimacy;
         dom.barIntimacy.style.width = `${state.intimacy}%`;
         dom.valFullness.textContent = state.fullness;
@@ -4664,10 +5316,15 @@
           dom.resetCancelBtn.style.display = "inline-flex";
           return;
         }
-        try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+        StorageAdapter.remove(SAVE_KEY);
         state = defaultState();
         rt.resetConfirming = false;
         rt.manualNap = false;
+        rt.recentIntimateTs = [];
+        rt.recentTeaseTs = [];
+        rt.recentRoomSwitchTs = [];
+        rt.partTapTimes = {};
+        rt.pendingOfflineEmotion = null;
         rt.currentWish = null;
         rt.rpsMatch = { player: 0, doll: 0, locked: false };
         rt.displayOutfit = state.outfit;
@@ -4718,6 +5375,12 @@
         renderWishChip();
       }
 
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          handleClockResume(false);
+        }
+      });
+
       function init() {
         const params = new URLSearchParams(window.location.search);
         if (params.get("resetNye") === "1") {
@@ -4741,6 +5404,9 @@
         // Evaluate schedule FIRST before playing any idle clip! (No preloads before first frame!)
         evaluateSchedule(true);
 
+        // Reconcile clock, weekly decay, and offline return emotion after schedule determines sleep/NYE state
+        handleClockResume(true);
+
         // Only play daytime idle if NOT sleeping in bedroom and NOT in NYE celebration
         if (!rt.inBedroom && rt.nyePhase === "none" && !player.activeEntry) {
           playAction("idle", 0, { instant: true });
@@ -4752,15 +5418,18 @@
           rt.hasGreetedSession = true;
           if (!rt.inBedroom && rt.nyePhase === "none" && !dom.speechText.textContent.includes("跨年") && !dom.speechText.textContent.includes("元旦") && !dom.speechText.textContent.includes("十二點")) {
             const nameHint = (state.name === "小玩偶") ? "也可以去「設定」幫我取一個專屬名字喔！" : "";
-            setSpeech(pickLine("welcome", [
+            const baseWelcome = pickLine("welcome", [
               `嗨～你來陪我了呀，我在${ROOMS[state.room].name}等你呢。${nameHint}`,
               `歡迎回來！今天想先聊聊天、吃點心，還是看我跳舞？${nameHint}`
-            ]));
+            ]);
+            setSpeech(decorateSpeechWithEmotionAndMemory(baseWelcome, "welcome"));
           }
         }
 
         setInterval(() => evaluateSchedule(false), 1000);
       }
+
+      window.getDollLLMContext = buildLLMBridgeContext;
 
       window.DollApp = {
         setMockTime,
@@ -4788,6 +5457,13 @@
           getImageDataCount: player.getImageDataCount,
           usingColdFallback: player.usingColdFallback
         }),
+        getLLMContext: buildLLMBridgeContext,
+        getEmotion: () => ({ ...state.emotion }),
+        getBehaviorMemory: () => ({
+          longTermTags: state.behaviorMemory.longTermTags,
+          recentEvents: state.behaviorMemory.recentEvents
+        }),
+        reconcileClock: () => handleClockResume(false),
         triggerBodyInteract,
         playRpsForced: (playerMove, dollMove) => playRps(playerMove, dollMove),
         triggerIdleMs: (ms) => { rt.lastActivityMs = Date.now() - ms; evaluateSchedule(false); }
