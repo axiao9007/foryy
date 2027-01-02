@@ -2050,7 +2050,7 @@
 
           <!-- WARDROBE TAB -->
           <div class="tab-pane" id="pane-wardrobe">
-            <h2 class="section-title">衣櫃（四套直接可用）</h2>
+            <h2 class="section-title">衣櫃（五套直接可用）</h2>
             <p class="section-hint">換上之後，摸頭、吃點心、跳舞全部都會穿著這套喔。</p>
             <div class="btn-grid" id="outfitGrid"></div>
           </div>
@@ -2351,7 +2351,7 @@
       ]);
 
       let motionTracks = null;
-      const motionTracksPromise = fetch("./assets/motion-tracks.json")
+      const motionTracksPromise = fetch("./assets/motion-tracks.json?v=office2")
         .then(r => (r.ok ? r.json() : null))
         .then(data => { motionTracks = data; return data; })
         .catch(() => null);
@@ -3565,6 +3565,8 @@
             const a = motionTracks.clips[clipKey].a;
             return { x: a[0], y: a[1], scale: a[2] };
           }
+          if (clipKey === "office-work") return { x: 0, y: 0.085, scale: 0.91 };
+          if (clipKey && clipKey.startsWith("office-")) return { x: -0.01, y: 0.055, scale: 0.85 };
           return CLIP_ALIGN[clipKey] || CLIP_ALIGN.default;
         }
 
