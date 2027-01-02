@@ -81,6 +81,26 @@
       --rug-bottom: 15.0%;
     }
 
+    body.room-office {
+      --bg-page: #f2faf5;
+      --bg-soft: #f8fdf9;
+      --border: #cde4d5;
+      --wall-top: #e8f5ec;
+      --wall-mid: #f5fbf7;
+      --wall-floor: #dcebe1;
+      --rug-bottom: 15.0%;
+    }
+
+    body.room-breakroom {
+      --bg-page: #fdf6ee;
+      --bg-soft: #fffaf4;
+      --border: #edd8c2;
+      --wall-top: #f9ecdc;
+      --wall-mid: #fdf6ec;
+      --wall-floor: #eddcc7;
+      --rug-bottom: 12.5%;
+    }
+
     /* Cozy warm pastel-pink night ambiance (moonlight + warm nightlight, NEVER harsh dark purple!) */
     body.is-night {
       --bg-page: #5d3d4e;
@@ -122,6 +142,18 @@
       --wall-top: #527385;
       --wall-mid: #64899c;
       --wall-floor: #446070;
+    }
+
+    body.is-night.room-office {
+      --wall-top: #4d6e5e;
+      --wall-mid: #5d8270;
+      --wall-floor: #3f5c4e;
+    }
+
+    body.is-night.room-breakroom {
+      --wall-top: #7d624d;
+      --wall-mid: #91735c;
+      --wall-floor: #68503e;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -360,6 +392,12 @@
     }
     .stage-frame[data-room="study"] .weather-window-pane {
       clip-path: polygon(84.8% 28%, 87.8% 22.2%, 90.2% 22.5%, 91.8% 36%, 93.6% 50%, 93.4% 55.8%, 84.2% 52%);
+    }
+    .stage-frame[data-room="office"] .weather-window-pane {
+      clip-path: polygon(82.5% 25.5%, 92.5% 19.0%, 93.2% 60.5%, 82.2% 55.5%);
+    }
+    .stage-frame[data-room="breakroom"] .weather-window-pane {
+      clip-path: polygon(79.5% 24.5%, 97.0% 14.0%, 97.2% 69.0%, 79.5% 59.5%);
     }
 
     /* Sunset glow strictly inside window glass */
@@ -921,6 +959,60 @@
       scrollbar-width: none;
     }
     .speech-text::-webkit-scrollbar { display: none; }
+    .work-breakroom-shortcut {
+      flex: 0 0 auto;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-strong);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .work-breakroom-shortcut[hidden] { display: none; }
+    .room-sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 4px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+    }
+    .room-sub-tab {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .room-sub-tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .room-sub-pane[hidden] { display: none; }
+    .work-leave-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .work-leave-box[hidden] { display: none; }
+    .work-elapsed-label {
+      font-size: 12px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
     .wish-chip {
       flex: 0 0 auto;
       font-size: 11px; padding: 3px 8px; border-radius: 999px;
@@ -1770,6 +1862,7 @@
       <!-- Speech Bubble -->
       <div class="speech-bubble" role="status" aria-live="polite">
         <span class="speech-text" id="speechText">嗨～你來了呀，我在房間裡等你呢。</span>
+        <button type="button" class="work-breakroom-shortcut" id="workBreakroomShortcut" hidden>☕ 去茶水間</button>
         <span class="wish-chip" id="wishChip"></span>
       </div>
     </section>
@@ -1964,6 +2057,10 @@
 
           <!-- ROOM TAB -->
           <div class="tab-pane" id="pane-room">
+            <div class="room-sub-tabs" role="tablist" aria-label="地點分類">
+              <button type="button" class="room-sub-tab active" data-room-sub="home" role="tab" aria-selected="true">🏠 家裡</button>
+              <button type="button" class="room-sub-tab" data-room-sub="out" role="tab" aria-selected="false">💼 外出</button>
+            </div>
             <div class="weather-bar-wrap">
               <div class="weather-bar-label">房間天氣光影</div>
               <div class="weather-pills" id="weatherPills" role="group" aria-label="房間天氣光影">
@@ -1972,9 +2069,20 @@
                 <button type="button" class="weather-pill" data-weather="rainy">🌧️ 下雨</button>
               </div>
             </div>
-            <h2 class="section-title">切換房間佈置</h2>
-            <p class="section-hint">四間房間各有專屬佈置與窗景，半夜 00:00–07:00 會換上月光星星與暖光串燈。</p>
-            <div class="btn-grid" id="roomGrid"></div>
+            <div class="room-sub-pane" id="roomSubHome">
+              <h2 class="section-title">切換房間佈置</h2>
+              <p class="section-hint">四間房間各有專屬佈置與窗景，半夜 00:00–07:00 會換上月光星星與暖光串燈。</p>
+              <div class="btn-grid" id="roomGrid"></div>
+            </div>
+            <div class="room-sub-pane" id="roomSubOut" hidden>
+              <h2 class="section-title">出外上班地點</h2>
+              <p class="section-hint">手動帶她出門上班，在茶水間一樣可以餵食、跳舞、猜拳喔！</p>
+              <div class="btn-grid" id="workAreaGrid"></div>
+              <div class="work-leave-box" id="workLeaveBox" hidden>
+                <span class="work-elapsed-label" id="workElapsedLabel">已上班 0 分鐘</span>
+                <button type="button" class="primary-btn" id="workLeaveBtn">🏠 接她下班</button>
+              </div>
+            </div>
           </div>
 
           <!-- SETTINGS TAB -->
@@ -2115,14 +2223,26 @@
             "金色蝴蝶結綁好了～今天是不是有什麼值得慶祝的事？",
             "這套紅白洋裝好華麗，跟你在一起的每一天都像慶典一樣。"
           ]
+        },
+        office: {
+          id: "office", name: "焦糖奶茶小西裝", desc: "焦糖奶茶小西裝配咖啡色西裝長褲，俐落又可愛",
+          prefix: "office", keyMode: 0, refImg: "./assets/ref-office.png",
+          lines: [
+            "換上焦糖奶茶小西裝了～穿長褲看起來是不是很俐落專業呢？",
+            "這套上班服有小領結和熊耳髮箍，去上班或在家穿都很舒服喔。",
+            "整齊穿好上班服啦！今天也會元氣滿滿地努力喔。"
+          ]
         }
       };
 
+      const HOME_ROOMS = ["living", "kitchen", "bedroom", "study"];
       const ROOMS = {
-        living:  { id: "living",  name: "客廳", desc: "暖奶油沙發、復古小電視與柔粉圓地毯", bg: "./assets/room-living.webp" },
-        kitchen: { id: "kitchen", name: "廚房", desc: "奶油草莓烘焙流理台、鵝黃冰箱與花邊圓地毯", bg: "./assets/room-kitchen.webp" },
-        bedroom: { id: "bedroom", name: "臥室", desc: "粉霧薰衣草輕紗床帳、月亮夜燈與雲朵白地毯（隨時可上床睡覺）", bg: "./assets/room-bedroom.webp" },
-        study:   { id: "study",   name: "書房", desc: "晴空薄荷藍書牆、雲朵閱讀椅與小蘑菇桌燈", bg: "./assets/room-study.webp" }
+        living:    { id: "living",    name: "客廳",       desc: "暖奶油沙發、復古小電視與柔粉圓地毯", bg: "./assets/room-living.webp" },
+        kitchen:   { id: "kitchen",   name: "廚房",       desc: "奶油草莓烘焙流理台、鵝黃冰箱與花邊圓地毯", bg: "./assets/room-kitchen.webp" },
+        bedroom:   { id: "bedroom",   name: "臥室",       desc: "粉霧薰衣草輕紗床帳、月亮夜燈與雲朵白地毯（隨時可上床睡覺）", bg: "./assets/room-bedroom.webp" },
+        study:     { id: "study",     name: "書房",       desc: "晴空薄荷藍書牆、雲朵閱讀椅與小蘑菇桌燈", bg: "./assets/room-study.webp" },
+        office:    { id: "office",    name: "公司辦公桌", desc: "日系清新辦公室、薄荷置物櫃與專屬電腦桌", bg: "./assets/room-office.webp" },
+        breakroom: { id: "breakroom", name: "公司茶水間", desc: "溫馨木質茶水間、咖啡機與點心小冰箱", bg: "./assets/room-breakroom.webp" }
       };
 
       const FOODS = [
@@ -2226,7 +2346,7 @@
       ];
 
       const LOOPING_ACTIONS = new Set([
-        "idle", "drowsy", "sleep",
+        "idle", "drowsy", "sleep", "work",
         "dance", "danceCandy", "danceWaltz", "danceLullaby", "danceFestival"
       ]);
 
@@ -2239,6 +2359,7 @@
       const ACTION_LABELS = {
         idle: "待機中",
         drowsy: "睡眼惺忪",
+        work: "專心辦公中",
         wave: "揮手打招呼",
         nuzzle: "摸頭蹭蹭",
         hug: "暖暖抱抱",
@@ -2441,6 +2562,78 @@
               "粉紅蘑菇桌燈暖暖的，把書桌照得好有讀書氣氛喔。"
             ]
           }
+        ],
+        office: [
+          {
+            id: "office_whiteboard", label: "辦公室白板", style: "left:6%;top:24%;width:14%;height:22%;",
+            clips: ["work"], fx: ["📌", "✨"],
+            lines: [
+              "白板上貼滿了今日待辦便條紙喔，我都有一條一條記下來呢。",
+              "今天的進度表排得整整齊齊的，照著節奏做很快就能完成啦！"
+            ]
+          },
+          {
+            id: "office_lockers", label: "薄荷置物櫃與印表機", style: "left:0%;top:48%;width:25%;height:46%;",
+            clips: ["work"], fx: ["📄", "✨"],
+            lines: [
+              "薄荷綠的置物櫃裡面放了文件夾跟小零食喔，印表機也安靜待機中～",
+              "檔案都有好好分類收進文具櫃裡，不會弄亂的！"
+            ]
+          },
+          {
+            id: "office_window", label: "辦公室大窗", style: "left:79%;top:15%;width:18%;height:50%;",
+            clips: ["work"], fx: ["✨"],
+            weatherLines: {
+              sunny: [
+                "辦公室窗外陽光好亮喔，上班累了看一眼藍天白雲就很舒服呢。",
+                "暖暖的太陽照進辦公桌旁，感覺下午也更有精神了！"
+              ],
+              sunset: [
+                "窗外已經變成橘粉色的夕陽了耶…是不是快到下班時間啦？",
+                "看見晚霞就開始期待等一下你來接我下班囉～"
+              ],
+              rainy: [
+                "辦公室窗外下起雨了，好想快點下班跟你一起喝熱可可喔。",
+                "聽著窗外淅瀝瀝的雨聲敲鍵盤，有你來探班就不覺得冷了。"
+              ]
+            }
+          }
+        ],
+        breakroom: [
+          {
+            id: "breakroom_coffee", label: "咖啡機與快煮壺", style: "left:3%;top:52%;width:20%;height:20%;",
+            clips: ["wave", "nuzzle"], fx: ["☕", "✨"],
+            lines: [
+              "咖啡機剛煮好香噴噴的熱咖啡喔～要不要也順便泡杯熱可可？",
+              "快煮壺的水已經燒開啦，待在茶水間聞著咖啡香最放鬆了。"
+            ]
+          },
+          {
+            id: "breakroom_fridge", label: "茶水間小冰箱與微波爐", style: "left:32%;top:47%;width:14%;height:28%;",
+            clips: ["laugh", "tapCheek"], fx: ["🍰", "🍓"],
+            lines: [
+              "公司茶水間的小冰箱裡冰著草莓牛奶跟布丁喔，點心罐也有小餅乾！",
+              "偷偷跟你說，櫃子上的點心罐裡藏了我最愛的奶油餅乾喔～"
+            ]
+          },
+          {
+            id: "breakroom_window", label: "茶水間大窗", style: "left:78%;top:14%;width:20%;height:56%;",
+            clips: ["wave"], fx: ["✨"],
+            weatherLines: {
+              sunny: [
+                "從茶水間的大窗戶望出去好開闊喔，在這裡偷閒喝口飲料真幸福～",
+                "陽光灑在木質地板上暖呼呼的，休息一下等會兒再回去辦公！"
+              ],
+              sunset: [
+                "茶水間窗外的夕陽好美喔，我們一邊看晚霞一邊吃點小點心吧。",
+                "橘粉色的光線照進茶水間，感覺時間都慢下來了呢。"
+              ],
+              rainy: [
+                "窗外在下小雨，待在暖暖的木質茶水間裡喝杯熱飲剛剛好～",
+                "外面下雨有點涼，還好茶水間裡暖呼呼的，有你在真好。"
+              ]
+            }
+          }
         ]
       };
 
@@ -2514,6 +2707,16 @@
             startedAt: 0,
             targetEndAt: 0,
             completedCount: 0
+          },
+          work: {
+            active: false,
+            area: "desk",
+            startedAt: 0,
+            returnRoom: "living",
+            returnOutfit: "pet",
+            completedCount: 0,
+            totalMinutes: 0,
+            lastCompletedAt: 0
           },
           chatMemory: {
             userName: "",
@@ -2631,6 +2834,19 @@
         return { active, durationMin, startedAt, targetEndAt, completedCount };
       }
 
+      function sanitizeWork(rawWork) {
+        const w = (rawWork && typeof rawWork === "object") ? rawWork : {};
+        const area = (w.area === "breakroom") ? "breakroom" : "desk";
+        const startedAt = Number.isFinite(Number(w.startedAt)) ? Math.max(0, Number(w.startedAt)) : 0;
+        const returnRoom = HOME_ROOMS.includes(w.returnRoom) ? w.returnRoom : "living";
+        const returnOutfit = OUTFITS[w.returnOutfit] ? w.returnOutfit : "pet";
+        const completedCount = Number.isFinite(Number(w.completedCount)) ? Math.max(0, Math.round(Number(w.completedCount))) : 0;
+        const totalMinutes = Number.isFinite(Number(w.totalMinutes)) ? Math.max(0, Math.round(Number(w.totalMinutes))) : 0;
+        const lastCompletedAt = Number.isFinite(Number(w.lastCompletedAt)) ? Math.max(0, Number(w.lastCompletedAt)) : 0;
+        const active = Boolean(w.active) && startedAt > 0;
+        return { active, area, startedAt, returnRoom, returnOutfit, completedCount, totalMinutes, lastCompletedAt };
+      }
+
       function sanitizeAndMigrateState(parsed) {
         if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return defaultState();
         const nowMs = getNow().getTime();
@@ -2671,6 +2887,7 @@
           diary: sanitizeDiary(parsed.diary, nowMs),
           diaryUnread: Number.isFinite(Number(parsed.diaryUnread)) ? clamp(Math.round(Number(parsed.diaryUnread)), 0, 40) : 0,
           focusTimer: sanitizeFocusTimer(parsed.focusTimer),
+          work: sanitizeWork(parsed.work),
           chatMemory: { ...base.chatMemory, ...(parsed.chatMemory && typeof parsed.chatMemory === "object" ? parsed.chatMemory : {}) },
           chatLog: Array.isArray(parsed.chatLog) ? parsed.chatLog.slice(-40) : [],
           nyeRemindSlots: (parsed.nyeRemindSlots && typeof parsed.nyeRemindSlots === "object" && !Array.isArray(parsed.nyeRemindSlots)) ? parsed.nyeRemindSlots : {},
@@ -2707,6 +2924,9 @@
         const LEGACY_ROOM_MAP = { cream: "living", mint: "kitchen", starry: "bedroom", peach: "study" };
         if (LEGACY_ROOM_MAP[merged.room]) merged.room = LEGACY_ROOM_MAP[merged.room];
         if (!ROOMS[merged.room]) merged.room = "living";
+        if (!merged.work.active && (merged.room === "office" || merged.room === "breakroom")) {
+          merged.room = "living";
+        }
         if (!DANCES.some(d => d.id === merged.selectedSong)) merged.selectedSong = "danceCandy";
         merged.intimacy = clamp(Number.isFinite(Number(parsed.intimacy)) ? Number(parsed.intimacy) : 0, 0, 100);
         merged.fullness = clamp(Number.isFinite(Number(parsed.fullness)) ? Number(parsed.fullness) : 65, 0, 100);
@@ -2779,9 +2999,11 @@
         studyFocusAwarded: false,
         pendingOfflineEmotion: null,
         lastFurnitureTapMs: 0,
+        lastDeskVisitMs: 0,
         isFurnitureAction: false,
         birthdayBannerTimer: null,
         focusSelectedMin: 25,
+        roomSubTab: "home",
         pendingImportState: null,
         actionTimer: null,
         particleTimer: null,
@@ -3821,6 +4043,7 @@
         clipBadge: document.getElementById("clipBadge"),
         backSleepBtn: document.getElementById("backSleepBtn"),
         speechText: document.getElementById("speechText"),
+        workBreakroomShortcut: document.getElementById("workBreakroomShortcut"),
         wishChip: document.getElementById("wishChip"),
         displayName: document.getElementById("displayName"),
         moodLabel: document.getElementById("moodLabel"),
@@ -3851,7 +4074,13 @@
         rpsButtons: document.getElementById("rpsButtons"),
         outfitGrid: document.getElementById("outfitGrid"),
         weatherPills: document.getElementById("weatherPills"),
+        roomSubHome: document.getElementById("roomSubHome"),
+        roomSubOut: document.getElementById("roomSubOut"),
         roomGrid: document.getElementById("roomGrid"),
+        workAreaGrid: document.getElementById("workAreaGrid"),
+        workLeaveBox: document.getElementById("workLeaveBox"),
+        workElapsedLabel: document.getElementById("workElapsedLabel"),
+        workLeaveBtn: document.getElementById("workLeaveBtn"),
         nameForm: document.getElementById("nameForm"),
         nameInput: document.getElementById("nameInput"),
         bdayMonth: document.getElementById("bdayMonth"),
@@ -3901,8 +4130,11 @@
         if (rt.idleStage > 0) rt.idleStage = 0;
       }
 
-      function setSpeech(text) {
+      function setSpeech(text, opts = {}) {
         dom.speechText.textContent = formatName(text);
+        if (dom.workBreakroomShortcut) {
+          dom.workBreakroomShortcut.hidden = !Boolean(opts.showBreakroomShortcut);
+        }
       }
 
       function hideRpsGesture() {
@@ -3939,6 +4171,7 @@
 
       function getRestingAction() {
         if (rt.inBedroom) return "sleep";
+        if (state.work && state.work.active && state.work.area === "desk") return "work";
         if (rt.isDrowsy) return "drowsy";
         return "idle";
       }
@@ -4081,6 +4314,16 @@
           return;
         }
         const emoState = (state.emotion && state.emotion.state) || "warm";
+        if (state.work && state.work.active && state.work.area === "desk") {
+          if (emoState === "shy") {
+            dom.emotionBadge.textContent = EMOTION_BADGE_LABELS.shy;
+            dom.emotionBadge.hidden = false;
+          } else {
+            dom.emotionBadge.textContent = "💼 辦公中";
+            dom.emotionBadge.hidden = false;
+          }
+          return;
+        }
         const label = EMOTION_BADGE_LABELS[emoState] || "";
         if (!label || emoState === "warm") {
           dom.emotionBadge.hidden = true;
@@ -4248,27 +4491,32 @@
           if (state.emotion.cooldownUntil > nowMs) {
             state.emotion.cooldownUntil = 0;
           }
+          if (state.work && state.work.active && nowMs < state.work.startedAt) {
+            state.work.startedAt = nowMs;
+          }
           state.meta.lastSeenAt = nowMs;
           if (state.meta.lastDecayAt > nowMs) state.meta.lastDecayAt = nowMs;
           renderEmotionBadge();
+          renderWorkAreaGrid();
           saveState();
           return { rolledBack: true, offlineMs: 0 };
         }
 
         checkEmotionExpiry(nowMs);
         applyWeeklyDecay(nowMs);
+        reconcileWorkClock();
 
         const offlineMs = nowMs - lastSeen;
         const HOURS_12 = 12 * 3600 * 1000;
         const HOURS_48 = 48 * 3600 * 1000;
 
-        if (offlineMs > HOURS_48) {
+        if (offlineMs > HOURS_48 && !(state.work && state.work.active)) {
           if (rt.inBedroom || rt.manualNap || rt.nyePhase !== "none") {
             rt.pendingOfflineEmotion = "pouty";
           } else {
             setEmotion("pouty", "offline_over_48h");
           }
-        } else if (offlineMs >= HOURS_12) {
+        } else if (offlineMs >= HOURS_12 && !(state.work && state.work.active)) {
           rt.pendingOfflineEmotion = "clingy";
         }
 
@@ -4410,7 +4658,16 @@
             remainingSec: focusRemainingSec,
             completedCount: (state.focusTimer && state.focusTimer.completedCount) || 0
           },
-          recentDiaryCount: Array.isArray(state.diary) ? state.diary.length : 0
+          recentDiaryCount: Array.isArray(state.diary) ? state.diary.length : 0,
+          workStatus: {
+            active: Boolean(state.work && state.work.active),
+            area: (state.work && state.work.area) || "desk",
+            elapsedMinutes: (state.work && state.work.active && state.work.startedAt > 0)
+              ? Math.floor(Math.max(0, nowMs - state.work.startedAt) / 60000)
+              : 0,
+            completedCount: (state.work && state.work.completedCount) || 0,
+            totalMinutes: (state.work && state.work.totalMinutes) || 0
+          }
         };
       }
 
@@ -4996,6 +5253,241 @@
         return { ok: true };
       }
 
+      /* ============================================================
+         9E. OUT-OF-HOME WORK SYSTEM (OFFICE DESK & BREAKROOM)
+         ============================================================ */
+      function getTaipeiDateKey(ms) {
+        try {
+          return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).format(new Date(ms));
+        } catch (e) {
+          const d = new Date(ms + 8 * 3600 * 1000);
+          return d.toISOString().slice(0, 10);
+        }
+      }
+
+      function isWorkDeskMode() {
+        return Boolean(state.work && state.work.active && state.work.area === "desk");
+      }
+
+      function showWorkBreakroomPrompt() {
+        const msg = "正在辦公桌前呢，先帶我去茶水間透透氣再一起玩好不好？";
+        setSpeech(msg, { showBreakroomShortcut: true });
+        return msg;
+      }
+
+      function handleDeskVisitTap(part) {
+        const nowMs = getNow().getTime();
+        if (!rt.partTapTimes.deskVisit) rt.partTapTimes.deskVisit = [];
+        rt.partTapTimes.deskVisit.push(nowMs);
+        rt.partTapTimes.deskVisit = rt.partTapTimes.deskVisit.filter(t => (nowMs - t) <= 10000);
+
+        if (rt.partTapTimes.deskVisit.length >= 5) {
+          setEmotion("shy", "desk_rapid_poke");
+          synth.playChime("cute");
+          setSpeech("別一直戳我啦，旁邊同事會看到欸～");
+          return;
+        }
+        if (nowMs - (rt.lastDeskVisitMs || 0) < 3000) return;
+        rt.lastDeskVisitMs = nowMs;
+        touchActivity();
+        synth.playChime("cute");
+        recordRecentEvent("desk_visit", part || "tap");
+
+        const weather = state.weather || "sunny";
+        const h = getNow().getHours();
+        const pool = [];
+        if (weather === "rainy") {
+          pool.push("外頭下雨了，好想快點下班跟你喝熱可可喔～");
+        } else if (weather === "sunset") {
+          pool.push("看著窗外橘粉色的晚霞，再處理完這一點就準備等你接我回家囉！");
+        } else {
+          pool.push("偷偷來探班嗎～我手上的報表快打完囉。");
+        }
+        if (h >= 12 && h < 14) {
+          pool.push("中午了耶，要不要等一下去茶水間一起休息喝點東西？");
+        } else if (h >= 18) {
+          pool.push("已經傍晚啦，你來的時候隨時點「接她下班」我們就回家喔～");
+        } else {
+          pool.push("乖乖坐在辦公桌前打字中～有你來探班精神馬上變好了！");
+        }
+        setSpeech(pickLine("deskVisit", pool));
+      }
+
+      function goToWork(area = "desk") {
+        touchActivity();
+        if (checkCountdownGuard()) return { ok: false, reason: "countdown" };
+        const targetArea = (area === "breakroom") ? "breakroom" : "desk";
+
+        if (state.focusTimer && state.focusTimer.active) {
+          cancelFocusTimer();
+        }
+        wakeUpToLivingRoomIfSleeping();
+        if (rt.isDancing) stopDance(true, { skipIdle: true });
+
+        const nowMs = getNow().getTime();
+        if (!state.work.active) {
+          state.work.returnRoom = HOME_ROOMS.includes(state.room) ? state.room : "living";
+          state.work.returnOutfit = OUTFITS[state.outfit] ? state.outfit : "pet";
+          state.work.startedAt = nowMs;
+          state.work.active = true;
+        }
+        state.work.area = targetArea;
+        state.outfit = "office";
+        rt.displayOutfit = "office";
+        saveState();
+        player.preloadOutfit("office");
+
+        const targetRoom = targetArea === "breakroom" ? "breakroom" : "office";
+        selectRoom(targetRoom, true);
+        renderOutfitGrid();
+        renderWorkAreaGrid();
+        renderEmotionBadge();
+        synth.playChime("cute");
+        recordRecentEvent("work_go", targetArea);
+
+        if (targetArea === "desk") {
+          playAction("work", 0, {
+            instant: true,
+            badgeLabel: "專心辦公中",
+            speech: "換上焦糖奶茶小西裝坐到辦公桌前囉！我會認真工作，想我的時候隨時來探班喔～"
+          });
+        } else {
+          playAction("wave", 3200, {
+            instant: true,
+            badgeLabel: "在茶水間休息",
+            speech: "先來到公司茶水間囉！這裡有咖啡機跟點心冰箱，要餵我吃東西或跳舞都可以喔～"
+          });
+        }
+        return { ok: true, area: targetArea };
+      }
+
+      function switchWorkArea(area) {
+        const targetArea = (area === "breakroom") ? "breakroom" : "desk";
+        if (!state.work || !state.work.active) {
+          return goToWork(targetArea);
+        }
+        touchActivity();
+        if (checkCountdownGuard()) return { ok: false, reason: "countdown" };
+        if (rt.isDancing) stopDance(true, { skipIdle: true });
+
+        state.work.area = targetArea;
+        saveState();
+        const targetRoom = targetArea === "breakroom" ? "breakroom" : "office";
+        selectRoom(targetRoom, true);
+        renderWorkAreaGrid();
+        renderEmotionBadge();
+        synth.playChime("cute");
+
+        if (targetArea === "desk") {
+          playAction("work", 0, {
+            instant: true,
+            badgeLabel: "專心辦公中",
+            speech: "回到座位繼續努力工作囉！有事就到茶水間叫我，或者來探班喔～"
+          });
+        } else {
+          playAction("stretch", 3200, {
+            instant: true,
+            badgeLabel: "去茶水間透透氣",
+            speech: "來到茶水間伸伸懶腰啦！在這裡就能喝飲料、吃點心跟放鬆聊天囉～"
+          });
+        }
+        return { ok: true, area: targetArea };
+      }
+
+      function leaveWork(targetRoom = null, { auto = false } = {}) {
+        if (!state.work || !state.work.active) return { ok: false, reason: "not_working" };
+        touchActivity();
+        if (rt.isDancing) stopDance(true, { skipIdle: true });
+
+        const nowMs = getNow().getTime();
+        const elapsedMs = Math.max(0, nowMs - (Number(state.work.startedAt) || nowMs));
+        const elapsedMin = Math.floor(elapsedMs / 60000);
+        const destRoom = HOME_ROOMS.includes(targetRoom)
+          ? targetRoom
+          : (HOME_ROOMS.includes(state.work.returnRoom) ? state.work.returnRoom : "living");
+        const shouldRestoreOutfit = state.outfit === "office";
+        const restoredOutfit = OUTFITS[state.work.returnOutfit] ? state.work.returnOutfit : "pet";
+
+        state.work.active = false;
+        state.work.area = "desk";
+        if (shouldRestoreOutfit) {
+          state.outfit = restoredOutfit;
+          rt.displayOutfit = restoredOutfit;
+        }
+
+        if (elapsedMin >= 15) {
+          state.work.completedCount = (Number(state.work.completedCount) || 0) + 1;
+          state.work.totalMinutes = (Number(state.work.totalMinutes) || 0) + Math.min(elapsedMin, 480);
+          state.work.lastCompletedAt = nowMs;
+          const cnt = state.work.completedCount;
+          if (cnt === 1) {
+            addDiaryMilestone("first_work", "💼", "第一次出門上班", `穿著焦糖奶茶小西裝認真上班，順利下班回家啦！`);
+          } else if (cnt % 5 === 0) {
+            addDiaryMilestone(`work_${cnt}`, "🏢", `累積 ${cnt} 次出勤下班`, `已經一起完成 ${cnt} 次上班與接下班的溫暖日常囉！`);
+          }
+          recordRecentEvent("work_complete", String(elapsedMin));
+        }
+        saveState();
+
+        selectRoom(destRoom, true);
+        renderOutfitGrid();
+        renderWorkAreaGrid();
+        renderEmotionBadge();
+        player.preloadOutfit(state.outfit);
+
+        if (auto) {
+          if (!rt.inBedroom && rt.nyePhase === "none") {
+            setEmotion("clingy", "work_auto_leave", { force: true });
+            playAction("stretch", 3400, {
+              instant: true,
+              badgeLabel: "自己先回家啦",
+              speech: "等你好久沒來接我，我就自己先回家啦～下次要早點來找我喔！"
+            });
+          }
+        } else if (!rt.inBedroom && rt.nyePhase === "none") {
+          synth.playChime(elapsedMin >= 15 ? "milestone" : "cute");
+          if (elapsedMin >= 15) {
+            setEmotion("clingy", "work_completed", { force: true });
+            const clip = ["stretch", "hug", "nuzzle"][Math.floor(Math.random() * 3)];
+            playAction(clip, 3800, {
+              instant: true,
+              badgeLabel: "下班回家囉",
+              fx: ["💗", "✨"],
+              fxCount: 3,
+              speech: `終於下班回家了～上班的時候一直在想你，快點抱抱我充個電嘛！`
+            });
+          } else {
+            const clip = Math.random() < 0.5 ? "wave" : "nuzzle";
+            playAction(clip, 3400, {
+              instant: true,
+              badgeLabel: "提早下班",
+              fx: ["✨"],
+              fxCount: 2,
+              speech: "這麼快就來接我翹班嗎～嘿嘿，能早點回家陪你我最開心了！"
+            });
+          }
+          setTimeout(() => { checkBirthdayEgg(); }, 60);
+        }
+        return { ok: true, room: destRoom, elapsedMin };
+      }
+
+      function reconcileWorkClock() {
+        if (!state.work || !state.work.active) return false;
+        const nowMs = getNow().getTime();
+        if (nowMs < state.work.startedAt) {
+          state.work.startedAt = nowMs;
+          saveState();
+          return false;
+        }
+        const elapsedMs = nowMs - state.work.startedAt;
+        const crossDay = getTaipeiDateKey(state.work.startedAt) !== getTaipeiDateKey(nowMs);
+        if (elapsedMs >= 8 * 3600 * 1000 || crossDay) {
+          leaveWork(null, { auto: true });
+          return true;
+        }
+        return false;
+      }
+
       function updateBedroomControls() {
         const h = getNow().getHours();
         const isNightHour = (h >= 0 && h < 7);
@@ -5118,6 +5610,10 @@
       function triggerBodyInteract(part) {
         touchActivity();
         if (checkCountdownGuard()) return;
+        if (isWorkDeskMode()) {
+          handleDeskVisitTap(part);
+          return;
+        }
         const woke = wakeUpToLivingRoomIfSleeping();
         if (rt.isDancing) stopDance(true, { skipIdle: true });
 
@@ -5268,6 +5764,9 @@
       function feedFood(foodId) {
         touchActivity();
         if (checkCountdownGuard()) return { ok: false, reason: "countdown" };
+        if (isWorkDeskMode()) {
+          return { ok: false, reason: "at_desk", msg: showWorkBreakroomPrompt() };
+        }
         const food = FOODS.find(f => f.id === foodId);
         if (!food) return { ok: false, reason: "unknown" };
 
@@ -5354,6 +5853,9 @@
       function startDance(songId, options = {}) {
         touchActivity();
         if (!options.force && checkCountdownGuard()) return { ok: false, reason: "countdown" };
+        if (!options.force && isWorkDeskMode()) {
+          return { ok: false, reason: "at_desk", msg: showWorkBreakroomPrompt() };
+        }
 
         const song = DANCES.find(d => d.id === songId) || DANCES[0];
         if (!options.force && state.energy < 15) {
@@ -5474,6 +5976,10 @@
       function playRps(playerMove, forcedDollMove = null) {
         touchActivity();
         if (checkCountdownGuard()) return;
+        if (isWorkDeskMode()) {
+          showWorkBreakroomPrompt();
+          return;
+        }
         if (rt.rpsMatch.locked) return;
 
         const woke = wakeUpToLivingRoomIfSleeping();
@@ -5592,6 +6098,10 @@
       function selectOutfit(outfitId, options = {}) {
         touchActivity();
         if (!options.force && checkCountdownGuard()) return false;
+        if (!options.force && !options.silent && isWorkDeskMode()) {
+          showWorkBreakroomPrompt();
+          return false;
+        }
         const outfit = OUTFITS[outfitId];
         if (!outfit) return false;
 
@@ -5633,12 +6143,17 @@
         if (!silent && checkCountdownGuard()) return false;
         if (!ROOMS[roomId]) return false;
 
+        if (!silent && state.work && state.work.active && HOME_ROOMS.includes(roomId)) {
+          leaveWork(roomId);
+          return true;
+        }
+
         const woke = !silent && wakeUpToLivingRoomIfSleeping();
         if (!silent && rt.isDancing) {
           stopDance(true);
         }
         state.room = roomId;
-        document.body.classList.remove("room-living", "room-kitchen", "room-bedroom", "room-study", "room-cream", "room-peach", "room-mint", "room-starry");
+        document.body.classList.remove("room-living", "room-kitchen", "room-bedroom", "room-study", "room-office", "room-breakroom", "room-cream", "room-peach", "room-mint", "room-starry");
         document.body.classList.add(`room-${roomId}`);
         if (dom.stageFrame) dom.stageFrame.setAttribute("data-room", roomId);
         if (dom.roomBgImg && ROOMS[roomId].bg) {
@@ -6247,6 +6762,8 @@
 
         // Update focus countdown using timestamp delta (drift-free, respects sleep/NYE priority)
         tickFocusTimer();
+        reconcileWorkClock();
+        renderWorkElapsedOnly();
 
         // 12/31 23:50 - 23:59:49 Waiting
         if (isNyeWaiting && !(min === 59 && sec >= 50)) {
@@ -6326,8 +6843,12 @@
           }
         }
 
-        // 00:00 - 07:00 Nighttime sleep routine
+        // 00:00 - 07:00 Nighttime sleep routine (do NOT override manual out-of-home work session)
         if (isNightHour) {
+          if (state.work && state.work.active) {
+            updateBedroomControls();
+            return;
+          }
           if (!rt.inBedroom && !rt.isDrowsy) {
             rt.manualNap = false;
             goBackToBedroom(false);
@@ -6430,15 +6951,15 @@
           // Lightweight emotion expiry check & study 3-min focus companionship
           const nowMs = now.getTime();
           checkEmotionExpiry(nowMs);
-          if (rt.hasGreetedSession && checkBirthdayEgg()) return;
+          if (rt.hasGreetedSession && !(state.work && state.work.active) && checkBirthdayEgg()) return;
           if (state.room === "study" && rt.studyEnteredAt > 0 && !rt.studyFocusAwarded && (nowMs - rt.studyEnteredAt) >= 180000) {
             rt.studyFocusAwarded = true;
             recordBehaviorTag("cozy_homebody", 5);
             setEmotion("focus", "study_3min");
           }
 
-          // Daytime idle behavior (quieter during focus mode)
-          if (!rt.isDancing && !rt.rpsMatch.locked) {
+          // Daytime idle behavior (quieter during focus mode; skip while seated at office desk)
+          if (!rt.isDancing && !rt.rpsMatch.locked && !isWorkDeskMode()) {
             const idleMs = Date.now() - rt.lastActivityMs;
             const isFocus = state.emotion.state === "focus";
             const stage1Ms = isFocus ? 360000 : 150000;
@@ -6594,7 +7115,8 @@
       }
 
       function renderRoomGrid() {
-        dom.roomGrid.innerHTML = Object.values(ROOMS).map(r => {
+        dom.roomGrid.innerHTML = HOME_ROOMS.map(id => {
+          const r = ROOMS[id];
           const active = state.room === r.id;
           return `
             <button type="button" class="action-btn ${active ? "selected" : ""}" data-room="${r.id}">
@@ -6603,6 +7125,58 @@
             </button>
           `;
         }).join("");
+      }
+
+      function renderWorkElapsedOnly() {
+        if (!dom.workElapsedLabel || !state.work || !state.work.active) return;
+        const elapsedMin = Math.floor(Math.max(0, getNow().getTime() - state.work.startedAt) / 60000);
+        dom.workElapsedLabel.textContent = `已上班 ${elapsedMin} 分鐘`;
+      }
+
+      function renderWorkAreaGrid() {
+        if (!dom.workAreaGrid) return;
+        const working = Boolean(state.work && state.work.active);
+        const area = (state.work && state.work.area) || "desk";
+        const deskTitle = !working
+          ? "💼 出門上班（進辦公桌）"
+          : (area === "desk" ? "💼 公司辦公桌（目前位置）" : "💼 回座位辦公");
+        const deskSub = !working
+          ? "換上焦糖奶茶小西裝到辦公室打字辦公"
+          : (area === "desk" ? "點擊她可以探班互動喔" : "回到辦公桌繼續上班");
+        const breakTitle = !working
+          ? "☕ 出門上班（先到茶水間）"
+          : (area === "breakroom" ? "☕ 公司茶水間（目前位置）" : "☕ 去茶水間休息");
+        const breakSub = !working
+          ? "先到茶水間吃點心、喝咖啡或跳舞"
+          : (area === "breakroom" ? "在茶水間可餵食、跳舞與猜拳" : "去茶水間透透氣，開放全互動");
+
+        dom.workAreaGrid.innerHTML = `
+          <button type="button" class="action-btn ${working && area === "desk" ? "selected" : ""}" data-work-area="desk">
+            <span class="title"><span>${deskTitle}</span><span>${working && area === "desk" ? "✓" : ""}</span></span>
+            <span class="sub">${deskSub}</span>
+          </button>
+          <button type="button" class="action-btn ${working && area === "breakroom" ? "selected" : ""}" data-work-area="breakroom">
+            <span class="title"><span>${breakTitle}</span><span>${working && area === "breakroom" ? "✓" : ""}</span></span>
+            <span class="sub">${breakSub}</span>
+          </button>
+        `;
+        if (dom.workLeaveBox) {
+          dom.workLeaveBox.hidden = !working;
+        }
+        renderWorkElapsedOnly();
+      }
+
+      function switchRoomSubTab(subId) {
+        const target = subId === "out" ? "out" : "home";
+        rt.roomSubTab = target;
+        document.querySelectorAll("[data-room-sub]").forEach(btn => {
+          const active = btn.dataset.roomSub === target;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        if (dom.roomSubHome) dom.roomSubHome.hidden = target !== "home";
+        if (dom.roomSubOut) dom.roomSubOut.hidden = target !== "out";
+        if (target === "out") renderWorkAreaGrid();
       }
 
       function renderRps() {
@@ -6699,6 +7273,23 @@
         const btn = e.target.closest("[data-room]");
         if (btn) selectRoom(btn.dataset.room);
       });
+
+      document.querySelectorAll("[data-room-sub]").forEach(btn => {
+        btn.addEventListener("click", () => switchRoomSubTab(btn.dataset.roomSub));
+      });
+
+      if (dom.workAreaGrid) {
+        dom.workAreaGrid.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-work-area]");
+          if (btn) switchWorkArea(btn.dataset.workArea);
+        });
+      }
+      if (dom.workLeaveBtn) {
+        dom.workLeaveBtn.addEventListener("click", () => leaveWork());
+      }
+      if (dom.workBreakroomShortcut) {
+        dom.workBreakroomShortcut.addEventListener("click", () => switchWorkArea("breakroom"));
+      }
 
       dom.weatherPills.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-weather]");
@@ -6925,6 +7516,8 @@
         renderDanceGrid();
         renderOutfitGrid();
         renderRoomGrid();
+        renderWorkAreaGrid();
+        switchRoomSubTab((state.work && state.work.active) ? "out" : "home");
         renderWeatherPills();
         renderFurnitureHotspots();
         renderBirthdayForm();
@@ -6969,12 +7562,12 @@
         // Reconcile clock, weekly decay, and offline return emotion after schedule determines sleep/NYE state
         handleClockResume(true);
 
-        // Check user birthday egg (priority: NYE > sleep > birthday > normal welcome)
-        const birthdayTriggered = checkBirthdayEgg();
+        // Check user birthday egg (priority: NYE > sleep > work > birthday > normal welcome)
+        const birthdayTriggered = !(state.work && state.work.active) && checkBirthdayEgg();
 
         // Only play daytime idle if NOT sleeping in bedroom and NOT in NYE celebration and NOT celebrating birthday
         if (!rt.inBedroom && rt.nyePhase === "none" && !birthdayTriggered && !player.activeEntry) {
-          playAction("idle", 0, { instant: true });
+          playAction(getRestingAction(), 0, { instant: true });
         }
 
         renderAll();
@@ -7052,6 +7645,10 @@
           if (applyNow) applyImportedState(res.state);
           return { ok: true };
         },
+        goToWork: (area = "desk") => goToWork(area),
+        switchWorkArea: (area) => switchWorkArea(area),
+        leaveWork: (targetRoom) => leaveWork(targetRoom),
+        getWorkState: () => ({ ...state.work }),
         triggerBodyInteract,
         playRpsForced: (playerMove, dollMove) => playRps(playerMove, dollMove),
         triggerIdleMs: (ms) => { rt.lastActivityMs = Date.now() - ms; evaluateSchedule(false); }
